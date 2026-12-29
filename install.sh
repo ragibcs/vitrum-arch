@@ -19,6 +19,8 @@ DRY_RUN=0
 MINIMAL=0
 INSTALL_GREETER=1
 ENABLE_ZRAM=1
+ENABLE_TUNE=1
+WALLPAPER_RES_FLAG=""
 AUTO_YES=0
 SELECTED_THEME="liquid-glass"
 SELECTED_PERF="glass"
@@ -51,6 +53,8 @@ Options:
   --minimal            Core packages only (skip extras like thunar/yazi/btop/fastfetch)
   --no-greeter         Skip installing greetd + tuigreet login manager
   --no-zram            Skip configuring zram-generator compressed swap
+  --no-tune            Skip Arch kernel/ZRAM/BBR low-latency sysctl tuning
+  --4k                 Render bundled wallpapers in crisp 4K (3840x2160) instead of 2K
   --update             Run safe update instead of fresh install
   --dry-run            Preview every action without modifying the system
   -y, --yes            Non-interactive mode (accept defaults)
@@ -66,6 +70,8 @@ parse_args() {
             --minimal)     MINIMAL=1; shift ;;
             --no-greeter)  INSTALL_GREETER=0; shift ;;
             --no-zram)     ENABLE_ZRAM=0; shift ;;
+            --no-tune)     ENABLE_TUNE=0; shift ;;
+            --4k)          WALLPAPER_RES_FLAG="--4k"; shift ;;
             --update|-r)   MODE="update"; shift ;;
             --dry-run)     DRY_RUN=1; shift ;;
             -y|--yes)      AUTO_YES=1; shift ;;
@@ -170,14 +176,42 @@ EOF
 vt = 1
 
 [default_session]
-command = "tuigreet --time --remember --remember-session --asterisks --greeting 'Vitrum · Arch Linux' --cmd Hyprland"
+command = "tuigreet --time --remember --remember-session --asterisks --theme 'border=cyan;text=white;prompt=cyan;time=blue;action=magenta;button=cyan;container=black;input=white' --greeting '✦  Vitrum OS · Arch Linux  ✦' --cmd Hyprland"
 user = "greeter"
 EOF
             sudo systemctl enable greetd.service >/dev/null 2>&1 || true
-            log_ok "Configured ultra-light greetd + tuigreet login manager"
+            log_ok "Configured luxury greetd + tuigreet Vitrum OS greeter (~2 MB RAM)"
         else
             log_info "Existing display manager detected — keeping it active."
         fi
+    fi
+
+    # Kernel & Low-Latency Desktop Sysctl Tuning (0 MB RAM overhead!)
+    if [[ "$ENABLE_TUNE" -eq 1 ]]; then
+        log_step "Applying Arch Kernel Low-Latency & ZRAM Tuning"
+        if [[ "$ENABLE_ZRAM" -eq 1 ]]; then
+            sudo tee /etc/sysctl.d/99-vitrum-perf.conf >/dev/null <<'EOF'
+# Vitrum OS — Arch Wiki ZRAM-Optimal & Low-Latency Desktop Tuning
+vm.swappiness = 180
+vm.watermark_boost_factor = 0
+vm.watermark_scale_factor = 125
+vm.page-cluster = 0
+fs.inotify.max_user_watches = 524288
+net.core.default_qdisc = fq
+net.ipv4.tcp_congestion_control = bbr
+EOF
+        else
+            sudo tee /etc/sysctl.d/99-vitrum-perf.conf >/dev/null <<'EOF'
+# Vitrum OS — Low-Latency Desktop Tuning
+vm.swappiness = 10
+fs.inotify.max_user_watches = 524288
+net.core.default_qdisc = fq
+net.ipv4.tcp_congestion_control = bbr
+EOF
+        fi
+        sudo sysctl --system >/dev/null 2>&1 || true
+        sudo systemctl enable fstrim.timer >/dev/null 2>&1 || true
+        log_ok "Applied kernel low-latency VM/BBR tuning & enabled weekly SSD fstrim"
     fi
 }
 
@@ -285,10 +319,11 @@ main() {
         export VITRUM_SOURCE_ROOT="$VITRUM_REPO_DIR"
         "$VITRUM_REPO_DIR/scripts/vitrum" deploy-core
         "$VITRUM_REPO_DIR/scripts/vitrum" gpu-detect
-        "$VITRUM_REPO_DIR/scripts/helpers/render-wallpapers.sh" 0 || true
+        "$VITRUM_REPO_DIR/scripts/helpers/render-wallpapers.sh" ${WALLPAPER_RES_FLAG:-0} || true
         apply_theme "$SELECTED_THEME" 1 1
         set_state "wallpaper" "$VITRUM_WALLPAPER_DIR/${SELECTED_THEME}.png"
         set_state "perf_mode" "$SELECTED_PERF"
+        fc-cache -f >/dev/null 2>&1 || true
     fi
 
     configure_shell

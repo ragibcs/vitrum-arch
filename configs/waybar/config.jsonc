@@ -23,6 +23,7 @@
 
     "modules-right": [
         "tray",
+        "custom/caffeine",
         "custom/perf",
         "cpu",
         "memory",
@@ -96,6 +97,14 @@
         "spacing": 8
     },
 
+    "custom/caffeine": {
+        "exec": "~/.local/share/vitrum/repo/scripts/helpers/caffeine.sh status-json",
+        "return-type": "json",
+        "interval": "once",
+        "signal": 9,
+        "on-click": "~/.local/share/vitrum/repo/scripts/helpers/caffeine.sh toggle"
+    },
+
     "custom/perf": {
         "exec": "~/.local/share/vitrum/repo/scripts/helpers/perf-mode.sh status-json",
         "return-type": "json",
@@ -123,9 +132,11 @@
         "format-muted": "󰝟 Muted",
         "format-icons": ["󰕿", "󰖀", "󰕾"],
         "on-click": "~/.local/share/vitrum/repo/scripts/helpers/osd.sh vol-mute",
-        "on-click-right": "pavucontrol",
+        "on-click-right": "~/.local/share/vitrum/repo/scripts/helpers/audio-menu.sh",
+        "on-click-middle": "pavucontrol",
         "on-scroll-up": "~/.local/share/vitrum/repo/scripts/helpers/osd.sh vol-up",
         "on-scroll-down": "~/.local/share/vitrum/repo/scripts/helpers/osd.sh vol-down",
+        "tooltip-format": "Volume: {volume}%\nLeft: Mute · Right: Audio Output Switcher · Middle: Mixer",
         "max-volume": 120
     },
 

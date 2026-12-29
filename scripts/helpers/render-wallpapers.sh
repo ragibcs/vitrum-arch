@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Vitrum — Render Bundled Vector SVG Wallpapers to Crisp 2560x1440 PNGs
+# Vitrum — Render Bundled Vector SVG Wallpapers to Crisp 2K (or 4K) PNGs
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -7,7 +7,19 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/../lib/common.sh"
 
 render_all_wallpapers() {
-    local force="${1:-0}"
+    local force=0
+    local width=2560
+    local height=1440
+
+    local arg
+    for arg in "$@"; do
+        case "$arg" in
+            1|--force) force=1 ;;
+            --4k)      width=3840; height=2160; force=1 ;;
+            --1080p)   width=1920; height=1080; force=1 ;;
+        esac
+    done
+
     local repo_root
     repo_root="$(resolve_repo_root)"
     ensure_vitrum_dirs
@@ -31,16 +43,16 @@ render_all_wallpapers() {
             continue
         fi
         if [[ "$renderer" == "rsvg" ]]; then
-            rsvg-convert -w 2560 -h 1440 "$svg" -o "$out"
+            rsvg-convert -w "$width" -h "$height" "$svg" -o "$out"
         else
-            magick -background none -density 150 "$svg" -resize 2560x1440! "$out"
+            magick -background none -density 150 "$svg" -resize "${width}x${height}!" "$out"
         fi
         count=$((count + 1))
     done
 
     if [[ "$count" -gt 0 ]]; then
-        log_ok "Rendered $count crisp 2K wallpapers to $VITRUM_WALLPAPER_DIR"
+        log_ok "Rendered $count crisp ${width}x${height} wallpapers to $VITRUM_WALLPAPER_DIR"
     fi
 }
 
-render_all_wallpapers "${1:-0}"
+render_all_wallpapers "$@"

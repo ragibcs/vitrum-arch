@@ -21,7 +21,7 @@ export VITRUM_USER_WALLPAPER_DIR="${VITRUM_USER_WALLPAPER_DIR:-$HOME/Pictures/Wa
 export VITRUM_BACKUP_DIR="${VITRUM_BACKUP_DIR:-$VITRUM_STATE_DIR/backups}"
 export VITRUM_BIN_DIR="${VITRUM_BIN_DIR:-$HOME/.local/bin}"
 
-export VITRUM_VERSION="1.1.0"
+export VITRUM_VERSION="2.0.0"
 
 # ---------------------------------------------------------------------------
 # Terminal Styling (gracefully degrades if non-TTY)

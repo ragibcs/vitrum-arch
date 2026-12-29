@@ -27,7 +27,7 @@ for jf in "$REPO_ROOT/configs/waybar/config.jsonc" "$REPO_ROOT/configs/fastfetch
     fi
 done
 
-echo "==> 3. Checking SVG wallpapers XML validity..."
+echo "==> 3. Checking SVG wallpapers & Fontconfig XML validity..."
 for svg in "$REPO_ROOT/assets/wallpapers"/*.svg; do
     if python3 -c "import xml.etree.ElementTree as ET, sys; ET.parse(sys.argv[1])" "$svg" 2>/dev/null; then
         ok "Valid SVG: $(basename "$svg")"
@@ -35,6 +35,11 @@ for svg in "$REPO_ROOT/assets/wallpapers"/*.svg; do
         fail "Invalid SVG: $(basename "$svg")"
     fi
 done
+if python3 -c "import xml.etree.ElementTree as ET, sys; ET.parse(sys.argv[1])" "$REPO_ROOT/configs/fontconfig/fonts.conf" 2>/dev/null; then
+    ok "Valid XML: configs/fontconfig/fonts.conf"
+else
+    fail "Invalid XML: configs/fontconfig/fonts.conf"
+fi
 
 echo "==> 4. Smoke-testing atomic theme rendering for ALL themes in isolated sandbox..."
 SANDBOX="$(mktemp -d)"
@@ -137,6 +142,32 @@ if [[ "$("$REPO_ROOT/scripts/helpers/nightlight.sh" status | tr -d '\n')" == "of
     ok "Night Light state management verified"
 else
     fail "Night Light state check failed"
+fi
+
+"$REPO_ROOT/scripts/helpers/caffeine.sh" on >/dev/null 2>&1
+caf_on="$("$REPO_ROOT/scripts/helpers/caffeine.sh" status-json)"
+"$REPO_ROOT/scripts/helpers/caffeine.sh" off >/dev/null 2>&1
+caf_off="$("$REPO_ROOT/scripts/helpers/caffeine.sh" status-json)"
+if python3 -c "import json, sys; a=json.loads(sys.argv[1]); b=json.loads(sys.argv[2]); assert a['class']=='active' and b['text']==''" "$caf_on" "$caf_off" 2>/dev/null; then
+    ok "Caffeine state & zero-poll Waybar JSON verified"
+else
+    fail "Caffeine JSON verification failed"
+fi
+
+"$REPO_ROOT/scripts/helpers/zen-mode.sh" toggle >/dev/null 2>&1
+zen_on="$("$REPO_ROOT/scripts/helpers/zen-mode.sh" status | tr -d '\n')"
+"$REPO_ROOT/scripts/helpers/zen-mode.sh" toggle >/dev/null 2>&1
+zen_off="$("$REPO_ROOT/scripts/helpers/zen-mode.sh" status | tr -d '\n')"
+if [[ "$zen_on" == "on" && "$zen_off" == "off" ]]; then
+    ok "Zen Focus Mode toggle cycle verified"
+else
+    fail "Zen Focus Mode toggle failed ($zen_on / $zen_off)"
+fi
+
+if [[ -f "$XDG_CONFIG_HOME/fontconfig/fonts.conf" && -f "$XDG_CONFIG_HOME/fastfetch/logo.txt" ]]; then
+    ok "Retina fontconfig & Vitrum OS fastfetch emblem deployed"
+else
+    fail "Missing fontconfig or fastfetch logo deployment"
 fi
 
 echo ""

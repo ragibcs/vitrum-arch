@@ -26,8 +26,10 @@ ${C_BOLD}Commands:${C_RESET}
   ${C_CYAN}perf${C_RESET} [ultra-glass|glass|balanced|eco|toggle]  Switch GPU/visual performance tier
   ${C_CYAN}bar${C_RESET} [floating|slim|bottom|toggle]   Switch Waybar layout live
   ${C_CYAN}control${C_RESET}                             Open Liquid Glass Control Center (Super+D)
-  ${C_CYAN}wifi${C_RESET} / ${C_CYAN}bluetooth${C_RESET}                     Zero-RAM Liquid Glass Wi-Fi / Bluetooth pickers
-  ${C_CYAN}nightlight${C_RESET} [on|off|toggle]          Toggle warm eye-care blue-light filter
+  ${C_CYAN}spotlight${C_RESET}                           Open Spotlight Command Palette & Calculator (Super+K)
+  ${C_CYAN}wifi${C_RESET} / ${C_CYAN}bluetooth${C_RESET} / ${C_CYAN}audio${C_RESET}            Zero-RAM Wi-Fi, Bluetooth & PipeWire Audio pickers
+  ${C_CYAN}nightlight${C_RESET} / ${C_CYAN}caffeine${C_RESET} / ${C_CYAN}zen${C_RESET}        Toggle Eye-Care 4200K, Keep-Awake, or Zen Focus Mode
+  ${C_CYAN}welcome${C_RESET}                             Open First-Boot Welcome & Quick Setup Card
   ${C_CYAN}keybinds${C_RESET}                            Open searchable keybindings cheatsheet
   ${C_CYAN}reload${C_RESET}                              Hot-reload Hyprland, Waybar & Mako
   ${C_CYAN}doctor${C_RESET}                              Show system health, GPU, CPU & live RAM footprint
@@ -49,6 +51,7 @@ deploy_managed_configs() {
         "$XDG_CONFIG_HOME/foot" \
         "$XDG_CONFIG_HOME/mako" \
         "$XDG_CONFIG_HOME/fastfetch" \
+        "$XDG_CONFIG_HOME/fontconfig" \
         "$XDG_CONFIG_HOME/btop"
 
     # Managed core configs (updated cleanly on `vitrum update`)
@@ -61,6 +64,8 @@ deploy_managed_configs() {
     cp -f "$repo_root/configs/rofi/powermenu.rasi" "$XDG_CONFIG_HOME/rofi/powermenu.rasi"
     cp -f "$repo_root/configs/rofi/theme-picker.rasi" "$XDG_CONFIG_HOME/rofi/theme-picker.rasi"
     cp -f "$repo_root/configs/fastfetch/config.jsonc" "$XDG_CONFIG_HOME/fastfetch/config.jsonc"
+    cp -f "$repo_root/configs/fastfetch/logo.txt"     "$XDG_CONFIG_HOME/fastfetch/logo.txt"
+    cp -f "$repo_root/configs/fontconfig/fonts.conf"  "$XDG_CONFIG_HOME/fontconfig/fonts.conf"
     cp -f "$repo_root/configs/btop/btop.conf"     "$XDG_CONFIG_HOME/btop/btop.conf"
 
     # User override templates — copy ONLY if missing so personal edits are NEVER lost!
@@ -340,9 +345,14 @@ main() {
         perf)       exec "$repo_root/scripts/helpers/perf-mode.sh" "$@" ;;
         bar)        exec "$repo_root/scripts/helpers/bar-style.sh" "$@" ;;
         control)    exec "$repo_root/scripts/helpers/control-center.sh" ;;
+        spotlight)  exec "$repo_root/scripts/helpers/quick-actions.sh" ;;
         wifi)       exec "$repo_root/scripts/helpers/wifi-menu.sh" ;;
         bluetooth)  exec "$repo_root/scripts/helpers/bluetooth-menu.sh" ;;
+        audio)      exec "$repo_root/scripts/helpers/audio-menu.sh" ;;
         nightlight) exec "$repo_root/scripts/helpers/nightlight.sh" "$@" ;;
+        caffeine)   exec "$repo_root/scripts/helpers/caffeine.sh" "$@" ;;
+        zen)        exec "$repo_root/scripts/helpers/zen-mode.sh" "$@" ;;
+        welcome)    exec "$repo_root/scripts/helpers/welcome.sh" "$@" ;;
         keybinds)   exec "$repo_root/scripts/helpers/keybinds.sh" ;;
         reload)     cmd_reload ;;
         doctor)     cmd_doctor ;;

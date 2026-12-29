@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2560 1440" width="2560" height="1440">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="48%" stop-color="#0e1c3a"/>
+      <stop offset="100%" stop-color="#040710"/>
+    </linearGradient>
+    <radialGradient id="moon" cx="50%" cy="38%" r="36%">
+      <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.55"/>
+      <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#050814" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="dune1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#0f172a" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#312e81" stop-opacity="0.78"/>
+    </linearGradient>
+    <linearGradient id="dune2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.50"/>
+      <stop offset="50%" stop-color="#e0f2fe" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.50"/>
+    </linearGradient>
+    <linearGradient id="dune3" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b1530" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#02050c" stop-opacity="1"/>
+    </linearGradient>
+    <filter id="bD" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur stdDeviation="20"/></filter>
+  </defs>
+  <rect width="2560" height="1440" fill="url(#bg)"/>
+  <rect width="2560" height="1440" fill="url(#moon)"/>
+  <!-- Layered Silk Glass Dunes -->
+  <path d="M0,760 C460,540 940,860 1440,660 C1920,470 2260,720 2560,590 L2560,1440 L0,1440 Z" fill="url(#dune1)"/>
+  <path d="M0,760 C460,540 940,860 1440,660 C1920,470 2260,720 2560,590" fill="none" stroke="url(#dune2)" stroke-width="5" filter="url(#bD)"/>
+  <path d="M0,980 C540,760 1080,1080 1660,860 C2080,700 2340,900 2560,810 L2560,1440 L0,1440 Z" fill="url(#dune3)"/>
+  <path d="M0,980 C540,760 1080,1080 1660,860 C2080,700 2340,900 2560,810" fill="none" stroke="url(#dune2)" stroke-width="3" opacity="0.72"/>
+  <path d="M0,1200 C620,1020 1240,1260 1860,1090 C2220,990 2420,1110 2560,1060 L2560,1440 L0,1440 Z" fill="#02040a"/>
+  <path d="M0,1200 C620,1020 1240,1260 1860,1090 C2220,990 2420,1110 2560,1060" fill="none" stroke="#7dd3fc" stroke-opacity="0.34" stroke-width="2"/>
+</svg>

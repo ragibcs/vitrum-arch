@@ -17,16 +17,17 @@ window#waybar {
     color: {{TEXT_PRIMARY}};
 }
 
-/* Shared Liquid Glass Pill Island Style (Specular Top Rim + Soft Refraction Shadow) */
+/* Shared Liquid Glass Pill Island Style (Specular Overhead Sheen + Curved Rim) */
 .modules-left,
 .modules-center,
 .modules-right {
-    background: {{GLASS_BG}};
+    background-color: {{GLASS_BG}};
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.0) 58%);
     border-radius: 20px;
     border: 1px solid {{GLASS_BORDER}};
     border-top: 1px solid {{GLASS_SPECULAR}};
     padding: 3px 8px;
-    box-shadow: 0 8px 22px {{GLASS_SHADOW}};
+    box-shadow: 0 8px 24px {{GLASS_SHADOW}};
 }
 
 tooltip {
@@ -123,6 +124,7 @@ tooltip label {
 
 /* Right System Modules */
 #tray,
+#custom-caffeine,
 #custom-perf,
 #cpu,
 #memory,
@@ -139,6 +141,11 @@ tooltip label {
     color: {{TEXT_PRIMARY}};
     background: transparent;
     transition: background 150ms ease, color 150ms ease;
+}
+
+#custom-caffeine.active {
+    color: {{STATUS_WARN}};
+    background: {{GLASS_SURFACE}};
 }
 
 #custom-perf:hover,

@@ -1,32 +1,34 @@
-# Vitrum Keybindings Reference
+# Vitrum OS Keybindings Reference
 
-Press **`Super + /`** anytime inside Hyprland to open the live, searchable keybinding cheatsheet (automatically includes your custom shortcuts in `~/.config/vitrum/user/binds-user.conf` tagged with `# desc: ...`).
+Press **`Super + /`** anytime inside Hyprland to open the live, searchable keybinding cheatsheet (automatically includes your personal shortcuts in `~/.config/vitrum/user/binds-user.conf` tagged with `# desc: ...`).
 
-## Applications
+## Applications & Spotlight
 
 | Shortcut | Action |
 |---|---|
-| `Super + Return` or `Super + T` | Open Terminal (`footclient`) |
+| `Super + Return` or `Super + T` | Open Terminal (`footclient`, <15ms spawn) |
 | `Super + Shift + Return` | Open Floating Terminal |
-| `Super + Space` or `Super + A` | App Launcher (Rofi Liquid Glass with Apps/Run/Windows tabs) |
+| `Super + Space` or `Super + A` | Liquid Glass App Launcher (Apps / Run / Windows tabs) |
+| `Super + K` | **Spotlight Command Palette & Instant Calculator** (`= expr`) |
 | `Super + Shift + Space` | Window Switcher Overview |
-| `Super + E` | GUI File Manager (`thunar`) |
-| `Super + Shift + E` | Fast TUI File Manager (`yazi`) |
+| `Super + E` / `Super + Shift + E` | File Manager (`thunar`) / Fast TUI File Manager (`yazi`) |
 | `Super + B` | Default Web Browser |
 | `Super + Escape` | System Resource Monitor (`btop`) |
 
-## Rich UI/UX, Control Center, Themes & System (0 MB Idle RAM)
+## Control Center, Themes & Premium OS Modes (0 MB Idle RAM)
 
 | Shortcut | Action |
 |---|---|
-| `Super + D` | **Liquid Glass Control Center** (Wi-Fi, Bluetooth, Night Light, Themes, Bar, Perf) |
-| `Super + Shift + T` | **Visual Theme Gallery** (12 Modern Liquid Glass Themes with previews) |
-| `Super + W` | Visual Wallpaper Picker Grid |
-| `Super + Shift + W` | Cycle Next Wallpaper |
-| `Super + Alt + W` | Generate Dynamic Liquid Glass Theme from Wallpaper (`matugen`) |
+| `Super + D` | **Liquid Glass Control Center** (Wi-Fi, BT, Audio, Themes, Bar, Perf) |
+| `Super + Shift + T` | **Visual Theme Gallery** (12 Modern Themes with previews) |
+| `Super + W` / `Super + Shift + W` | Visual Wallpaper Picker (16+ Artworks) / Next Wallpaper |
+| `Super + Alt + W` | Dynamic Matugen Liquid Glass Theme from Current Wallpaper |
+| `Super + Z` | **Zen Focus Mode** (hide bar, zero gaps, DND — press again to restore) |
 | `Super + Shift + P` | Cycle 4 Performance Tiers (`Ultra-Glass` → `Glass` → `Balanced` → `Eco/Game`) |
 | `Super + Alt + B` | Cycle 3 Status Bar Layouts (`Floating` → `Slim` → `Bottom Dock`) |
-| `Super + Alt + N` | Toggle Night Light Eye-Care Filter (`hyprsunset` 4200K) |
+| `Super + Alt + N` | Toggle **Night Light** Eye-Care Filter (`hyprsunset` 4200K) |
+| `Super + Alt + C` | Toggle **Caffeine / Keep Awake** (pauses auto-lock & sleep) |
+| `Super + Alt + A` | **Audio Output Device Switcher** (PipeWire `wpctl` menu) |
 | `Super + C` | Clipboard History (`cliphist`) |
 | `Super + .` | Emoji & Symbol Picker |
 | `Super + /` | Searchable Keybinds Cheatsheet |
