@@ -37,7 +37,7 @@ apply_bar_style() {
     if [[ -n "${WAYLAND_DISPLAY:-}" ]] && pgrep -x waybar >/dev/null 2>&1; then
         pkill -x waybar >/dev/null 2>&1 || true
         sleep 0.15
-        waybar >/dev/null 2>&1 &
+        spawn_detached waybar
     fi
 
     [[ "$quiet" == "--quiet" ]] || notify_user "Status Bar Layout" "Switched to: ${style}"

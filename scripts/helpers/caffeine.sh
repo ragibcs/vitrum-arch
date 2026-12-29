@@ -20,7 +20,7 @@ set_caffeine() {
     else
         if [[ -n "${WAYLAND_DISPLAY:-}" ]] && command -v hypridle >/dev/null 2>&1; then
             if ! pgrep -x hypridle >/dev/null 2>&1; then
-                hypridle >/dev/null 2>&1 &
+                spawn_detached hypridle
             fi
         fi
         set_state "caffeine" "off"

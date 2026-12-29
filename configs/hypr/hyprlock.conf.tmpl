@@ -32,10 +32,10 @@ shape {
     valign = center
 }
 
-# Time
+# Time (Native Hyprlock $TIME — 0 shell forks, 0% idle CPU!)
 label {
     monitor =
-    text = cmd[update:1000] echo "<b>$(date +'%H:%M')</b>"
+    text = <b>$TIME</b>
     color = {{LOCK_TEXT}}
     font_size = 78
     font_family = Inter Bold
@@ -44,10 +44,10 @@ label {
     valign = center
 }
 
-# Date
+# Date (updates once per minute)
 label {
     monitor =
-    text = cmd[update:60000] echo "$(date +'%A, %d %B')"
+    text = cmd[update:60000] date +'%A, %d %B'
     color = {{LOCK_MUTED}}
     font_size = 18
     font_family = Inter Medium

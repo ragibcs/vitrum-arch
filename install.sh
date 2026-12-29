@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ===========================================================================
 # Vitrum — One-Command Fresh Arch Linux Liquid Glass Installer
-# Ultra-lightweight (~150 MB idle RAM), rich themes, full HyDE-grade UX,
+# Ultra-lightweight (~100–135 MB idle RAM), 12 rich themes, HyDE-grade UX,
 # zero AUR bloat, safe self-updating architecture.
 # ===========================================================================
 set -euo pipefail
@@ -79,14 +79,6 @@ parse_args() {
             *)             die "Unknown option: $1 (use --help)" ;;
         esac
     done
-}
-
-run_cmd() {
-    if [[ "$DRY_RUN" -eq 1 ]]; then
-        printf "%s[dry-run]%s %s\n" "${C_YELLOW}" "${C_RESET}" "$*"
-    else
-        "$@"
-    fi
 }
 
 optimize_pacman() {
@@ -252,7 +244,7 @@ install_repo_locally() {
         rm -rf "$VITRUM_REPO_DIR"
         cp -a "$src_real" "$VITRUM_REPO_DIR"
     fi
-    chmod +x "$VITRUM_REPO_DIR/install.sh" "$VITRUM_REPO_DIR/update.sh" \
+    chmod +x "$VITRUM_REPO_DIR/bootstrap.sh" "$VITRUM_REPO_DIR/install.sh" "$VITRUM_REPO_DIR/update.sh" \
              "$VITRUM_REPO_DIR/scripts/vitrum" \
              "$VITRUM_REPO_DIR/scripts/helpers/"*.sh \
              "$VITRUM_REPO_DIR/scripts/lib/"*.sh
@@ -306,8 +298,12 @@ main() {
         die "This installer targets Arch Linux (missing /etc/arch-release). Use --dry-run to preview."
     fi
 
-    # Validate selected theme early
+    # Validate selected theme & perf tier early
     find_theme_file "$SELECTED_THEME" >/dev/null || die "Unknown theme '$SELECTED_THEME'. Check themes/ directory."
+    case "$SELECTED_PERF" in
+        ultra-glass|glass|balanced|eco) ;;
+        *) die "Unknown performance tier '$SELECTED_PERF' (use: ultra-glass | glass | balanced | eco)" ;;
+    esac
 
     log_info "Install Plan:"
     printf "  • Theme        : %s\n" "$SELECTED_THEME"
@@ -351,12 +347,14 @@ main() {
 
     log_step "Installation Complete!"
     cat <<EOF
-${C_GREEN}${C_BOLD}Vitrum Liquid Glass is ready!${C_RESET}
+${C_GREEN}${C_BOLD}Vitrum OS v${VITRUM_VERSION} (Liquid Glass) is ready!${C_RESET}
 
   • Reboot or run ${C_CYAN}Hyprland${C_RESET} from TTY to launch your new desktop.
-  • Press ${C_CYAN}Super + /${C_RESET} anytime for the searchable keybindings cheatsheet.
-  • Press ${C_CYAN}Super + Shift + T${C_RESET} to switch between all 8 Liquid Glass themes.
-  • Press ${C_CYAN}Super + Shift + P${C_RESET} to toggle Glass / Balanced / Eco performance mode.
+  • Press ${C_CYAN}Super + /${C_RESET} or ${C_CYAN}Super + Ctrl + K${C_RESET} for the interactive keybindings cheatsheet.
+  • Press ${C_CYAN}Super + D${C_RESET} for the Liquid Glass Control Center (Wi-Fi / BT / Audio / Themes).
+  • Press ${C_CYAN}Super + K${C_RESET} for the Spotlight Command Palette & Calculator.
+  • Press ${C_CYAN}Super + Shift + T${C_RESET} to browse all 12 Liquid Glass themes visually.
+  • Press ${C_CYAN}Super + Shift + P${C_RESET} to cycle Ultra-Glass / Glass / Balanced / Eco performance.
   • Run ${C_CYAN}vitrum update${C_RESET} (or ${C_CYAN}Super + Shift + U${C_RESET}) anytime to update safely!
   • Put personal tweaks in ${C_CYAN}~/.config/vitrum/user/${C_RESET} — they survive all updates.
 EOF

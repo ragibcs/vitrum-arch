@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Vitrum — Liquid Glass Horizontal Power Menu
+# Vitrum — Liquid Glass Horizontal Power Menu (Zero external hostname dependency)
 set -euo pipefail
 
-uptime_str="$(uptime -p | sed 's/^up //')"
-choice="$(printf "󰌾\nLock\x00\n󰤄\nSuspend\x00\n󰍃\nLogout\x00\n󰜉\nReboot\x00\n⏻\nShutdown" | \
-    awk 'BEGIN{RS="\0"; ORS="\n"} {gsub(/\n/,"  "); if (NF) print}' | \
-    rofi -dmenu -i -mesg "Uptime: ${uptime_str}  ·  ${USER}@$(hostname)" \
+uptime_str="$(uptime -p 2>/dev/null | sed 's/^up //' || echo "active")"
+host_name="${HOSTNAME:-$(cat /etc/hostname 2>/dev/null || echo arch)}"
+
+choice="$(printf "󰌾  Lock\n󰤄  Suspend\n󰍃  Logout\n󰜉  Reboot\n⏻  Shutdown\n" | \
+    rofi -dmenu -i -mesg "Uptime: ${uptime_str}  ·  ${USER}@${host_name}" \
         -theme "${XDG_CONFIG_HOME:-$HOME/.config}/rofi/powermenu.rasi")" || exit 0
 
 case "$choice" in

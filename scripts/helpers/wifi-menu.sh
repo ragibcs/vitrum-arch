@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Vitrum — Zero-Idle-RAM Liquid Glass Wi-Fi Manager (nmcli + Rofi)
-# Replaces always-running nm-applet (~35-45 MB RAM saved!)
+# Handles SSIDs with spaces or colons cleanly! Saves ~35-45 MB RAM vs nm-applet.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -15,12 +15,16 @@ toggle_line="󰖩  Enable Wi-Fi"
 
 networks=""
 if [[ "$wifi_enabled" == "enabled" ]]; then
-    # Terse colon-separated output for fast, rock-solid SSID parsing
+    # Parse terse nmcli output preserving colons inside SSIDs
     networks="$(nmcli -t -f IN-USE,SIGNAL,SECURITY,SSID device wifi list --rescan auto 2>/dev/null | \
-        awk -F: 'NF>=4 && $4 != "" && !seen[$4]++ {
+        awk -F: 'NF>=4 {
+            ssid = $4
+            for (i=5; i<=NF; i++) ssid = ssid ":" $i
+            gsub(/\\:/, ":", ssid)
+            if (ssid == "" || seen[ssid]++) next
             mark = ($1 == "*") ? "✦" : " "
             sec  = ($3 == "" || $3 == "--") ? "󰿆" : "󰌾"
-            printf "%s %s %3s%%  %s\n", mark, sec, $2, $4
+            printf "%s %s %3s%%  %s\n", mark, sec, $2, ssid
         }')"
 fi
 
@@ -47,7 +51,7 @@ case "$choice" in
         exec "$0"
         ;;
     *)
-        ssid="$(printf "%s" "$choice" | sed -E 's/^..?.?[[:space:]]+[^[:space:]]+[[:space:]]+[0-9]+%[[:space:]]+//')"
+        ssid="$(printf "%s" "$choice" | sed -E 's/^.*[0-9]+%[[:space:]]+//')"
         [[ -n "$ssid" ]] || exit 0
         if nmcli -g NAME connection show | grep -Fxq "$ssid"; then
             if nmcli connection up id "$ssid" >/dev/null 2>&1; then

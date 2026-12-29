@@ -236,6 +236,16 @@ cmd_update() {
     deploy_managed_configs "$repo_root"
     log_ok "Core configs synchronized (all personal files in $VITRUM_USER_DIR preserved)"
 
+    # Re-apply user's saved Waybar layout (slim / bottom / floating)
+    local saved_bar
+    saved_bar="$(get_state "bar_style" "floating")"
+    if [[ "$saved_bar" != "floating" && -x "$repo_root/scripts/helpers/bar-style.sh" ]]; then
+        "$repo_root/scripts/helpers/bar-style.sh" set "$saved_bar" --quiet || true
+    fi
+
+    # Refresh fontconfig cache if fontconfig is available
+    command -v fc-cache >/dev/null 2>&1 && fc-cache -f >/dev/null 2>&1 || true
+
     # Render any new/updated SVG wallpapers
     "$repo_root/scripts/helpers/render-wallpapers.sh" 0 || true
 
@@ -255,7 +265,7 @@ cmd_reload() {
     if pgrep -x waybar >/dev/null 2>&1; then
         pkill -SIGUSR2 waybar >/dev/null 2>&1 || true
     elif [[ -n "${WAYLAND_DISPLAY:-}" ]] && command -v waybar >/dev/null 2>&1; then
-        waybar >/dev/null 2>&1 &
+        spawn_detached waybar
     fi
     if command -v makoctl >/dev/null 2>&1 && pgrep -x mako >/dev/null 2>&1; then
         makoctl reload >/dev/null 2>&1 || true

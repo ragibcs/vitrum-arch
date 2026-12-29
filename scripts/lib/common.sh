@@ -21,7 +21,7 @@ export VITRUM_USER_WALLPAPER_DIR="${VITRUM_USER_WALLPAPER_DIR:-$HOME/Pictures/Wa
 export VITRUM_BACKUP_DIR="${VITRUM_BACKUP_DIR:-$VITRUM_STATE_DIR/backups}"
 export VITRUM_BIN_DIR="${VITRUM_BIN_DIR:-$HOME/.local/bin}"
 
-export VITRUM_VERSION="2.2.0"
+export VITRUM_VERSION="2.3.0"
 
 # ---------------------------------------------------------------------------
 # Terminal Styling (gracefully degrades if non-TTY)
@@ -82,9 +82,19 @@ get_state() {
     local default="${2:-}"
     local file="$VITRUM_STATE_DIR/$key"
     if [[ -f "$file" ]]; then
-        cat "$file"
+        tr -d '\r\n' < "$file"
     else
         printf "%s" "$default"
+    fi
+}
+
+# Launch a long-lived background daemon completely detached from caller FDs
+spawn_detached() {
+    if command -v setsid >/dev/null 2>&1; then
+        setsid -f "$@" </dev/null >/dev/null 2>&1
+    else
+        nohup "$@" </dev/null >/dev/null 2>&1 &
+        disown || true
     fi
 }
 
@@ -167,6 +177,12 @@ backup_existing_configs() {
     if [[ "$backed_up" -eq 1 ]]; then
         log_ok "Backed up existing configs to $dest"
         set_state "last_backup" "$dest"
+        # Rotate backups cleanly — keep only the 5 most recent snapshots
+        local old_backups
+        mapfile -t old_backups < <(find "$VITRUM_BACKUP_DIR" -mindepth 1 -maxdepth 1 -type d | sort | head -n -5)
+        if [[ "${#old_backups[@]}" -gt 0 ]]; then
+            rm -rf "${old_backups[@]}"
+        fi
     fi
 }
 

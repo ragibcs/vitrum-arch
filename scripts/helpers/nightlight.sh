@@ -16,7 +16,7 @@ enable_nl() {
     fi
     if [[ -n "${WAYLAND_DISPLAY:-}" ]]; then
         pkill -x hyprsunset >/dev/null 2>&1 || true
-        hyprsunset -t "$TEMP_WARM" >/dev/null 2>&1 &
+        spawn_detached hyprsunset -t "$TEMP_WARM"
     fi
     set_state "nightlight" "on"
     [[ "$quiet" == "--quiet" ]] || notify_user "Night Light Enabled" "Warm eye-care filter (${TEMP_WARM}K)"

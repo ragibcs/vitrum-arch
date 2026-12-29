@@ -63,7 +63,7 @@ After rebooting, log into **Vitrum OS** — on first login, the sleek **Welcome 
 
 Vitrum is inspired by [HyDE](https://github.com/HyDE-Project/HyDE), rebuilt from the ground up to deliver a **richer, modern Liquid Glass OS** at **a fraction of the CPU, RAM, and GPU cost**:
 
-| Metric / Feature | **Vitrum OS v2.2** | Heavy Hyprland Suites (HyDE, etc.) | Full DEs (GNOME / KDE) |
+| Metric / Feature | **Vitrum OS v2.3** | Heavy Hyprland Suites (HyDE, etc.) | Full DEs (GNOME / KDE) |
 | :--- | :--- | :--- | :--- |
 | **Idle Desktop RAM** | **~100–135 MB** *(zero Python/GTK tray applets!)* | 450–750 MB | 800 MB – 1.4 GB |
 | **Idle CPU Wakeups** | **Near 0%** *(signal-driven Waybar, DBus MPRIS, VFR)* | Frequent 1s shell polling loops | Background indexers & services |

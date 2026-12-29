@@ -179,6 +179,11 @@ EOF
     render_template "$repo_root/configs/hypr/hyprlock.conf.tmpl" "$XDG_CONFIG_HOME/hypr/hyprlock.conf"
     render_template "$repo_root/configs/starship/starship.toml.tmpl" "$XDG_CONFIG_HOME/starship.toml"
 
+    # Keep Rofi icon theme aligned with dark/light theme preference
+    if [[ -f "$XDG_CONFIG_HOME/rofi/config.rasi" && -n "${ICON_THEME_NAME:-}" ]]; then
+        sed -i "s/icon-theme: \"[^\"]*\"/icon-theme: \"${ICON_THEME_NAME}\"/" "$XDG_CONFIG_HOME/rofi/config.rasi" 2>/dev/null || true
+    fi
+
     # 3. Apply GTK / Desktop dark/light preference
     apply_gtk_theme
 

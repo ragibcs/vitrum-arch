@@ -54,7 +54,7 @@ mkdir -p "$(dirname "$TARGET_DIR")"
 
 if [[ -d "$TARGET_DIR/.git" ]]; then
     info "Existing Vitrum repo found at $TARGET_DIR — pulling latest..."
-    git -C "$TARGET_DIR" fetch origin "$REPO_BRANCH" --depth=1
+    git -C "$TARGET_DIR" fetch origin "$REPO_BRANCH"
     git -C "$TARGET_DIR" checkout "$REPO_BRANCH" >/dev/null 2>&1 || true
     git -C "$TARGET_DIR" pull --ff-only origin "$REPO_BRANCH" || warn "Pull skipped; continuing with local tree."
 else

@@ -104,11 +104,40 @@ for theme_dir in "$REPO_ROOT/themes"/*; do
     fi
 done
 
-echo "==> 5. Testing install.sh --dry-run..."
+echo "==> 5. Testing install.sh --dry-run & input validation..."
 if "$REPO_ROOT/install.sh" --dry-run --yes >/dev/null; then
     ok "install.sh --dry-run completed cleanly"
 else
     fail "install.sh --dry-run failed"
+fi
+if ! "$REPO_ROOT/install.sh" --dry-run --perf invalid-tier >/dev/null 2>&1; then
+    ok "install.sh rejects invalid --perf tier early"
+else
+    fail "install.sh accepted invalid --perf tier"
+fi
+
+# Verify Rofi icon-theme syncs with light/dark themes
+(
+    # shellcheck source=../scripts/lib/theme-engine.sh
+    source "$REPO_ROOT/scripts/lib/theme-engine.sh"
+    apply_theme "liquid-glass-light" 1 1 >/dev/null
+)
+if grep -q 'icon-theme: "Papirus-Light"' "$XDG_CONFIG_HOME/rofi/config.rasi"; then
+    ok "Rofi icon-theme syncs with Light/Dark theme switch"
+else
+    fail "Rofi icon-theme did not update for liquid-glass-light"
+fi
+
+# Verify backup rotation keeps at most 5 snapshots
+for i in 1 2 3 4 5 6 7; do
+    mkdir -p "$XDG_STATE_HOME/vitrum/backups/20260101-00000${i}"
+done
+"$REPO_ROOT/scripts/vitrum" backup >/dev/null
+bcount="$(find "$XDG_STATE_HOME/vitrum/backups" -mindepth 1 -maxdepth 1 -type d | wc -l)"
+if [[ "$bcount" -le 5 ]]; then
+    ok "Backup rotation bounded to $bcount snapshots (<=5)"
+else
+    fail "Backup rotation failed ($bcount snapshots present)"
 fi
 
 echo "==> 6. Testing vitrum CLI, 4-tier perf-mode, bar-style & nightlight..."

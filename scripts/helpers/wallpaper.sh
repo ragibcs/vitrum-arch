@@ -26,19 +26,19 @@ ensure_daemon() {
     case "$backend" in
         awww)
             if ! pgrep -x awww-daemon >/dev/null 2>&1; then
-                awww-daemon --format xrgb >/dev/null 2>&1 &
+                spawn_detached awww-daemon --format xrgb
                 sleep 0.4
             fi
             ;;
         swww)
             if ! pgrep -x swww-daemon >/dev/null 2>&1; then
-                swww-daemon --format xrgb >/dev/null 2>&1 &
+                spawn_detached swww-daemon --format xrgb
                 sleep 0.4
             fi
             ;;
         hyprpaper)
             if ! pgrep -x hyprpaper >/dev/null 2>&1; then
-                hyprpaper >/dev/null 2>&1 &
+                spawn_detached hyprpaper
                 sleep 0.4
             fi
             ;;
@@ -143,17 +143,21 @@ menu_wallpaper() {
     mapfile -t walls < <(list_all_wallpapers)
     [[ "${#walls[@]}" -gt 0 ]] || die "No wallpapers found."
 
-    local choice
+    local choice label w tag
     choice="$(
         for w in "${walls[@]}"; do
-            printf '%s\0icon\x1f%s\n' "$(basename "$w")" "$w"
+            tag="vitrum"
+            [[ "$w" == "$VITRUM_USER_WALLPAPER_DIR"* ]] && tag="user"
+            label="$(basename "$w") (${tag})"
+            printf '%s\0icon\x1f%s\n' "$label" "$w"
         done | rofi -dmenu -i -p "󰸉 Wallpaper" -theme "$XDG_CONFIG_HOME/rofi/wallpaper.rasi"
     )" || exit 0
 
     [[ -n "$choice" ]] || exit 0
-    local w
     for w in "${walls[@]}"; do
-        if [[ "$(basename "$w")" == "$choice" ]]; then
+        tag="vitrum"
+        [[ "$w" == "$VITRUM_USER_WALLPAPER_DIR"* ]] && tag="user"
+        if [[ "$(basename "$w") (${tag})" == "$choice" ]]; then
             set_wallpaper "$w"
             break
         fi
@@ -171,19 +175,24 @@ dynamic_theme_from_wallpaper() {
     json="$(matugen image "$img" --json hex --mode dark 2>/dev/null)" || die "matugen failed to extract palette from $img"
 
     local primary secondary bg fg surface outline err
-    primary="$(jq -r '.colors.dark.primary // .colors.primary.dark // "#7dd3fc"' <<< "$json")"
-    secondary="$(jq -r '.colors.dark.tertiary // .colors.tertiary.dark // "#a78bfa"' <<< "$json")"
-    bg="$(jq -r '.colors.dark.surface // .colors.surface.dark // "#0e1525"' <<< "$json")"
-    fg="$(jq -r '.colors.dark.on_surface // .colors.on_surface.dark // "#f8fafc"' <<< "$json")"
-    surface="$(jq -r '.colors.dark.surface_container // .colors.surface_container.dark // "#1e293b"' <<< "$json")"
-    outline="$(jq -r '.colors.dark.outline // .colors.outline.dark // "#64748b"' <<< "$json")"
-    err="$(jq -r '.colors.dark.error // .colors.error.dark // "#fb7185"' <<< "$json")"
+    # Support matugen v2 & v3 JSON schemas with safe Liquid Glass fallbacks
+    primary="$(jq -r '.colors.dark.primary // .colors.primary.dark.color // .colors.primary.dark // "#7dd3fc"' <<< "$json")"
+    secondary="$(jq -r '.colors.dark.tertiary // .colors.tertiary.dark.color // .colors.tertiary.dark // "#a78bfa"' <<< "$json")"
+    bg="$(jq -r '.colors.dark.surface // .colors.surface.dark.color // .colors.surface.dark // "#0e1525"' <<< "$json")"
+    fg="$(jq -r '.colors.dark.on_surface // .colors.on_surface.dark.color // .colors.on_surface.dark // "#f8fafc"' <<< "$json")"
+    surface="$(jq -r '.colors.dark.surface_container // .colors.surface_container.dark.color // .colors.surface_container.dark // "#1e293b"' <<< "$json")"
+    outline="$(jq -r '.colors.dark.outline // .colors.outline.dark.color // .colors.outline.dark // "#64748b"' <<< "$json")"
+    err="$(jq -r '.colors.dark.error // .colors.error.dark.color // .colors.error.dark // "#fb7185"' <<< "$json")"
 
-    # Strip leading '#' for Hyprland/Foot hex formats
+    # Normalize & validate 6-char hex values before RGB conversion
     local p_hex="${primary#\#}"
     local s_hex="${secondary#\#}"
     local bg_hex="${bg#\#}"
     local fg_hex="${fg#\#}"
+    [[ "$p_hex"  =~ ^[0-9a-fA-F]{6}$ ]] || { p_hex="7dd3fc"; primary="#7dd3fc"; }
+    [[ "$s_hex"  =~ ^[0-9a-fA-F]{6}$ ]] || { s_hex="a78bfa"; secondary="#a78bfa"; }
+    [[ "$bg_hex" =~ ^[0-9a-fA-F]{6}$ ]] || { bg_hex="0e1525"; bg="#0e1525"; }
+    [[ "$fg_hex" =~ ^[0-9a-fA-F]{6}$ ]] || { fg_hex="f8fafc"; fg="#f8fafc"; }
 
     # Convert hex bg to r, g, b for frosted glass rgba()
     local r=$((16#${bg_hex:0:2}))
@@ -217,8 +226,8 @@ HYPR_SHADOW_RANGE="24"
 HYPR_SHADOW_POWER="3"
 HYPR_SHADOW_COLOR="rgba(00000088)"
 HYPR_SHADOW_INACTIVE="rgba(00000044)"
-HYPR_BLUR_SIZE="7"
-HYPR_BLUR_PASSES="3"
+HYPR_BLUR_SIZE="6"
+HYPR_BLUR_PASSES="2"
 HYPR_BLUR_NOISE="0.015"
 HYPR_BLUR_CONTRAST="0.98"
 HYPR_BLUR_BRIGHTNESS="1.03"

@@ -25,8 +25,13 @@ case "$mode" in
         wl-copy < "$OUT"
         ;;
     window)
-        geom="$(hyprctl activewindow -j | jq -r '"\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])"')"
-        grim -g "$geom" "$OUT"
+        geom="$(hyprctl activewindow -j 2>/dev/null | jq -r 'if .size and .size[0] > 0 then "\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])" else empty end')"
+        if [[ -z "$geom" ]]; then
+            notify-send -a "Vitrum" "Screenshot" "No active window focused — capturing fullscreen" >/dev/null 2>&1 || true
+            grim "$OUT"
+        else
+            grim -g "$geom" "$OUT"
+        fi
         wl-copy < "$OUT"
         ;;
     *)
