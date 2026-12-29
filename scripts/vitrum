@@ -20,18 +20,21 @@ ${C_BOLD}Usage:${C_RESET}
   vitrum <command> [args]
 
 ${C_BOLD}Commands:${C_RESET}
-  ${C_CYAN}update${C_RESET} [--with-pkgs]         Pull latest updates, sync core configs (preserves user overrides!)
-  ${C_CYAN}theme${C_RESET} [name|list|menu]       Switch theme instantly (default: interactive Rofi picker)
-  ${C_CYAN}wallpaper${C_RESET} [menu|next|set|dynamic]  Manage wallpapers & Matugen dynamic glass colors
-  ${C_CYAN}perf${C_RESET} [glass|balanced|eco|toggle|status]  Switch GPU/visual performance tier
-  ${C_CYAN}keybinds${C_RESET}                     Open searchable keybindings cheatsheet
-  ${C_CYAN}reload${C_RESET}                       Hot-reload Hyprland, Waybar & Mako
-  ${C_CYAN}doctor${C_RESET}                       Show system health, GPU, active theme & live RAM usage
-  ${C_CYAN}backup${C_RESET}                       Snapshot current ~/.config desktop files
-  ${C_CYAN}restore${C_RESET} [backup-dir]         Restore most recent (or specified) config snapshot
-  ${C_CYAN}clip-clear${C_RESET}                   Wipe cliphist clipboard history
-  ${C_CYAN}uninstall${C_RESET}                    Cleanly remove Vitrum configs (offers backup restore)
-  ${C_CYAN}version${C_RESET}                      Show Vitrum version & active state
+  ${C_CYAN}update${C_RESET} [--with-pkgs]                Pull latest updates, sync core configs (preserves user overrides!)
+  ${C_CYAN}theme${C_RESET} [name|list|menu]              Visual Theme Gallery (12 modern Liquid Glass themes)
+  ${C_CYAN}wallpaper${C_RESET} [menu|next|set|dynamic]   Manage wallpapers & Matugen dynamic glass colors
+  ${C_CYAN}perf${C_RESET} [ultra-glass|glass|balanced|eco|toggle]  Switch GPU/visual performance tier
+  ${C_CYAN}bar${C_RESET} [floating|slim|bottom|toggle]   Switch Waybar layout live
+  ${C_CYAN}control${C_RESET}                             Open Liquid Glass Control Center (Super+D)
+  ${C_CYAN}wifi${C_RESET} / ${C_CYAN}bluetooth${C_RESET}                     Zero-RAM Liquid Glass Wi-Fi / Bluetooth pickers
+  ${C_CYAN}nightlight${C_RESET} [on|off|toggle]          Toggle warm eye-care blue-light filter
+  ${C_CYAN}keybinds${C_RESET}                            Open searchable keybindings cheatsheet
+  ${C_CYAN}reload${C_RESET}                              Hot-reload Hyprland, Waybar & Mako
+  ${C_CYAN}doctor${C_RESET}                              Show system health, GPU, CPU & live RAM footprint
+  ${C_CYAN}backup${C_RESET} / ${C_CYAN}restore${C_RESET} [dir]              Snapshot or restore ~/.config desktop files
+  ${C_CYAN}clip-clear${C_RESET}                          Wipe cliphist clipboard history
+  ${C_CYAN}uninstall${C_RESET}                           Cleanly remove Vitrum configs (offers backup restore)
+  ${C_CYAN}version${C_RESET}                             Show Vitrum version & active state
 EOF
 }
 
@@ -56,6 +59,7 @@ deploy_managed_configs() {
     cp -f "$repo_root/configs/rofi/config.rasi"   "$XDG_CONFIG_HOME/rofi/config.rasi"
     cp -f "$repo_root/configs/rofi/wallpaper.rasi" "$XDG_CONFIG_HOME/rofi/wallpaper.rasi"
     cp -f "$repo_root/configs/rofi/powermenu.rasi" "$XDG_CONFIG_HOME/rofi/powermenu.rasi"
+    cp -f "$repo_root/configs/rofi/theme-picker.rasi" "$XDG_CONFIG_HOME/rofi/theme-picker.rasi"
     cp -f "$repo_root/configs/fastfetch/config.jsonc" "$XDG_CONFIG_HOME/fastfetch/config.jsonc"
     cp -f "$repo_root/configs/btop/btop.conf"     "$XDG_CONFIG_HOME/btop/btop.conf"
 
@@ -143,21 +147,32 @@ cmd_theme() {
             done < <(list_themes)
             ;;
         menu)
-            local active lines="" t file display desc mark choice selected
+            local active t file display wall wall_img mark choice selected
             active="$(get_state "theme" "liquid-glass")"
-            while IFS= read -r t; do
-                [[ -n "$t" ]] || continue
-                file="$(find_theme_file "$t")"
-                display="$(grep -m1 '^THEME_DISPLAY_NAME=' "$file" | cut -d'"' -f2)"
-                desc="$(grep -m1 '^THEME_DESCRIPTION=' "$file" | cut -d'"' -f2)"
-                mark="  "
-                [[ "$t" == "$active" ]] && mark="✦ "
-                lines+="${mark}${display:-$t}  —  ${desc:-} [${t}]"$'\n'
-            done < <(list_themes)
 
-            choice="$(printf "%s" "$lines" | rofi -dmenu -i -p "󰏘 Theme" \
-                -mesg "Active: ${active} · Select a Liquid Glass theme" \
-                -theme-str 'window { width: 680px; }')" || exit 0
+            choice="$(
+                while IFS= read -r t; do
+                    [[ -n "$t" ]] || continue
+                    file="$(find_theme_file "$t")"
+                    display="$(grep -m1 '^THEME_DISPLAY_NAME=' "$file" | cut -d'"' -f2)"
+                    wall="$(grep -m1 '^THEME_WALLPAPER=' "$file" | cut -d'"' -f2)"
+                    wall_img=""
+                    if [[ -f "$VITRUM_WALLPAPER_DIR/${wall}.png" ]]; then
+                        wall_img="$VITRUM_WALLPAPER_DIR/${wall}.png"
+                    elif [[ -f "$wall" ]]; then
+                        wall_img="$wall"
+                    fi
+                    mark=""
+                    [[ "$t" == "$active" ]] && mark="✦ "
+                    if [[ -n "$wall_img" ]]; then
+                        printf '%s%s [%s]\0icon\x1f%s\n' "$mark" "${display:-$t}" "$t" "$wall_img"
+                    else
+                        printf '%s%s [%s]\n' "$mark" "${display:-$t}" "$t"
+                    fi
+                done < <(list_themes) | rofi -dmenu -i -p "󰏘 Theme Gallery" \
+                    -mesg "Active: ${active} · Pick a Liquid Glass Theme" \
+                    -theme "$XDG_CONFIG_HOME/rofi/theme-picker.rasi"
+            )" || exit 0
             [[ -n "$choice" ]] || exit 0
             selected="$(printf "%s" "$choice" | sed -n 's/.*\[\([^]]*\)\].*/\1/p')"
             [[ -n "$selected" ]] && apply_theme "$selected"
@@ -251,11 +266,14 @@ cmd_doctor() {
     printf "  Repo        : %s\n" "$repo_root"
     printf "  Active Theme: %s\n" "$(get_state "theme" "liquid-glass")"
     printf "  Perf Mode   : %s\n" "$(get_state "perf_mode" "glass")"
+    printf "  Bar Layout  : %s\n" "$(get_state "bar_style" "floating")"
+    printf "  Night Light : %s\n" "$(get_state "nightlight" "off")"
     printf "  GPU Profile : %s\n" "$(detect_gpu)"
+    printf "  CPU Load    : %s\n" "$(cut -d' ' -f1-3 /proc/loadavg 2>/dev/null || echo "n/a")"
     printf "  Form Factor : %s\n" "$(is_laptop && echo "Laptop (Battery)" || echo "Desktop")"
 
     log_step "Core Binaries"
-    local bins=(Hyprland waybar rofi foot mako hyprlock hypridle cliphist grim slurp satty matugen)
+    local bins=(Hyprland waybar rofi foot mako hyprlock hypridle hyprsunset cliphist grim slurp satty matugen)
     local b
     for b in "${bins[@]}"; do
         if command -v "$b" >/dev/null 2>&1; then
@@ -320,6 +338,11 @@ main() {
         theme)      cmd_theme "$@" ;;
         wallpaper)  exec "$repo_root/scripts/helpers/wallpaper.sh" "$@" ;;
         perf)       exec "$repo_root/scripts/helpers/perf-mode.sh" "$@" ;;
+        bar)        exec "$repo_root/scripts/helpers/bar-style.sh" "$@" ;;
+        control)    exec "$repo_root/scripts/helpers/control-center.sh" ;;
+        wifi)       exec "$repo_root/scripts/helpers/wifi-menu.sh" ;;
+        bluetooth)  exec "$repo_root/scripts/helpers/bluetooth-menu.sh" ;;
+        nightlight) exec "$repo_root/scripts/helpers/nightlight.sh" "$@" ;;
         keybinds)   exec "$repo_root/scripts/helpers/keybinds.sh" ;;
         reload)     cmd_reload ;;
         doctor)     cmd_doctor ;;

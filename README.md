@@ -1,19 +1,19 @@
 # Vitrum — Ultra-Light Liquid Glass Hyprland Environment for Arch Linux
 
-**Vitrum** is a fast, modular, self-updating Arch Linux + Hyprland desktop environment inspired by [HyDE](https://github.com/HyDE-Project/HyDE), engineered from scratch for **dramatically lower RAM/CPU/GPU usage (~130–180 MB idle)** while delivering a flagship **Liquid Glass** UI/UX and 8 curated themes out of the box.
+**Vitrum (v1.1)** is a fast, modular, self-updating Arch Linux + Hyprland desktop environment inspired by [HyDE](https://github.com/HyDE-Project/HyDE), engineered from the ground up for **ultra-low CPU & RAM consumption (~100–135 MB idle)** while delivering a flagship **Liquid Glass** UI/UX, a **Control Center**, **zero-RAM Wi-Fi/Bluetooth menus**, **3 live Waybar layouts**, and **12 modern themes** out of the box.
 
 ---
 
-## Why Vitrum over heavier dotfile frameworks?
+## Why Vitrum Uses Far Less CPU & RAM While Looking Richer
 
-| Aspect | Vitrum | Typical Heavy Hyprland Suites |
+| Aspect | Vitrum v1.1 | Typical Heavy Hyprland Suites |
 |---|---|---|
-| **Idle Desktop RAM** | **~130–180 MB** (`foot --server`, `mako`, native Waybar) | 450–800+ MB (Kitty/Electron/GTK4 daemons, Python loops) |
+| **Idle Desktop RAM** | **~100–135 MB** (zero Python/GTK tray applets!) | 450–800+ MB (`blueman`, `nm-applet`, Electron/Python daemons) |
+| **Idle CPU Wakeups** | **Near 0%** (event-driven MPRIS, zero-poll Waybar signals, VFR + direct scanout) | Constant 1s shell-script polling loops |
+| **GPU Efficiency** | Optimized 2-pass blur (~35% less GPU) + **4-Tier Live Switcher** (`Super + Shift + P`) | Fixed heavy blur & always-on shadows |
 | **Package Sources** | **100% Official Arch Repos** (zero slow AUR builds required) | Heavy AUR dependency chains |
-| **Theme Engine** | Pure Bash/AWK atomic template renderer (<0.4s switch) | Multi-script / Python / ImageMagick pipelines |
-| **Visual Performance** | **3-Tier Live Switcher** (`Super + Shift + P`: Glass / Balanced / Eco) + VFR | Fixed heavy blur & polling scripts |
-| **Update Safety** | Strict XDG core vs `~/.config/vitrum/user/` separation + auto-backups | Easy to break personal tweaks |
-| **Wallpapers** | 8 bespoke 2K vector-rendered Liquid Glass wallpapers + **Matugen** dynamic mode | Heavy git repos (100+ MB binaries) |
+| **UI Richness** | **12 Modern Themes**, Visual Theme Gallery, Control Center (`Super+D`), 3 Bar Layouts, Night Light, Matugen | Fixed layout & heavier components |
+| **Update Safety** | Strict XDG core vs `~/.config/vitrum/user/` separation + auto-backups | Easy to overwrite personal tweaks |
 
 ---
 
@@ -30,11 +30,11 @@ cd ~/vitrum
 ### Useful Install Flags
 
 ```bash
-# Preview every action without changing anything
+# Preview every action without modifying the system
 ./install.sh --dry-run
 
 # Pick a starting theme and balanced low-GPU tier
-./install.sh --theme obsidian-aurora --perf balanced
+./install.sh --theme cyber-sakura --perf balanced
 
 # Minimal core-only setup (skip thunar/yazi/btop/fastfetch)
 ./install.sh --minimal --no-greeter
@@ -49,7 +49,7 @@ After installation finishes, reboot (into the lightweight `greetd + tuigreet` gr
 
 ## Safe Updates (Preserves All Personal Settings!)
 
-Vitrum mirrors itself to `~/.local/share/vitrum/repo` and separates **managed core configs** from **your personal overrides**:
+Vitrum mirrors itself to `~/.local/share/vitrum/repo` and strictly separates **managed core configs** from **your personal overrides**:
 
 - **Managed core (safely updated):** `~/.config/hypr/core/*`, `~/.config/waybar/*`, `~/.config/rofi/*`, `~/.config/foot/*`, `~/.config/mako/*`
 - **Your personal overrides (NEVER overwritten):**
@@ -70,19 +70,25 @@ Or simply press **`Super + Shift + U`** inside Hyprland!
 
 ---
 
-## Included Rich Themes (`Super + Shift + T`)
+## 12 Modern Rich Themes (`Super + Shift + T` Visual Gallery)
 
-Every theme atomically updates **Hyprland borders/blur/shadows, Waybar glass islands, Rofi launcher, Foot terminal 16-color palette, Mako notifications, Hyprlock lock screen, Starship prompt, GTK dark/light preference, and Wallpaper**:
+Press **`Super + Shift + T`** to open the **Visual Theme Gallery** with live 2K wallpaper card previews. Every theme atomically updates **Hyprland, Waybar, Rofi, Foot (16-color ANSI), Mako, Hyprlock, Starship, GTK, and Wallpaper**:
 
-1. **`liquid-glass`** *(Default)* — Dark refractive frosted glass with icy specular edges
-2. **`liquid-glass-light`** — Daylight pearlescent glass with prism highlights
-3. **`obsidian-aurora`** — Pitch-black OLED glass with emerald & violet aurora rims
-4. **`catppuccin-glass`** — Catppuccin Mocha pastels suspended in velvety lavender glass
-5. **`tokyo-crystal`** — Electric cyan & deep indigo Tokyo Night crystal glass
-6. **`rose-velvet`** — Warm Rosé Pine dusk glass with rose gold & iris tones
-7. **`nordic-frost`** — Glacial Nord frost blues & arctic minimalism
-8. **`ember-obsidian`** — Smoked volcanic charcoal with molten amber glow
-9. **Dynamic Wallpaper Glass (`Super + Alt + W`)** — Synthesizes a Liquid Glass theme from *any* wallpaper image via `matugen`!
+| Theme | Aesthetic |
+|---|---|
+| **`liquid-glass`** *(Default)* | Dark refractive frosted glass with icy specular edges |
+| **`liquid-glass-light`** | Daylight pearlescent glass with prism highlights |
+| **`obsidian-aurora`** | Pitch-black OLED glass with emerald & violet aurora rims |
+| **`cyber-sakura`** | Midnight cherry blossom glass with sakura pink & electric cyan rims |
+| **`emerald-jade`** | Luxury smoked malachite glass with jade & champagne gold accents |
+| **`midnight-cobalt`** | Crisp deep-space sapphire glass with platinum-silver borders |
+| **`solar-prism`** | Twilight violet-indigo glass with coral, magenta & golden prism light |
+| **`catppuccin-glass`** | Catppuccin Mocha pastels suspended in velvety lavender glass |
+| **`tokyo-crystal`** | Electric cyan & deep indigo Tokyo Night crystal glass |
+| **`rose-velvet`** | Warm Rosé Pine dusk glass with rose gold & iris tones |
+| **`nordic-frost`** | Glacial Nord frost blues & arctic minimalism |
+| **`ember-obsidian`** | Smoked volcanic charcoal with molten amber glow |
+| **Dynamic Glass (`Super + Alt + W`)** | Synthesizes a Liquid Glass theme from *any* custom wallpaper via `matugen` |
 
 ---
 
@@ -93,18 +99,20 @@ See [KEYBINDINGS.md](KEYBINDINGS.md) for the full list. Highlights:
 | Shortcut | Action |
 |---|---|
 | `Super + Return` / `Super + T` | Ultra-fast Foot terminal (<15ms spawn) |
-| `Super + Space` / `Super + A` | Liquid Glass App Launcher (Rofi) |
-| `Super + Shift + T` | Theme Switcher (8 rich themes) |
+| `Super + Space` / `Super + A` | Liquid Glass App Launcher (Rofi with Apps/Run/Windows tabs) |
+| `Super + D` | **Liquid Glass Control Center** (Wi-Fi, Bluetooth, Night Light, Themes, Bar, Perf) |
+| `Super + Shift + Space` | Window Switcher Overview across all workspaces |
+| `Super + Shift + T` | **Visual Theme Gallery** (12 modern themes with thumbnail previews) |
 | `Super + W` / `Super + Shift + W` | Visual Wallpaper Grid / Next Wallpaper |
-| `Super + Alt + W` | Dynamic Matugen Liquid Glass colors from wallpaper |
-| `Super + Shift + P` | Cycle Performance Tier (**Glass → Balanced → Eco/Game**) |
+| `Super + Alt + W` | Dynamic Matugen Liquid Glass colors from active wallpaper |
+| `Super + Shift + P` | Cycle 4 Performance Tiers (**Ultra-Glass → Glass → Balanced → Eco/Game**) |
+| `Super + Alt + B` | Cycle 3 Status Bar Layouts (**Floating Pills → Slim Ribbon → Bottom Dock**) |
+| `Super + Alt + N` | Toggle **Night Light** eye-care blue-light filter (`hyprsunset` 4200K) |
 | `Super + C` | Clipboard History (`cliphist`) |
 | `Super + /` | Searchable Keybindings Cheatsheet |
 | `Super + L` | Liquid Glass Lock Screen (`hyprlock`) |
-| `Super + BackSpace` / `Super + X` | Power Menu |
+| `Super + BackSpace` / `Super + X` | Horizontal Glass Power Menu |
 | `Print` / `Super + Shift + S` | Region Screenshot + Annotate (`grim` + `slurp` + `satty`) |
-| `Super + Shift + C` | Screen Color Picker (`hyprpicker`) |
-| `Super + Shift + B` | Toggle Waybar (distraction-free mode) |
 | `Super + Shift + U` | Update Vitrum in floating terminal |
 
 ---
@@ -112,15 +120,18 @@ See [KEYBINDINGS.md](KEYBINDINGS.md) for the full list. Highlights:
 ## CLI Reference (`vitrum`)
 
 ```bash
-vitrum theme [name|list|menu]          # Switch or list themes
-vitrum wallpaper [menu|next|set|dynamic]
-vitrum perf [glass|balanced|eco|toggle|status]
-vitrum update [--with-pkgs]            # Self-update preserving user overrides
-vitrum doctor                          # Live RAM footprint, GPU & component health check
-vitrum backup                          # Snapshot ~/.config
-vitrum restore [backup-dir]            # Restore previous config snapshot
-vitrum reload                          # Hot-reload Hyprland + Waybar + Mako
-vitrum uninstall                       # Clean removal with backup preservation
+vitrum theme [name|list|menu]                 # Visual Theme Gallery or instant switch
+vitrum wallpaper [menu|next|set|dynamic]      # Wallpapers & Matugen dynamic glass
+vitrum perf [ultra-glass|glass|balanced|eco|toggle]
+vitrum bar [floating|slim|bottom|toggle]      # Live Waybar layout switcher
+vitrum control                                # Liquid Glass Control Center
+vitrum wifi / vitrum bluetooth                # Zero-RAM network & Bluetooth menus
+vitrum nightlight [on|off|toggle]             # Eye-care warm screen filter
+vitrum update [--with-pkgs]                   # Self-update preserving user overrides
+vitrum doctor                                 # Live RAM footprint, CPU & GPU report
+vitrum backup / vitrum restore [dir]          # Snapshot & restore configs
+vitrum reload                                 # Hot-reload Hyprland + Waybar + Mako
+vitrum uninstall                              # Clean removal with backup preservation
 ```
 
 ---

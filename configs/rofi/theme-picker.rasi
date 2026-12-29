@@ -1,0 +1,38 @@
+/* Vitrum — Visual Theme Gallery Grid (Live Wallpaper Card Previews!) */
+@import "~/.config/rofi/theme.rasi"
+
+window {
+    width: 920px;
+    padding: 20px;
+}
+
+mainbox {
+    children: [ "inputbar", "message", "listview" ];
+    spacing: 14px;
+}
+
+listview {
+    columns: 4;
+    lines: 3;
+    spacing: 12px;
+    fixed-columns: true;
+}
+
+element {
+    orientation: vertical;
+    padding: 10px;
+    border-radius: 16px;
+    spacing: 8px;
+    background-color: @glass-surface;
+}
+
+element-icon {
+    size: 170px;
+    horizontal-align: 0.5;
+    border-radius: 11px;
+}
+
+element-text {
+    horizontal-align: 0.5;
+    font: "Inter SemiBold 10";
+}

@@ -136,7 +136,7 @@ decoration {
     blur {
         enabled = true
         size = ${HYPR_BLUR_SIZE:-6}
-        passes = ${HYPR_BLUR_PASSES:-3}
+        passes = ${HYPR_BLUR_PASSES:-2}
         new_optimizations = true
         xray = false
         ignore_opacity = true

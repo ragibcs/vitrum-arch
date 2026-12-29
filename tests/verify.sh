@@ -106,11 +106,37 @@ else
     fail "install.sh --dry-run failed"
 fi
 
-echo "==> 6. Testing vitrum CLI list/version/doctor..."
+echo "==> 6. Testing vitrum CLI, 4-tier perf-mode, bar-style & nightlight..."
 if "$REPO_ROOT/scripts/vitrum" theme list >/dev/null && "$REPO_ROOT/scripts/vitrum" version >/dev/null; then
     ok "vitrum CLI commands functional"
 else
     fail "vitrum CLI command failed"
+fi
+
+for tier in ultra-glass glass balanced eco; do
+    "$REPO_ROOT/scripts/helpers/perf-mode.sh" set "$tier" --quiet
+    status_out="$("$REPO_ROOT/scripts/helpers/perf-mode.sh" status-json)"
+    if python3 -c "import json, sys; d=json.loads(sys.argv[1]); assert d['class']=='$tier'" "$status_out" 2>/dev/null; then
+        ok "Perf tier verified: $tier"
+    else
+        fail "Perf tier failed: $tier"
+    fi
+done
+
+for bstyle in floating slim bottom; do
+    "$REPO_ROOT/scripts/helpers/bar-style.sh" set "$bstyle" --quiet
+    if python3 -c "import json, sys; json.load(open(sys.argv[1]))" "$XDG_CONFIG_HOME/waybar/config.jsonc" 2>/dev/null; then
+        ok "Waybar layout valid JSON: $bstyle"
+    else
+        fail "Waybar layout broke JSON: $bstyle"
+    fi
+done
+
+"$REPO_ROOT/scripts/helpers/nightlight.sh" off >/dev/null 2>&1 || true
+if [[ "$("$REPO_ROOT/scripts/helpers/nightlight.sh" status | tr -d '\n')" == "off" ]]; then
+    ok "Night Light state management verified"
+else
+    fail "Night Light state check failed"
 fi
 
 echo ""

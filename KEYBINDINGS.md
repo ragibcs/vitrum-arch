@@ -8,21 +8,25 @@ Press **`Super + /`** anytime inside Hyprland to open the live, searchable keybi
 |---|---|
 | `Super + Return` or `Super + T` | Open Terminal (`footclient`) |
 | `Super + Shift + Return` | Open Floating Terminal |
-| `Super + Space` or `Super + A` | App Launcher (Rofi Liquid Glass) |
+| `Super + Space` or `Super + A` | App Launcher (Rofi Liquid Glass with Apps/Run/Windows tabs) |
+| `Super + Shift + Space` | Window Switcher Overview |
 | `Super + E` | GUI File Manager (`thunar`) |
 | `Super + Shift + E` | Fast TUI File Manager (`yazi`) |
 | `Super + B` | Default Web Browser |
 | `Super + Escape` | System Resource Monitor (`btop`) |
 
-## Rich UI/UX, Themes & System
+## Rich UI/UX, Control Center, Themes & System (0 MB Idle RAM)
 
 | Shortcut | Action |
 |---|---|
-| `Super + Shift + T` | Interactive Theme Switcher (8 Liquid Glass Themes) |
+| `Super + D` | **Liquid Glass Control Center** (Wi-Fi, Bluetooth, Night Light, Themes, Bar, Perf) |
+| `Super + Shift + T` | **Visual Theme Gallery** (12 Modern Liquid Glass Themes with previews) |
 | `Super + W` | Visual Wallpaper Picker Grid |
 | `Super + Shift + W` | Cycle Next Wallpaper |
 | `Super + Alt + W` | Generate Dynamic Liquid Glass Theme from Wallpaper (`matugen`) |
-| `Super + Shift + P` | Cycle Performance Tier (`Glass` → `Balanced` → `Eco/Game`) |
+| `Super + Shift + P` | Cycle 4 Performance Tiers (`Ultra-Glass` → `Glass` → `Balanced` → `Eco/Game`) |
+| `Super + Alt + B` | Cycle 3 Status Bar Layouts (`Floating` → `Slim` → `Bottom Dock`) |
+| `Super + Alt + N` | Toggle Night Light Eye-Care Filter (`hyprsunset` 4200K) |
 | `Super + C` | Clipboard History (`cliphist`) |
 | `Super + .` | Emoji & Symbol Picker |
 | `Super + /` | Searchable Keybinds Cheatsheet |
@@ -68,4 +72,4 @@ Press **`Super + /`** anytime inside Hyprland to open the live, searchable keybi
 | `Volume Up / Down / Mute` | PipeWire Volume + Mako Progress OSD |
 | `Mic Mute` | Toggle Microphone Mute + OSD |
 | `Brightness Up / Down` | Backlight Control + Mako Progress OSD |
-| `Media Play/Pause / Next / Prev` | `playerctl` Media Control |
+| `Media Play/Pause / Next / Prev` | `playerctl` Media Control (plus live MPRIS Waybar pill) |

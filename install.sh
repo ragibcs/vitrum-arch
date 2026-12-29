@@ -43,10 +43,11 @@ Usage: ./install.sh [options]
 
 Options:
   --theme <name>       Initial theme (default: liquid-glass)
-                       Available: liquid-glass, liquid-glass-light, obsidian-aurora,
-                                  catppuccin-glass, tokyo-crystal, rose-velvet,
-                                  nordic-frost, ember-obsidian
-  --perf <mode>        Initial performance tier: glass | balanced | eco (default: glass)
+                       Available (12): liquid-glass, liquid-glass-light, obsidian-aurora,
+                                       catppuccin-glass, tokyo-crystal, rose-velvet,
+                                       nordic-frost, ember-obsidian, cyber-sakura,
+                                       emerald-jade, midnight-cobalt, solar-prism
+  --perf <mode>        Initial performance tier: ultra-glass | glass | balanced | eco (default: glass)
   --minimal            Core packages only (skip extras like thunar/yazi/btop/fastfetch)
   --no-greeter         Skip installing greetd + tuigreet login manager
   --no-zram            Skip configuring zram-generator compressed swap

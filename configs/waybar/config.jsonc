@@ -17,7 +17,8 @@
     ],
 
     "modules-center": [
-        "clock"
+        "clock",
+        "mpris"
     ],
 
     "modules-right": [
@@ -28,8 +29,9 @@
         "wireplumber",
         "backlight",
         "network",
+        "bluetooth",
         "battery",
-        "custom/theme",
+        "custom/control",
         "custom/power"
     ],
 
@@ -57,18 +59,36 @@
 
     "hyprland/window": {
         "format": "{title}",
-        "max-length": 36,
+        "max-length": 34,
         "separate-outputs": true,
         "rewrite": {
-            "": "Vitrum Desktop"
+            "": "Vitrum"
         }
     },
 
     "clock": {
         "format": "󰥔  {:%H:%M  ·  %a %d %b}",
-        "format-alt": "󰃭  {:%Y-%m-%d  %H:%M:%S}",
+        "format-alt": "󰃭  {:%Y-%m-%d  %H:%M}",
         "tooltip-format": "<tt><small>{calendar}</small></tt>",
-        "interval": 30
+        "interval": 60
+    },
+
+    "mpris": {
+        "format": "{player_icon} {title}",
+        "format-paused": "{status_icon} <i>{title}</i>",
+        "max-length": 24,
+        "player-icons": {
+            "default": "󰎆",
+            "mpv": "󰐌",
+            "firefox": "󰈹",
+            "spotify": "󰓇"
+        },
+        "status-icons": {
+            "paused": "󰏤"
+        },
+        "on-click": "playerctl play-pause",
+        "on-scroll-up": "playerctl next",
+        "on-scroll-down": "playerctl previous"
     },
 
     "tray": {
@@ -79,20 +99,20 @@
     "custom/perf": {
         "exec": "~/.local/share/vitrum/repo/scripts/helpers/perf-mode.sh status-json",
         "return-type": "json",
-        "interval": 10,
+        "interval": "once",
         "signal": 8,
         "on-click": "~/.local/share/vitrum/repo/scripts/helpers/perf-mode.sh toggle"
     },
 
     "cpu": {
-        "interval": 4,
+        "interval": 5,
         "format": " {usage}%",
         "on-click": "footclient --app-id=vitrum-float -e btop",
         "tooltip": true
     },
 
     "memory": {
-        "interval": 5,
+        "interval": 8,
         "format": " {used:0.1f}G",
         "tooltip-format": "RAM: {used:0.2f} / {total:0.2f} GiB ({percentage}%)",
         "on-click": "footclient --app-id=vitrum-float -e btop"
@@ -118,16 +138,28 @@
     },
 
     "network": {
-        "interval": 10,
+        "interval": 15,
         "format-wifi": "󰖩 {signalStrength}%",
         "format-ethernet": "󰈀 Eth",
         "format-disconnected": "󰖪 Off",
-        "tooltip-format": "{ifname}: {ipaddr}/{cidr}\nESSID: {essid}",
-        "on-click": "nm-connection-editor"
+        "tooltip-format": "{ifname}: {ipaddr}/{cidr}\nSSID: {essid}\nClick: Liquid Glass Wi-Fi Menu",
+        "on-click": "~/.local/share/vitrum/repo/scripts/helpers/wifi-menu.sh",
+        "on-click-right": "nm-connection-editor"
+    },
+
+    "bluetooth": {
+        "format": "󰂯",
+        "format-connected": "󰂱 {num_connections}",
+        "format-disabled": "󰂲",
+        "format-off": "󰂲",
+        "tooltip-format": "Bluetooth: {status}\nClick: Liquid Glass Bluetooth Menu",
+        "tooltip-format-connected": "Connected:\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "• {device_alias}",
+        "on-click": "~/.local/share/vitrum/repo/scripts/helpers/bluetooth-menu.sh"
     },
 
     "battery": {
-        "interval": 15,
+        "interval": 30,
         "states": {
             "warning": 25,
             "critical": 12
@@ -138,11 +170,11 @@
         "format-icons": ["󰂎", "󰁺", "󰁼", "󰁾", "󰂀", "󰂂", "󰁹"]
     },
 
-    "custom/theme": {
-        "format": "󰏘",
-        "tooltip-format": "Switch Theme (Super+Shift+T) · Right-click: Wallpaper (Super+W)",
-        "on-click": "~/.local/share/vitrum/repo/scripts/vitrum theme menu",
-        "on-click-right": "~/.local/share/vitrum/repo/scripts/helpers/wallpaper.sh menu"
+    "custom/control": {
+        "format": "󰒓",
+        "tooltip-format": "Control Center (Super+D) · Right-click: Theme Gallery (Super+Shift+T)",
+        "on-click": "~/.local/share/vitrum/repo/scripts/helpers/control-center.sh",
+        "on-click-right": "~/.local/share/vitrum/repo/scripts/vitrum theme menu"
     },
 
     "custom/power": {

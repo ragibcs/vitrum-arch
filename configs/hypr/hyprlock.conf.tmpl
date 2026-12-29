@@ -13,21 +13,21 @@ background {
     color = {{LOCK_BG}}
     blur_passes = 3
     blur_size = 8
-    noise = 0.015
+    noise = 0.014
     contrast = 0.96
     brightness = 0.84
-    vibrancy = 0.24
+    vibrancy = 0.26
 }
 
-# Frosted Glass Clock Card
+# Frosted Liquid Glass Hero Card
 shape {
     monitor =
-    size = 420, 210
+    size = 440, 224
     color = {{LOCK_CARD}}
-    rounding = 28
+    rounding = 30
     border_size = 2
     border_color = {{LOCK_BORDER}}
-    position = 0, 120
+    position = 0, 126
     halign = center
     valign = center
 }
@@ -37,9 +37,9 @@ label {
     monitor =
     text = cmd[update:1000] echo "<b>$(date +'%H:%M')</b>"
     color = {{LOCK_TEXT}}
-    font_size = 76
+    font_size = 78
     font_family = Inter Bold
-    position = 0, 148
+    position = 0, 154
     halign = center
     valign = center
 }
@@ -51,19 +51,19 @@ label {
     color = {{LOCK_MUTED}}
     font_size = 18
     font_family = Inter Medium
-    position = 0, 62
+    position = 0, 68
     halign = center
     valign = center
 }
 
-# Greeting
+# User + Active Media / Battery Pill
 label {
     monitor =
-    text = <i>$USER · Vitrum</i>
+    text = cmd[update:15000] sh -c 'b=$(cat /sys/class/power_supply/BAT*/capacity 2>/dev/null | head -n1); m=$(playerctl metadata --format "󰎆 {{title}}" 2>/dev/null | cut -c1-32); out="$USER · Vitrum"; [ -n "$b" ] && out="$out · 󰁹 ${b}%"; [ -n "$m" ] && out="$out · $m"; echo "$out"'
     color = {{LOCK_MUTED}}
-    font_size = 13
-    font_family = Inter
-    position = 0, -40
+    font_size = 12.5
+    font_family = Inter Medium
+    position = 0, -28
     halign = center
     valign = center
 }
@@ -71,9 +71,9 @@ label {
 # Liquid Glass Password Input Pill
 input-field {
     monitor =
-    size = 320, 50
+    size = 330, 52
     outline_thickness = 2
-    dots_size = 0.26
+    dots_size = 0.25
     dots_spacing = 0.28
     dots_center = true
     outer_color = {{LOCK_BORDER}}
@@ -83,11 +83,11 @@ input-field {
     fade_timeout = 1000
     placeholder_text = <span foreground="##94a3b8">Unlock Session...</span>
     hide_input = false
-    rounding = 25
+    rounding = 26
     check_color = {{LOCK_ACCENT}}
     fail_color = {{LOCK_FAIL}}
     fail_text = <i>Authentication failed ($ATTEMPTS)</i>
-    position = 0, -96
+    position = 0, -90
     halign = center
     valign = center
 }
