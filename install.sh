@@ -104,6 +104,12 @@ optimize_pacman() {
 
 install_packages() {
     log_step "Installing Official Arch Linux Packages (Zero AUR Bloat)"
+
+    # Ensure pciutils is available on minimal fresh Arch before GPU auto-detection
+    if [[ "$DRY_RUN" -eq 0 ]] && ! command -v lspci >/dev/null 2>&1; then
+        sudo pacman -Sy --needed --noconfirm pciutils
+    fi
+
     local pkgs
     pkgs="$(read_pkg_list "$INSTALL_SCRIPT_DIR/packages/core.txt") $(read_pkg_list "$INSTALL_SCRIPT_DIR/packages/fonts.txt")"
     if [[ "$MINIMAL" -eq 0 ]]; then
@@ -118,7 +124,7 @@ install_packages() {
         amd)   pkgs+=" mesa vulkan-radeon libva-mesa-driver" ;;
         intel) pkgs+=" mesa vulkan-intel intel-media-driver" ;;
         nvidia)
-            log_info "NVIDIA GPU detected — ensuring nvidia-utils & egl-wayland are installed."
+            log_info "NVIDIA GPU detected — ensuring nvidia-utils, egl-wayland & DRM modeset are configured."
             pkgs+=" nvidia-utils egl-wayland libva-nvidia-driver"
             ;;
     esac
@@ -150,6 +156,21 @@ configure_services() {
 
     sudo systemctl enable --now NetworkManager.service >/dev/null 2>&1 || true
     sudo systemctl enable --now bluetooth.service >/dev/null 2>&1 || true
+
+    # Ensure user belongs to video & input groups (enables rootless brightnessctl on laptops)
+    sudo usermod -aG video,input "$USER" >/dev/null 2>&1 || true
+
+    # Standard XDG folders (~/Pictures, ~/Videos, ~/Downloads, etc.)
+    command -v xdg-user-dirs-update >/dev/null 2>&1 && xdg-user-dirs-update >/dev/null 2>&1 || true
+
+    # NVIDIA DRM modeset + fbdev auto-fix for fresh Arch installs
+    if [[ "$(detect_gpu)" == "nvidia" ]] && [[ ! -f /etc/modprobe.d/nvidia-vitrum.conf ]]; then
+        sudo tee /etc/modprobe.d/nvidia-vitrum.conf >/dev/null <<'EOF'
+# Vitrum OS — Required for smooth NVIDIA Wayland/Hyprland compositing
+options nvidia_drm modeset=1 fbdev=1
+EOF
+        log_ok "Configured NVIDIA DRM modeset=1 & fbdev=1 in /etc/modprobe.d/nvidia-vitrum.conf"
+    fi
 
     # PipeWire audio (user services)
     systemctl --user enable --now pipewire.service pipewire-pulse.service wireplumber.service >/dev/null 2>&1 || true

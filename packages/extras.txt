@@ -26,7 +26,8 @@ qt6ct
 kvantum
 kvantum-qt5
 
-# Media, Recording & Image Preview
+# Media, Browser, Recording & Image Preview
+firefox
 imv
 mpv
 wf-recorder

@@ -3,9 +3,15 @@
 hyprland
 xdg-desktop-portal-hyprland
 xdg-desktop-portal-gtk
+xdg-utils
+xdg-user-dirs
 hyprpolkitagent
+polkit
 qt5-wayland
 qt6-wayland
+fontconfig
+libnotify
+pciutils
 
 # Ultra-Light UI Stack (Liquid Glass — ~100-135 MB Total Idle RAM)
 waybar
