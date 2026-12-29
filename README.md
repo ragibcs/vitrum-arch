@@ -23,8 +23,21 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-FBBF24?style=for-the-badge" alt="MIT License"/></a>
 </p>
 
-[Quick 1-Command Install](#-one-command-fresh-arch-install) · [Why Vitrum?](#-why-vitrum-beats-heavy-dotfile-suites) · [15 Themes](#-15-modern-themes--30-wallpapers) · [Shortcuts](#-hyde-familiar--next-gen-shortcuts) · [Safe Updates](#-safe-one-command-updates) · [CLI Reference](#-vitrum-cli-reference)
+[Showcase Video](#-showcase-video--visuals) · [Quick Install](#-one-command-fresh-arch-install) · [Speed & RAM](#-why-vitrum-beats-heavy-dotfile-suites) · [15 Themes](#-15-modern-themes--30-wallpapers) · [Shortcuts](#-hyde-familiar--next-gen-shortcuts) · [Safe Updates](#-safe-one-command-updates) · [CLI](#-vitrum-cli-reference)
 
+</div>
+
+---
+
+## 🎬 Showcase Video & Visuals
+
+<div align="center">
+  <img src="assets/showcase/vitrum-showcase.gif" alt="Vitrum OS — 15 Liquid Glass Themes, Features & Performance Showcase" width="100%"/>
+  <br/>
+  <sub>
+    <b>Touring all 15 Liquid Glass themes, built-in zero-bloat controls, and speed/RAM benchmarks</b> ·
+    <a href="assets/showcase/vitrum-showcase.mp4"><b>▶ Watch / Download Full 720p 30fps MP4 Video</b></a>
+  </sub>
 </div>
 
 ---
@@ -63,6 +76,14 @@ After rebooting, log into **Vitrum OS** — on first login, the sleek **Welcome 
 
 Vitrum is inspired by [HyDE](https://github.com/HyDE-Project/HyDE), rebuilt from the ground up to deliver a **richer, modern Liquid Glass OS** at **a fraction of the CPU, RAM, and GPU cost**:
 
+<p align="center">
+  <img src="assets/showcase/features-performance.png" alt="Vitrum OS Speed & Ultra-Low RAM Comparison" width="100%"/>
+</p>
+
+<p align="center">
+  <img src="assets/showcase/features-overview.png" alt="Vitrum OS Built-In Features & Shortcuts Overview" width="100%"/>
+</p>
+
 | Metric / Feature | **Vitrum OS v2.3** | Heavy Hyprland Suites (HyDE, etc.) | Full DEs (GNOME / KDE) |
 | :--- | :--- | :--- | :--- |
 | **Idle Desktop RAM** | **~100–135 MB** *(zero Python/GTK tray applets!)* | 450–750 MB | 800 MB – 1.4 GB |
@@ -78,7 +99,11 @@ Vitrum is inspired by [HyDE](https://github.com/HyDE-Project/HyDE), rebuilt from
 
 ## 🎨 15 Modern Themes & 30 Wallpapers
 
-Press **`Super + Shift + T`** to open the **Visual Theme Gallery** (4×3 live wallpaper thumbnail grid). Switching a theme atomically updates **Hyprland borders/blur/groupbars, Waybar specular glass pills, Rofi launcher, Foot 16-color ANSI palette, Mako notifications, Starship prompt, GTK dark/light mode, and Wallpaper** in **<0.4 seconds** — using pure Bash/AWK (zero Python runtime).
+Press **`Super + Shift + T`** to open the **Visual Theme Gallery** (live wallpaper thumbnail grid). Switching a theme atomically updates **Hyprland borders/blur/groupbars, Waybar specular glass pills, Rofi launcher, Foot 16-color ANSI palette, Mako notifications, Starship prompt, GTK/Qt dark/light mode, and Wallpaper** in **<0.4 seconds** — using pure Bash/AWK (zero Python runtime).
+
+<p align="center">
+  <img src="assets/showcase/themes-gallery.png" alt="Vitrum OS — All 15 Liquid Glass Themes Visual Gallery" width="100%"/>
+</p>
 
 | Theme ID | Display Name | Palette Vibe | Accent |
 | :--- | :--- | :--- | :--- |
