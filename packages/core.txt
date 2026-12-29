@@ -1,0 +1,47 @@
+# Vitrum — Core Arch Linux Packages (Official Repos Only — Zero AUR Bloat)
+# Compositor & Wayland Core
+hyprland
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+hyprpolkitagent
+qt5-wayland
+qt6-wayland
+
+# Ultra-Light UI Stack (Liquid Glass)
+waybar
+rofi
+foot
+mako
+hyprlock
+hypridle
+awww
+
+# Clipboard, Screenshots & Color Tools
+wl-clipboard
+cliphist
+grim
+slurp
+satty
+hyprpicker
+
+# Audio, Brightness, Media & System Control
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+playerctl
+brightnessctl
+networkmanager
+network-manager-applet
+bluez
+bluez-utils
+blueman
+
+# Wallpaper SVG Renderer & Dynamic Theming
+librsvg
+matugen
+jq
+bc
+git
+curl
+unzip

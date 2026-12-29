@@ -1,0 +1,49 @@
+# Vitrum — Ultra-Light Foot Terminal (~6 MB RAM, <15ms Spawn)
+# Auto-rendered by Vitrum Theme Engine
+
+[main]
+font=JetBrainsMono Nerd Font:size=11
+pad=14x12 center
+dpi-aware=yes
+term=xterm-256color
+
+[scrollback]
+lines=10000
+
+[cursor]
+style=beam
+blink=yes
+color={{FOOT_CURSOR_FG}} {{FOOT_CURSOR_BG}}
+
+[mouse]
+hide-when-typing=yes
+
+[colors]
+alpha={{FOOT_ALPHA}}
+background={{FOOT_BG}}
+foreground={{FOOT_FG}}
+
+regular0={{FOOT_C0}}
+regular1={{FOOT_C1}}
+regular2={{FOOT_C2}}
+regular3={{FOOT_C3}}
+regular4={{FOOT_C4}}
+regular5={{FOOT_C5}}
+regular6={{FOOT_C6}}
+regular7={{FOOT_C7}}
+
+bright0={{FOOT_C8}}
+bright1={{FOOT_C9}}
+bright2={{FOOT_C10}}
+bright3={{FOOT_C11}}
+bright4={{FOOT_C12}}
+bright5={{FOOT_C13}}
+bright6={{FOOT_C14}}
+bright7={{FOOT_C15}}
+
+[key-bindings]
+clipboard-copy=Control+Shift+c XF86Copy
+clipboard-paste=Control+Shift+v XF86Paste
+font-increase=Control+plus Control+equal
+font-decrease=Control+minus
+font-reset=Control+0

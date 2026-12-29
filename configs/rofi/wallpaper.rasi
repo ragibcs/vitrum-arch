@@ -1,0 +1,31 @@
+/* Vitrum — Visual Thumbnail Grid Layout for Wallpaper Picker */
+@import "~/.config/rofi/theme.rasi"
+
+window {
+    width: 860px;
+}
+
+listview {
+    columns: 3;
+    lines: 2;
+    spacing: 14px;
+    fixed-columns: true;
+}
+
+element {
+    orientation: vertical;
+    padding: 12px;
+    border-radius: 16px;
+    spacing: 8px;
+}
+
+element-icon {
+    size: 220px;
+    horizontal-align: 0.5;
+    border-radius: 10px;
+}
+
+element-text {
+    horizontal-align: 0.5;
+    font: "Inter Medium 10";
+}

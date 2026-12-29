@@ -1,0 +1,280 @@
+#!/usr/bin/env bash
+# Vitrum — Unified Wallpaper Manager (awww / swww / hyprpaper + Rofi Grid + Matugen Dynamic Glass)
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=../lib/common.sh
+source "$SCRIPT_DIR/../lib/common.sh"
+# shellcheck source=../lib/theme-engine.sh
+source "$SCRIPT_DIR/../lib/theme-engine.sh"
+
+detect_backend() {
+    if command -v awww >/dev/null 2>&1; then
+        echo "awww"
+    elif command -v swww >/dev/null 2>&1; then
+        echo "swww"
+    elif command -v hyprpaper >/dev/null 2>&1; then
+        echo "hyprpaper"
+    else
+        echo "none"
+    fi
+}
+
+ensure_daemon() {
+    local backend
+    backend="$(detect_backend)"
+    case "$backend" in
+        awww)
+            if ! pgrep -x awww-daemon >/dev/null 2>&1; then
+                awww-daemon --format xrgb >/dev/null 2>&1 &
+                sleep 0.4
+            fi
+            ;;
+        swww)
+            if ! pgrep -x swww-daemon >/dev/null 2>&1; then
+                swww-daemon --format xrgb >/dev/null 2>&1 &
+                sleep 0.4
+            fi
+            ;;
+        hyprpaper)
+            if ! pgrep -x hyprpaper >/dev/null 2>&1; then
+                hyprpaper >/dev/null 2>&1 &
+                sleep 0.4
+            fi
+            ;;
+    esac
+}
+
+list_all_wallpapers() {
+    local dirs=("$VITRUM_WALLPAPER_DIR" "$VITRUM_USER_WALLPAPER_DIR")
+    local d
+    for d in "${dirs[@]}"; do
+        [[ -d "$d" ]] || continue
+        find "$d" -maxdepth 2 -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \) 2>/dev/null
+    done | sort -u
+}
+
+set_wallpaper() {
+    local img="$1"
+    local quiet="${2:-}"
+    [[ -f "$img" ]] || die "Wallpaper file not found: $img"
+
+    ensure_vitrum_dirs
+    local backend
+    backend="$(detect_backend)"
+
+    if [[ -n "${WAYLAND_DISPLAY:-}" ]]; then
+        ensure_daemon
+        case "$backend" in
+            awww)
+                awww img "$img" \
+                    --transition-type grow \
+                    --transition-pos 0.85,0.85 \
+                    --transition-duration 0.65 \
+                    --transition-fps 60 >/dev/null 2>&1 || true
+                ;;
+            swww)
+                swww img "$img" \
+                    --transition-type grow \
+                    --transition-pos 0.85,0.85 \
+                    --transition-duration 0.65 \
+                    --transition-fps 60 >/dev/null 2>&1 || true
+                ;;
+            hyprpaper)
+                hyprctl hyprpaper preload "$img" >/dev/null 2>&1 || true
+                hyprctl hyprpaper wallpaper ",$img" >/dev/null 2>&1 || true
+                ;;
+        esac
+    fi
+
+    set_state "wallpaper" "$img"
+    if [[ "$quiet" != "--quiet" ]]; then
+        notify_user "Wallpaper Updated" "$(basename "$img")"
+    fi
+}
+
+restore_wallpaper() {
+    ensure_daemon
+    local saved
+    saved="$(get_state "wallpaper" "")"
+    if [[ -n "$saved" && -f "$saved" ]]; then
+        set_wallpaper "$saved" --quiet
+        return 0
+    fi
+    local theme
+    theme="$(get_state "theme" "liquid-glass")"
+    if [[ -f "$VITRUM_WALLPAPER_DIR/${theme}.png" ]]; then
+        set_wallpaper "$VITRUM_WALLPAPER_DIR/${theme}.png" --quiet
+    fi
+}
+
+next_wallpaper() {
+    mapfile -t walls < <(list_all_wallpapers)
+    [[ "${#walls[@]}" -gt 0 ]] || die "No wallpapers found in $VITRUM_WALLPAPER_DIR or $VITRUM_USER_WALLPAPER_DIR"
+    local current
+    current="$(get_state "wallpaper" "")"
+    local idx=0 i
+    for i in "${!walls[@]}"; do
+        if [[ "${walls[$i]}" == "$current" ]]; then
+            idx=$(( (i + 1) % ${#walls[@]} ))
+            break
+        fi
+    done
+    set_wallpaper "${walls[$idx]}"
+}
+
+menu_wallpaper() {
+    mapfile -t walls < <(list_all_wallpapers)
+    [[ "${#walls[@]}" -gt 0 ]] || die "No wallpapers found."
+
+    local choice
+    choice="$(
+        for w in "${walls[@]}"; do
+            printf '%s\0icon\x1f%s\n' "$(basename "$w")" "$w"
+        done | rofi -dmenu -i -p "󰸉 Wallpaper" -theme "$XDG_CONFIG_HOME/rofi/wallpaper.rasi"
+    )" || exit 0
+
+    [[ -n "$choice" ]] || exit 0
+    local w
+    for w in "${walls[@]}"; do
+        if [[ "$(basename "$w")" == "$choice" ]]; then
+            set_wallpaper "$w"
+            break
+        fi
+    done
+}
+
+# Dynamic Liquid Glass Theme Generation from Current Wallpaper (powered by Rust matugen)
+dynamic_theme_from_wallpaper() {
+    local img="${1:-$(get_state "wallpaper" "")}"
+    [[ -f "$img" ]] || die "No active wallpaper found. Set a wallpaper first."
+    command -v matugen >/dev/null 2>&1 || die "matugen is not installed. Run: sudo pacman -S matugen"
+    command -v jq >/dev/null 2>&1 || die "jq is not installed. Run: sudo pacman -S jq"
+
+    local json
+    json="$(matugen image "$img" --json hex --mode dark 2>/dev/null)" || die "matugen failed to extract palette from $img"
+
+    local primary secondary bg fg surface outline err
+    primary="$(jq -r '.colors.dark.primary // .colors.primary.dark // "#7dd3fc"' <<< "$json")"
+    secondary="$(jq -r '.colors.dark.tertiary // .colors.tertiary.dark // "#a78bfa"' <<< "$json")"
+    bg="$(jq -r '.colors.dark.surface // .colors.surface.dark // "#0e1525"' <<< "$json")"
+    fg="$(jq -r '.colors.dark.on_surface // .colors.on_surface.dark // "#f8fafc"' <<< "$json")"
+    surface="$(jq -r '.colors.dark.surface_container // .colors.surface_container.dark // "#1e293b"' <<< "$json")"
+    outline="$(jq -r '.colors.dark.outline // .colors.outline.dark // "#64748b"' <<< "$json")"
+    err="$(jq -r '.colors.dark.error // .colors.error.dark // "#fb7185"' <<< "$json")"
+
+    # Strip leading '#' for Hyprland/Foot hex formats
+    local p_hex="${primary#\#}"
+    local s_hex="${secondary#\#}"
+    local bg_hex="${bg#\#}"
+    local fg_hex="${fg#\#}"
+
+    # Convert hex bg to r, g, b for frosted glass rgba()
+    local r=$((16#${bg_hex:0:2}))
+    local g=$((16#${bg_hex:2:2}))
+    local b=$((16#${bg_hex:4:2}))
+    local pr=$((16#${p_hex:0:2}))
+    local pg=$((16#${p_hex:2:2}))
+    local pb=$((16#${p_hex:4:2}))
+
+    local out_dir="$VITRUM_CONFIG_DIR/themes/dynamic-glass"
+    mkdir -p "$out_dir"
+    cat > "$out_dir/theme.conf" <<EOF
+# Auto-synthesized Dynamic Liquid Glass Theme from: $(basename "$img")
+THEME_DISPLAY_NAME="Dynamic Glass ($(basename "$img"))"
+THEME_DESCRIPTION="Matugen dynamic Liquid Glass palette extracted from active wallpaper"
+THEME_WALLPAPER="$img"
+
+GTK_COLOR_SCHEME="prefer-dark"
+GTK_THEME_NAME="adw-gtk3-dark"
+ICON_THEME_NAME="Papirus-Dark"
+
+HYPR_BORDER_SIZE="2"
+HYPR_ROUNDING="16"
+HYPR_ROUNDING_POWER="2.4"
+HYPR_ACTIVE_OPACITY="0.95"
+HYPR_INACTIVE_OPACITY="0.87"
+HYPR_ACTIVE_BORDER="rgba(${p_hex}ee) rgba(${s_hex}ee) 45deg"
+HYPR_INACTIVE_BORDER="rgba(ffffff24)"
+HYPR_SHADOW_ENABLED="true"
+HYPR_SHADOW_RANGE="24"
+HYPR_SHADOW_POWER="3"
+HYPR_SHADOW_COLOR="rgba(00000088)"
+HYPR_SHADOW_INACTIVE="rgba(00000044)"
+HYPR_BLUR_SIZE="7"
+HYPR_BLUR_PASSES="3"
+HYPR_BLUR_NOISE="0.015"
+HYPR_BLUR_CONTRAST="0.98"
+HYPR_BLUR_BRIGHTNESS="1.03"
+HYPR_BLUR_VIBRANCY="0.24"
+HYPR_BLUR_VIBRANCY_DARKNESS="0.08"
+
+GLASS_BG="rgba(${r}, ${g}, ${b}, 0.62)"
+GLASS_SURFACE="rgba(255, 255, 255, 0.08)"
+GLASS_SURFACE_HOVER="rgba(${pr}, ${pg}, ${pb}, 0.18)"
+GLASS_BORDER="rgba(${pr}, ${pg}, ${pb}, 0.28)"
+GLASS_SPECULAR="rgba(255, 255, 255, 0.38)"
+GLASS_SHADOW="rgba(0, 0, 0, 0.54)"
+
+ACCENT_PRIMARY="${primary}"
+ACCENT_SECONDARY="${secondary}"
+ACCENT_SOFT="rgba(${pr}, ${pg}, ${pb}, 0.22)"
+ACCENT_TEXT="#0b1120"
+
+TEXT_PRIMARY="${fg}"
+TEXT_MUTED="#cbd5e1"
+TEXT_SUBTLE="${outline}"
+
+STATUS_GOOD="#6ee7b7"
+STATUS_WARN="#fcd34d"
+STATUS_CRIT="${err}"
+
+MAKO_BG="#${bg_hex}d8"
+MAKO_FG="#${fg_hex}ff"
+MAKO_BORDER="#${p_hex}99"
+MAKO_PROGRESS="#${p_hex}55"
+MAKO_CRIT_BORDER="#${err#\#}cc"
+
+LOCK_BG="rgba(${r}, ${g}, ${b}, 0.76)"
+LOCK_CARD="rgba(255, 255, 255, 0.08)"
+LOCK_BORDER="rgba(${pr}, ${pg}, ${pb}, 0.50)"
+LOCK_TEXT="rgba(248, 250, 252, 0.96)"
+LOCK_MUTED="rgba(203, 213, 225, 0.78)"
+LOCK_ACCENT="rgba(${pr}, ${pg}, ${pb}, 0.95)"
+LOCK_FAIL="rgba(251, 113, 133, 0.95)"
+
+FOOT_ALPHA="0.80"
+FOOT_BG="${bg_hex}"
+FOOT_FG="${fg_hex}"
+FOOT_CURSOR_BG="${p_hex}"
+FOOT_CURSOR_FG="${bg_hex}"
+FOOT_C0="${surface#\#}"
+FOOT_C1="${err#\#}"
+FOOT_C2="6ee7b7"
+FOOT_C3="fcd34d"
+FOOT_C4="${p_hex}"
+FOOT_C5="${s_hex}"
+FOOT_C6="67e8f9"
+FOOT_C7="e2e8f0"
+FOOT_C8="475569"
+FOOT_C9="fda4af"
+FOOT_C10="a7f3d0"
+FOOT_C11="fde68a"
+FOOT_C12="${p_hex}"
+FOOT_C13="${s_hex}"
+FOOT_C14="a5f3fc"
+FOOT_C15="ffffff"
+EOF
+
+    apply_theme "dynamic-glass" 0 1
+}
+
+case "${1:-menu}" in
+    set)     shift; set_wallpaper "$@" ;;
+    restore) restore_wallpaper ;;
+    next)    next_wallpaper ;;
+    menu)    menu_wallpaper ;;
+    dynamic) shift; dynamic_theme_from_wallpaper "$@" ;;
+    list)    list_all_wallpapers ;;
+    *)       die "Usage: wallpaper.sh [set <path>|restore|next|menu|dynamic [path]|list]" ;;
+esac

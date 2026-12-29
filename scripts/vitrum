@@ -1,0 +1,342 @@
+#!/usr/bin/env bash
+# ===========================================================================
+# Vitrum CLI — Manage Themes, Wallpapers, Performance, Updates & Health
+# ===========================================================================
+set -euo pipefail
+
+# Follow symlinks so resolving repo works when invoked via ~/.local/bin/vitrum
+SOURCE_PATH="$(readlink -f "${BASH_SOURCE[0]}")"
+SCRIPT_DIR="$(cd "$(dirname "$SOURCE_PATH")" && pwd)"
+# shellcheck source=lib/common.sh
+source "$SCRIPT_DIR/lib/common.sh"
+# shellcheck source=lib/theme-engine.sh
+source "$SCRIPT_DIR/lib/theme-engine.sh"
+
+usage() {
+    cat <<EOF
+${C_CYAN}${C_BOLD}Vitrum v${VITRUM_VERSION}${C_RESET} — Ultra-Light Liquid Glass Hyprland Environment for Arch Linux
+
+${C_BOLD}Usage:${C_RESET}
+  vitrum <command> [args]
+
+${C_BOLD}Commands:${C_RESET}
+  ${C_CYAN}update${C_RESET} [--with-pkgs]         Pull latest updates, sync core configs (preserves user overrides!)
+  ${C_CYAN}theme${C_RESET} [name|list|menu]       Switch theme instantly (default: interactive Rofi picker)
+  ${C_CYAN}wallpaper${C_RESET} [menu|next|set|dynamic]  Manage wallpapers & Matugen dynamic glass colors
+  ${C_CYAN}perf${C_RESET} [glass|balanced|eco|toggle|status]  Switch GPU/visual performance tier
+  ${C_CYAN}keybinds${C_RESET}                     Open searchable keybindings cheatsheet
+  ${C_CYAN}reload${C_RESET}                       Hot-reload Hyprland, Waybar & Mako
+  ${C_CYAN}doctor${C_RESET}                       Show system health, GPU, active theme & live RAM usage
+  ${C_CYAN}backup${C_RESET}                       Snapshot current ~/.config desktop files
+  ${C_CYAN}restore${C_RESET} [backup-dir]         Restore most recent (or specified) config snapshot
+  ${C_CYAN}clip-clear${C_RESET}                   Wipe cliphist clipboard history
+  ${C_CYAN}uninstall${C_RESET}                    Cleanly remove Vitrum configs (offers backup restore)
+  ${C_CYAN}version${C_RESET}                      Show Vitrum version & active state
+EOF
+}
+
+deploy_managed_configs() {
+    local repo_root="$1"
+    ensure_vitrum_dirs
+
+    mkdir -p \
+        "$XDG_CONFIG_HOME/hypr/core" \
+        "$XDG_CONFIG_HOME/waybar" \
+        "$XDG_CONFIG_HOME/rofi" \
+        "$XDG_CONFIG_HOME/foot" \
+        "$XDG_CONFIG_HOME/mako" \
+        "$XDG_CONFIG_HOME/fastfetch" \
+        "$XDG_CONFIG_HOME/btop"
+
+    # Managed core configs (updated cleanly on `vitrum update`)
+    cp -f "$repo_root/configs/hypr/hyprland.conf" "$XDG_CONFIG_HOME/hypr/hyprland.conf"
+    cp -f "$repo_root/configs/hypr/hypridle.conf" "$XDG_CONFIG_HOME/hypr/hypridle.conf"
+    cp -f "$repo_root/configs/hypr/core/"*.conf   "$XDG_CONFIG_HOME/hypr/core/"
+    cp -f "$repo_root/configs/waybar/config.jsonc" "$XDG_CONFIG_HOME/waybar/config.jsonc"
+    cp -f "$repo_root/configs/rofi/config.rasi"   "$XDG_CONFIG_HOME/rofi/config.rasi"
+    cp -f "$repo_root/configs/rofi/wallpaper.rasi" "$XDG_CONFIG_HOME/rofi/wallpaper.rasi"
+    cp -f "$repo_root/configs/rofi/powermenu.rasi" "$XDG_CONFIG_HOME/rofi/powermenu.rasi"
+    cp -f "$repo_root/configs/fastfetch/config.jsonc" "$XDG_CONFIG_HOME/fastfetch/config.jsonc"
+    cp -f "$repo_root/configs/btop/btop.conf"     "$XDG_CONFIG_HOME/btop/btop.conf"
+
+    # User override templates — copy ONLY if missing so personal edits are NEVER lost!
+    local tmpl base
+    for tmpl in "$repo_root/configs/user-templates"/*; do
+        [[ -f "$tmpl" ]] || continue
+        base="$(basename "$tmpl")"
+        if [[ ! -f "$VITRUM_USER_DIR/$base" ]]; then
+            cp "$tmpl" "$VITRUM_USER_DIR/$base"
+        fi
+    done
+
+    # Ensure GPU config exists
+    if [[ ! -f "$XDG_CONFIG_HOME/hypr/gpu.conf" ]]; then
+        write_gpu_config
+    fi
+
+    # Symlink CLI into ~/.local/bin
+    ln -sf "$repo_root/scripts/vitrum" "$VITRUM_BIN_DIR/vitrum"
+    chmod +x "$repo_root/scripts/vitrum" "$repo_root/scripts/helpers/"*.sh "$repo_root/scripts/lib/"*.sh 2>/dev/null || true
+}
+
+write_gpu_config() {
+    local gpu
+    gpu="$(detect_gpu)"
+    mkdir -p "$XDG_CONFIG_HOME/hypr"
+    case "$gpu" in
+        nvidia)
+            cat > "$XDG_CONFIG_HOME/hypr/gpu.conf" <<'EOF'
+# Auto-detected GPU: NVIDIA (Wayland GBM / DRM tuned)
+env = LIBVA_DRIVER_NAME,nvidia
+env = __GLX_VENDOR_LIBRARY_NAME,nvidia
+env = GBM_BACKEND,nvidia-drm
+env = NVD_BACKEND,direct
+cursor {
+    no_hardware_cursors = true
+}
+EOF
+            ;;
+        vm)
+            cat > "$XDG_CONFIG_HOME/hypr/gpu.conf" <<'EOF'
+# Auto-detected GPU: Virtual Machine (Safe Software Cursors)
+env = WLR_NO_HARDWARE_CURSORS,1
+cursor {
+    no_hardware_cursors = true
+}
+EOF
+            ;;
+        amd)
+            cat > "$XDG_CONFIG_HOME/hypr/gpu.conf" <<'EOF'
+# Auto-detected GPU: AMD (Mesa / RADV native)
+env = LIBVA_DRIVER_NAME,radeonsi
+EOF
+            ;;
+        intel)
+            cat > "$XDG_CONFIG_HOME/hypr/gpu.conf" <<'EOF'
+# Auto-detected GPU: Intel (Mesa / iHD native)
+env = LIBVA_DRIVER_NAME,iHD
+EOF
+            ;;
+        *)
+            cat > "$XDG_CONFIG_HOME/hypr/gpu.conf" <<'EOF'
+# Auto-detected GPU: Generic Wayland
+EOF
+            ;;
+    esac
+    log_ok "Configured GPU profile: $gpu"
+}
+
+cmd_theme() {
+    local sub="${1:-menu}"
+    case "$sub" in
+        list)
+            local active t file display desc mark
+            active="$(get_state "theme" "liquid-glass")"
+            while IFS= read -r t; do
+                [[ -n "$t" ]] || continue
+                file="$(find_theme_file "$t")"
+                display="$(grep -m1 '^THEME_DISPLAY_NAME=' "$file" | cut -d'"' -f2)"
+                desc="$(grep -m1 '^THEME_DESCRIPTION=' "$file" | cut -d'"' -f2)"
+                mark=" "
+                [[ "$t" == "$active" ]] && mark="*"
+                printf " %s %-20s  %-22s  %s\n" "$mark" "$t" "${display:-$t}" "${desc:-}"
+            done < <(list_themes)
+            ;;
+        menu)
+            local active lines="" t file display desc mark choice selected
+            active="$(get_state "theme" "liquid-glass")"
+            while IFS= read -r t; do
+                [[ -n "$t" ]] || continue
+                file="$(find_theme_file "$t")"
+                display="$(grep -m1 '^THEME_DISPLAY_NAME=' "$file" | cut -d'"' -f2)"
+                desc="$(grep -m1 '^THEME_DESCRIPTION=' "$file" | cut -d'"' -f2)"
+                mark="  "
+                [[ "$t" == "$active" ]] && mark="✦ "
+                lines+="${mark}${display:-$t}  —  ${desc:-} [${t}]"$'\n'
+            done < <(list_themes)
+
+            choice="$(printf "%s" "$lines" | rofi -dmenu -i -p "󰏘 Theme" \
+                -mesg "Active: ${active} · Select a Liquid Glass theme" \
+                -theme-str 'window { width: 680px; }')" || exit 0
+            [[ -n "$choice" ]] || exit 0
+            selected="$(printf "%s" "$choice" | sed -n 's/.*\[\([^]]*\)\].*/\1/p')"
+            [[ -n "$selected" ]] && apply_theme "$selected"
+            ;;
+        *)
+            apply_theme "$sub"
+            ;;
+    esac
+}
+
+cmd_update() {
+    local with_pkgs=0
+    local arg
+    for arg in "$@"; do
+        case "$arg" in
+            --with-pkgs|--packages) with_pkgs=1 ;;
+        esac
+    done
+
+    local repo_root
+    repo_root="$(resolve_repo_root)"
+    log_step "Updating Vitrum from $repo_root"
+
+    # Pull latest changes if repo is a git clone with an upstream remote
+    if [[ -d "$repo_root/.git" ]]; then
+        if git -C "$repo_root" remote get-url origin >/dev/null 2>&1; then
+            if [[ -n "$(git -C "$repo_root" status --porcelain)" ]]; then
+                log_warn "Local uncommitted changes detected in $repo_root — stashing safely before pull."
+                git -C "$repo_root" stash push -u -m "vitrum-auto-update-$(date +%Y%m%d-%H%M%S)"
+            fi
+            log_info "Fetching latest upstream updates..."
+            if git -C "$repo_root" pull --ff-only; then
+                log_ok "Repository updated to $(git -C "$repo_root" rev-parse --short HEAD)"
+            else
+                log_warn "Fast-forward pull failed; continuing with local repository files."
+            fi
+        else
+            log_info "Local repository has no git remote; syncing managed configs from $repo_root."
+        fi
+    fi
+
+    # Snapshot configs before applying update
+    backup_existing_configs
+
+    # Optionally reconcile Arch packages
+    if [[ "$with_pkgs" -eq 1 ]] && is_arch_linux; then
+        log_info "Reconciling official Arch core packages..."
+        local pkgs
+        pkgs="$(read_pkg_list "$repo_root/packages/core.txt") $(read_pkg_list "$repo_root/packages/fonts.txt")"
+        # shellcheck disable=SC2086
+        sudo pacman -S --needed --noconfirm $pkgs
+    fi
+
+    # Sync core configs while preserving ~/.config/vitrum/user/*
+    deploy_managed_configs "$repo_root"
+    log_ok "Core configs synchronized (all personal files in $VITRUM_USER_DIR preserved)"
+
+    # Render any new/updated SVG wallpapers
+    "$repo_root/scripts/helpers/render-wallpapers.sh" 0 || true
+
+    # Re-apply active theme and performance tier
+    local active_theme
+    active_theme="$(get_state "theme" "liquid-glass")"
+    apply_theme "$active_theme" 0 1
+
+    log_ok "Vitrum update complete!"
+    notify_user "Vitrum Updated" "Core configs & themes refreshed. User overrides preserved."
+}
+
+cmd_reload() {
+    if [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]]; then
+        hyprctl reload >/dev/null 2>&1 || true
+    fi
+    if pgrep -x waybar >/dev/null 2>&1; then
+        pkill -SIGUSR2 waybar >/dev/null 2>&1 || true
+    elif [[ -n "${WAYLAND_DISPLAY:-}" ]] && command -v waybar >/dev/null 2>&1; then
+        waybar >/dev/null 2>&1 &
+    fi
+    if command -v makoctl >/dev/null 2>&1 && pgrep -x mako >/dev/null 2>&1; then
+        makoctl reload >/dev/null 2>&1 || true
+    fi
+    log_ok "Reloaded Hyprland, Waybar & Mako"
+    notify_user "Vitrum Reloaded" "Compositor, Waybar & notifications refreshed"
+}
+
+cmd_doctor() {
+    local repo_root
+    repo_root="$(resolve_repo_root)"
+    log_step "Vitrum System Health & Resource Report"
+    printf "  Version     : %s\n" "$VITRUM_VERSION"
+    printf "  Repo        : %s\n" "$repo_root"
+    printf "  Active Theme: %s\n" "$(get_state "theme" "liquid-glass")"
+    printf "  Perf Mode   : %s\n" "$(get_state "perf_mode" "glass")"
+    printf "  GPU Profile : %s\n" "$(detect_gpu)"
+    printf "  Form Factor : %s\n" "$(is_laptop && echo "Laptop (Battery)" || echo "Desktop")"
+
+    log_step "Core Binaries"
+    local bins=(Hyprland waybar rofi foot mako hyprlock hypridle cliphist grim slurp satty matugen)
+    local b
+    for b in "${bins[@]}"; do
+        if command -v "$b" >/dev/null 2>&1; then
+            printf "  ${C_GREEN}✓${C_RESET} %-14s %s\n" "$b" "$(command -v "$b")"
+        else
+            printf "  ${C_YELLOW}!${C_RESET} %-14s missing\n" "$b"
+        fi
+    done
+
+    log_step "Desktop Process Memory Footprint (RSS)"
+    local procs=(Hyprland waybar foot mako awww-daemon swww-daemon hypridle hyprpolkitagent)
+    local total_kb=0 p kb
+    for p in "${procs[@]}"; do
+        kb="$(ps -C "$p" -o rss= 2>/dev/null | awk '{s+=$1} END {print s+0}')"
+        if [[ "$kb" -gt 0 ]]; then
+            total_kb=$((total_kb + kb))
+            printf "  %-18s %6.1f MB\n" "$p" "$(awk "BEGIN {printf \"%.1f\", $kb/1024}")"
+        fi
+    done
+    printf "  ${C_CYAN}${C_BOLD}%-18s %6.1f MB${C_RESET}\n" "Total Vitrum Stack" "$(awk "BEGIN {printf \"%.1f\", $total_kb/1024}")"
+}
+
+cmd_restore() {
+    local target="${1:-$(get_state "last_backup" "")}"
+    [[ -n "$target" && -d "$target" ]] || die "No backup found to restore. Check $VITRUM_BACKUP_DIR"
+
+    local item
+    for item in "$target"/*; do
+        [[ -e "$item" ]] || continue
+        local base
+        base="$(basename "$item")"
+        rm -rf "${XDG_CONFIG_HOME:?}/$base"
+        cp -a "$item" "$XDG_CONFIG_HOME/$base"
+    done
+    log_ok "Restored configs from $target"
+}
+
+cmd_uninstall() {
+    log_warn "This will remove Vitrum-managed configs and CLI symlink (~/.local/bin/vitrum)."
+    read -r -p "Continue uninstall? [y/N]: " ans
+    [[ "${ans,,}" == "y" ]] || exit 0
+
+    backup_existing_configs
+    rm -f "$VITRUM_BIN_DIR/vitrum"
+    rm -rf "$XDG_CONFIG_HOME/hypr/core" "$XDG_CONFIG_HOME/hypr/theme.conf"
+    log_ok "Removed Vitrum CLI and managed Hyprland core."
+    log_info "Your backup is safe in: $(get_state "last_backup" "$VITRUM_BACKUP_DIR")"
+    log_info "To restore previous configs: vitrum restore <backup-dir>"
+}
+
+# ---------------------------------------------------------------------------
+# Main Dispatch
+# ---------------------------------------------------------------------------
+main() {
+    local cmd="${1:-help}"
+    shift || true
+    local repo_root
+    repo_root="$(resolve_repo_root)"
+
+    case "$cmd" in
+        update)     cmd_update "$@" ;;
+        theme)      cmd_theme "$@" ;;
+        wallpaper)  exec "$repo_root/scripts/helpers/wallpaper.sh" "$@" ;;
+        perf)       exec "$repo_root/scripts/helpers/perf-mode.sh" "$@" ;;
+        keybinds)   exec "$repo_root/scripts/helpers/keybinds.sh" ;;
+        reload)     cmd_reload ;;
+        doctor)     cmd_doctor ;;
+        backup)     backup_existing_configs ;;
+        restore)    cmd_restore "$@" ;;
+        clip-clear) cliphist wipe && notify_user "Clipboard Cleared" "History wiped" ;;
+        deploy-core) deploy_managed_configs "$repo_root" ;;
+        gpu-detect) write_gpu_config ;;
+        uninstall)  cmd_uninstall ;;
+        version|-v|--version)
+            printf "Vitrum v%s (theme: %s, perf: %s)\n" \
+                "$VITRUM_VERSION" "$(get_state "theme" "liquid-glass")" "$(get_state "perf_mode" "glass")"
+            ;;
+        help|-h|--help|*)
+            usage
+            ;;
+    esac
+}
+
+main "$@"

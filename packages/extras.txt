@@ -1,0 +1,32 @@
+# Vitrum — Optional Rich UX Extras (Lightweight, Official Arch Repos)
+# File Management (GUI + Blazing-Fast TUI)
+thunar
+thunar-archive-plugin
+file-roller
+tumbler
+gvfs
+yazi
+
+# Shell, Prompt & Monitoring
+zsh
+starship
+btop
+fastfetch
+fzf
+fd
+ripgrep
+zoxide
+
+# GTK / Qt Theming Consistency
+adw-gtk-theme
+papirus-icon-theme
+nwg-look
+qt5ct
+qt6ct
+kvantum
+kvantum-qt5
+
+# Media / Image Preview
+imv
+mpv
+pavucontrol

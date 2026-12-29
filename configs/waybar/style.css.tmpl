@@ -1,0 +1,191 @@
+/* ==========================================================================
+ * Vitrum — Liquid Glass Floating Pill Islands (Waybar CSS)
+ * Auto-rendered by Vitrum Theme Engine — Override in ~/.config/vitrum/user/waybar-user.css
+ * ========================================================================== */
+
+* {
+    font-family: "Inter", "JetBrainsMono Nerd Font", "Font Awesome 6 Free", sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background: transparent;
+    color: {{TEXT_PRIMARY}};
+}
+
+/* Shared Liquid Glass Pill Island Style */
+.modules-left,
+.modules-center,
+.modules-right {
+    background: {{GLASS_BG}};
+    border-radius: 20px;
+    border: 1px solid {{GLASS_BORDER}};
+    border-top: 1px solid {{GLASS_SPECULAR}};
+    padding: 3px 8px;
+    box-shadow: 0 6px 18px {{GLASS_SHADOW}};
+}
+
+tooltip {
+    background: {{GLASS_BG}};
+    border: 1px solid {{GLASS_BORDER}};
+    border-top: 1px solid {{GLASS_SPECULAR}};
+    border-radius: 14px;
+    color: {{TEXT_PRIMARY}};
+}
+
+tooltip label {
+    color: {{TEXT_PRIMARY}};
+    padding: 4px 6px;
+}
+
+/* Launcher Arch Icon */
+#custom-launcher {
+    color: {{ACCENT_PRIMARY}};
+    background: {{ACCENT_SOFT}};
+    border-radius: 14px;
+    padding: 2px 11px 2px 10px;
+    margin: 2px 4px 2px 2px;
+    font-size: 15px;
+    transition: all 180ms ease;
+}
+
+#custom-launcher:hover {
+    background: {{ACCENT_PRIMARY}};
+    color: {{ACCENT_TEXT}};
+}
+
+/* Workspaces */
+#workspaces {
+    margin: 2px 4px;
+    padding: 0 2px;
+    background: {{GLASS_SURFACE}};
+    border-radius: 14px;
+}
+
+#workspaces button {
+    padding: 2px 8px;
+    margin: 2px;
+    border-radius: 11px;
+    color: {{TEXT_SUBTLE}};
+    background: transparent;
+    transition: all 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#workspaces button:hover {
+    background: {{GLASS_SURFACE_HOVER}};
+    color: {{TEXT_PRIMARY}};
+}
+
+#workspaces button.active {
+    background: linear-gradient(135deg, {{ACCENT_PRIMARY}}, {{ACCENT_SECONDARY}});
+    color: {{ACCENT_TEXT}};
+    padding: 2px 14px;
+    font-weight: 700;
+}
+
+#workspaces button.urgent {
+    background: {{STATUS_CRIT}};
+    color: {{ACCENT_TEXT}};
+}
+
+/* Active Window Title */
+#window {
+    color: {{TEXT_MUTED}};
+    padding: 0 10px;
+    font-weight: 500;
+}
+
+/* Center Clock Island */
+#clock {
+    color: {{TEXT_PRIMARY}};
+    padding: 2px 12px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+/* Right Modules */
+#tray,
+#custom-perf,
+#cpu,
+#memory,
+#wireplumber,
+#backlight,
+#network,
+#battery,
+#custom-theme,
+#custom-power {
+    padding: 2px 9px;
+    margin: 2px 2px;
+    border-radius: 13px;
+    color: {{TEXT_PRIMARY}};
+    background: transparent;
+    transition: background 150ms ease, color 150ms ease;
+}
+
+#custom-perf:hover,
+#cpu:hover,
+#memory:hover,
+#wireplumber:hover,
+#backlight:hover,
+#network:hover,
+#battery:hover,
+#custom-theme:hover {
+    background: {{GLASS_SURFACE_HOVER}};
+}
+
+#custom-perf.glass {
+    color: {{ACCENT_PRIMARY}};
+    background: {{ACCENT_SOFT}};
+}
+
+#custom-perf.balanced {
+    color: {{STATUS_WARN}};
+    background: {{GLASS_SURFACE}};
+}
+
+#custom-perf.eco {
+    color: {{STATUS_GOOD}};
+    background: {{GLASS_SURFACE}};
+}
+
+#wireplumber.muted {
+    color: {{TEXT_SUBTLE}};
+}
+
+#battery.charging,
+#battery.plugged {
+    color: {{STATUS_GOOD}};
+}
+
+#battery.warning:not(.charging) {
+    color: {{STATUS_WARN}};
+}
+
+#battery.critical:not(.charging) {
+    color: {{STATUS_CRIT}};
+    font-weight: 700;
+}
+
+#custom-theme {
+    color: {{ACCENT_SECONDARY}};
+    font-size: 14px;
+}
+
+#custom-power {
+    color: {{STATUS_CRIT}};
+    background: {{GLASS_SURFACE}};
+    padding: 2px 10px;
+    margin-left: 4px;
+    font-size: 14px;
+}
+
+#custom-power:hover {
+    background: {{STATUS_CRIT}};
+    color: {{ACCENT_TEXT}};
+}
+
+@import "../vitrum/user/waybar-user.css";

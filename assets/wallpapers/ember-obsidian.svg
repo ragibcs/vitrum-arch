@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2560 1440" width="2560" height="1440">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0c0806"/>
+      <stop offset="50%" stop-color="#1a120e"/>
+      <stop offset="100%" stop-color="#120c0a"/>
+    </linearGradient>
+    <radialGradient id="e1" cx="32%" cy="62%" r="48%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.56"/>
+      <stop offset="50%" stop-color="#ea580c" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#120c0a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="e2" cx="76%" cy="32%" r="44%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.44"/>
+      <stop offset="55%" stop-color="#fb923c" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0c0806" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ember" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#fb923c" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#ef4444" stop-opacity="0.30"/>
+    </linearGradient>
+    <filter id="eb" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="55"/>
+    </filter>
+  </defs>
+  <rect width="2560" height="1440" fill="url(#bg)"/>
+  <rect width="2560" height="1440" fill="url(#e1)"/>
+  <rect width="2560" height="1440" fill="url(#e2)"/>
+  <path d="M-120,1040 C480,620 1060,1160 1660,640 C2080,280 2360,520 2680,220 L2680,680 C2160,1020 1760,820 1220,1160 C680,1480 240,1080 -120,1340 Z" fill="url(#ember)" filter="url(#eb)"/>
+  <ellipse cx="1280" cy="720" rx="540" ry="300" transform="rotate(-14 1280 720)" fill="#f59e0b" fill-opacity="0.05" stroke="#fde68a" stroke-opacity="0.20" stroke-width="1.8"/>
+</svg>

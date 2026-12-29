@@ -1,0 +1,30 @@
+# Vitrum — Minimal Fast Starship Prompt (Theme-Matched)
+add_newline = false
+command_timeout = 400
+
+format = """
+[╭─]({{ACCENT_SECONDARY}}) $directory$git_branch$git_status$cmd_duration
+[╰─]({{ACCENT_SECONDARY}})$character"""
+
+[directory]
+style = "bold {{ACCENT_PRIMARY}}"
+truncation_length = 3
+truncate_to_repo = true
+
+[git_branch]
+symbol = " "
+style = "bold {{ACCENT_SECONDARY}}"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "{{STATUS_WARN}}"
+format = "([$all_status$ahead_behind]($style) )"
+
+[cmd_duration]
+min_time = 2000
+style = "{{TEXT_SUBTLE}}"
+format = "[󰔟 $duration]($style)"
+
+[character]
+success_symbol = "[❯](bold {{STATUS_GOOD}}) "
+error_symbol = "[❯](bold {{STATUS_CRIT}}) "

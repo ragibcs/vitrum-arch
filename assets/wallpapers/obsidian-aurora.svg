@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2560 1440" width="2560" height="1440">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#020508"/>
+      <stop offset="60%" stop-color="#040b10"/>
+      <stop offset="100%" stop-color="#020406"/>
+    </linearGradient>
+    <linearGradient id="aur1" x1="0%" y1="0%" x2="100%" y2="40%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.0"/>
+      <stop offset="30%" stop-color="#34d399" stop-opacity="0.58"/>
+      <stop offset="65%" stop-color="#2dd4bf" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="aur2" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.0"/>
+      <stop offset="45%" stop-color="#8b5cf6" stop-opacity="0.50"/>
+      <stop offset="75%" stop-color="#34d399" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#020508" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="ab" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="65"/>
+    </filter>
+  </defs>
+  <rect width="2560" height="1440" fill="url(#bg)"/>
+  <path d="M-80,680 C440,220 960,820 1560,340 C2020,-20 2280,460 2640,220 L2640,560 C2160,840 1760,520 1240,940 C740,1340 280,820 -80,1040 Z" fill="url(#aur1)" filter="url(#ab)"/>
+  <path d="M-120,1080 C480,740 1120,1240 1740,760 C2140,450 2380,680 2680,480 L2680,920 C2200,1180 1680,980 1180,1300 C660,1520 240,1180 -120,1360 Z" fill="url(#aur2)" filter="url(#ab)"/>
+  <ellipse cx="1280" cy="720" rx="600" ry="260" transform="rotate(-8 1280 720)" fill="#34d399" fill-opacity="0.05" stroke="#34d399" stroke-opacity="0.18" stroke-width="1.5"/>
+</svg>

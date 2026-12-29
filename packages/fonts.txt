@@ -1,0 +1,7 @@
+# Vitrum — Crisp Liquid Glass Typography & Nerd Icons
+inter-font
+ttf-jetbrains-mono-nerd
+noto-fonts
+noto-fonts-emoji
+noto-fonts-cjk
+otf-font-awesome

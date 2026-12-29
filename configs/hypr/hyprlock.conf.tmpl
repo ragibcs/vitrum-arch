@@ -1,0 +1,93 @@
+# Vitrum — Liquid Glass Lock Screen (Auto-rendered by Theme Engine)
+
+general {
+    hide_cursor = true
+    ignore_empty_input = true
+    immediate_render = false
+    grace = 1
+}
+
+background {
+    monitor =
+    path = screenshot
+    color = {{LOCK_BG}}
+    blur_passes = 3
+    blur_size = 8
+    noise = 0.015
+    contrast = 0.96
+    brightness = 0.84
+    vibrancy = 0.24
+}
+
+# Frosted Glass Clock Card
+shape {
+    monitor =
+    size = 420, 210
+    color = {{LOCK_CARD}}
+    rounding = 28
+    border_size = 2
+    border_color = {{LOCK_BORDER}}
+    position = 0, 120
+    halign = center
+    valign = center
+}
+
+# Time
+label {
+    monitor =
+    text = cmd[update:1000] echo "<b>$(date +'%H:%M')</b>"
+    color = {{LOCK_TEXT}}
+    font_size = 76
+    font_family = Inter Bold
+    position = 0, 148
+    halign = center
+    valign = center
+}
+
+# Date
+label {
+    monitor =
+    text = cmd[update:60000] echo "$(date +'%A, %d %B')"
+    color = {{LOCK_MUTED}}
+    font_size = 18
+    font_family = Inter Medium
+    position = 0, 62
+    halign = center
+    valign = center
+}
+
+# Greeting
+label {
+    monitor =
+    text = <i>$USER · Vitrum</i>
+    color = {{LOCK_MUTED}}
+    font_size = 13
+    font_family = Inter
+    position = 0, -40
+    halign = center
+    valign = center
+}
+
+# Liquid Glass Password Input Pill
+input-field {
+    monitor =
+    size = 320, 50
+    outline_thickness = 2
+    dots_size = 0.26
+    dots_spacing = 0.28
+    dots_center = true
+    outer_color = {{LOCK_BORDER}}
+    inner_color = {{LOCK_CARD}}
+    font_color = {{LOCK_TEXT}}
+    fade_on_empty = false
+    fade_timeout = 1000
+    placeholder_text = <span foreground="##94a3b8">Unlock Session...</span>
+    hide_input = false
+    rounding = 25
+    check_color = {{LOCK_ACCENT}}
+    fail_color = {{LOCK_FAIL}}
+    fail_text = <i>Authentication failed ($ATTEMPTS)</i>
+    position = 0, -96
+    halign = center
+    valign = center
+}

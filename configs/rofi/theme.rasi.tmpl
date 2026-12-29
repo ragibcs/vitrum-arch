@@ -1,0 +1,104 @@
+/* Vitrum — Liquid Glass Rofi Theme (Auto-rendered by Theme Engine) */
+
+* {
+    glass-bg:       {{GLASS_BG}};
+    glass-surface:  {{GLASS_SURFACE}};
+    glass-hover:    {{GLASS_SURFACE_HOVER}};
+    glass-border:   {{GLASS_BORDER}};
+    glass-spec:     {{GLASS_SPECULAR}};
+    accent:         {{ACCENT_PRIMARY}};
+    accent-soft:    {{ACCENT_SOFT}};
+    accent-fg:      {{ACCENT_TEXT}};
+    fg:             {{TEXT_PRIMARY}};
+    fg-muted:       {{TEXT_MUTED}};
+    fg-subtle:      {{TEXT_SUBTLE}};
+
+    background-color: transparent;
+    text-color:       @fg;
+    font:             "Inter Medium 11";
+}
+
+window {
+    width:            560px;
+    location:         center;
+    anchor:           center;
+    border-radius:    22px;
+    border:           1.5px solid;
+    border-color:     @glass-spec;
+    background-color: @glass-bg;
+    padding:          18px;
+}
+
+mainbox {
+    spacing:          14px;
+    children:         [ "inputbar", "message", "listview" ];
+}
+
+inputbar {
+    spacing:          10px;
+    padding:          12px 16px;
+    border-radius:    15px;
+    border:           1px solid;
+    border-color:     @glass-border;
+    background-color: @glass-surface;
+    children:         [ "prompt", "entry" ];
+}
+
+prompt {
+    text-color:       @accent;
+    font:             "JetBrainsMono Nerd Font Bold 13";
+    vertical-align:   0.5;
+}
+
+entry {
+    placeholder:       "Search apps, commands, themes...";
+    placeholder-color: @fg-subtle;
+    vertical-align:    0.5;
+}
+
+message {
+    padding:          10px 14px;
+    border-radius:    12px;
+    background-color: @glass-surface;
+}
+
+textbox {
+    text-color:       @fg-muted;
+}
+
+listview {
+    columns:          1;
+    lines:            8;
+    cycle:            true;
+    dynamic:          true;
+    scrollbar:        false;
+    layout:           vertical;
+    spacing:          6px;
+    fixed-height:     false;
+}
+
+element {
+    spacing:          12px;
+    padding:          10px 14px;
+    border-radius:    13px;
+    background-color: transparent;
+    text-color:       @fg;
+    cursor:           pointer;
+}
+
+element selected.normal {
+    background-color: @accent-soft;
+    border:           1px solid;
+    border-color:     @accent;
+    text-color:       @fg;
+}
+
+element-icon {
+    size:             26px;
+    vertical-align:   0.5;
+}
+
+element-text {
+    vertical-align:   0.5;
+    text-color:       inherit;
+}

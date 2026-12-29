@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2560 1440" width="2560" height="1440">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="45%" stop-color="#0a1633"/>
+      <stop offset="100%" stop-color="#070d20"/>
+    </linearGradient>
+    <radialGradient id="orb1" cx="28%" cy="32%" r="48%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.72"/>
+      <stop offset="45%" stop-color="#2563eb" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0a1633" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb2" cx="76%" cy="62%" r="44%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#3b82f6" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#070d20" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb3" cx="62%" cy="22%" r="34%">
+      <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.58"/>
+      <stop offset="60%" stop-color="#0284c7" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#050814" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ribbon1" x1="0%" y1="20%" x2="100%" y2="80%">
+      <stop offset="0%" stop-color="#a5f3fc" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="0.42"/>
+    </linearGradient>
+    <linearGradient id="ribbon2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.35"/>
+      <stop offset="55%" stop-color="#818cf8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.32"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="40%" stop-color="#7dd3fc" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="0.18"/>
+    </linearGradient>
+    <filter id="blurSoft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="55"/>
+    </filter>
+    <filter id="blurMed" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+  </defs>
+  <rect width="2560" height="1440" fill="url(#bg)"/>
+  <rect width="2560" height="1440" fill="url(#orb1)"/>
+  <rect width="2560" height="1440" fill="url(#orb2)"/>
+  <rect width="2560" height="1440" fill="url(#orb3)"/>
+  <path d="M-120,980 C420,620 960,1180 1560,720 C1980,400 2280,580 2680,260 L2680,680 C2220,960 1840,780 1380,1090 C840,1450 320,1040 -120,1320 Z" fill="url(#ribbon1)" filter="url(#blurSoft)"/>
+  <path d="M-100,420 C520,160 1040,660 1640,340 C2060,115 2320,340 2680,120 L2680,380 C2260,620 1920,440 1440,680 C880,960 400,490 -100,740 Z" fill="url(#ribbon2)" filter="url(#blurMed)"/>
+  <ellipse cx="1280" cy="720" rx="540" ry="340" transform="rotate(-14 1280 720)" fill="url(#lens)" stroke="#e0f2fe" stroke-opacity="0.24" stroke-width="2"/>
+  <circle cx="880" cy="540" r="240" fill="url(#lens)" stroke="#bae6fd" stroke-opacity="0.20" stroke-width="1.5"/>
+  <circle cx="1720" cy="880" r="300" fill="url(#lens)" stroke="#d8b4fe" stroke-opacity="0.18" stroke-width="1.5"/>
+</svg>

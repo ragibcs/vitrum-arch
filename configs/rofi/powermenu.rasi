@@ -1,0 +1,37 @@
+/* Vitrum — Liquid Glass Horizontal Power Menu */
+@import "~/.config/rofi/theme.rasi"
+
+window {
+    width: 660px;
+    padding: 20px;
+}
+
+mainbox {
+    children: [ "message", "listview" ];
+    spacing: 16px;
+}
+
+textbox {
+    horizontal-align: 0.5;
+    font: "Inter SemiBold 12";
+}
+
+listview {
+    columns: 5;
+    lines: 1;
+    spacing: 12px;
+    fixed-columns: true;
+}
+
+element {
+    orientation: vertical;
+    padding: 22px 10px;
+    border-radius: 16px;
+    background-color: @glass-surface;
+}
+
+element-text {
+    horizontal-align: 0.5;
+    vertical-align: 0.5;
+    font: "JetBrainsMono Nerd Font 13";
+}
