@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2=".8">
+      <stop stop-color="#86bbff"/>
+      <stop offset=".48" stop-color="#beb9ff"/>
+      <stop offset="1" stop-color="#ffc4af"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#1b2952"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+  </defs>
+  <rect width="720" height="320" fill="black"/>
+  <ellipse cx="360" cy="140" rx="245" ry="140" fill="url(#halo)"/>
+  <g transform="translate(360 119)">
+    <path fill="url(#sky)" d="M-85-52H-49L0 35 49-52H85L15 70H-15Z"/>
+    <path fill="#ffe0c8" d="M-32-52H32L0 5Z"/>
+    <path fill="#f3e7ff" d="M-85-52H-49L0 35-15 70Z" opacity=".46"/>
+    <path fill="#96a7ef" d="M0 35 15 70H-15Z"/>
+  </g>
+  <text x="369" y="261" text-anchor="middle" font-family="Inter" font-weight="600" font-size="36" letter-spacing="18" fill="#eeeaff">VITRUM</text>
+</svg>

@@ -16,23 +16,42 @@ refresh_waybar() {
 }
 
 is_recording() {
-    [[ -f "$PID_FILE" ]] && kill -0 "$(cat "$PID_FILE")" 2>/dev/null
+    [[ -s "$PID_FILE" && -s "$OUT_FILE_STATE" ]] || return 1
+    local pid out
+    pid="$(<"$PID_FILE")"
+    out="$(<"$OUT_FILE_STATE")"
+    [[ "$pid" =~ ^[1-9][0-9]*$ && -r "/proc/$pid/cmdline" &&
+       "$out" == "$REC_DIR"/vitrum-*.mp4 && "/proc/$pid/exe" -ef "$(command -v wf-recorder)" ]] &&
+        grep -Fzxq -- "$out" "/proc/$pid/cmdline" 2>/dev/null
 }
 
 stop_recording() {
+    if ! is_recording; then
+        rm -f "$PID_FILE"
+        refresh_waybar
+        return 0
+    fi
+    local pid last attempt
+    pid="$(<"$PID_FILE")"
+    last="$(<"$OUT_FILE_STATE")"
+    kill -INT "$pid" 2>/dev/null || true
+    for ((attempt=0; attempt<100; attempt++)); do
+        is_recording || break
+        sleep 0.05
+    done
     if is_recording; then
-        kill -INT "$(cat "$PID_FILE")" 2>/dev/null || true
-        sleep 0.3
+        notify_user "Recording" "Still finishing the video. Try stopping again shortly."
+        return 1
     fi
     rm -f "$PID_FILE"
     refresh_waybar
-    local last=""
-    [[ -f "$OUT_FILE_STATE" ]] && last="$(cat "$OUT_FILE_STATE")"
-    if [[ -n "$last" && -f "$last" ]]; then
+    if [[ -s "$last" ]] && ffprobe -v error -select_streams v:0 -show_entries stream=codec_type \
+        -of csv=p=0 "$last" 2>/dev/null | grep -qx video; then
         printf "%s" "$last" | wl-copy 2>/dev/null || true
         notify_user "Recording Saved" "$(basename "$last") (path copied)"
     else
-        notify_user "Recording Stopped" "Screen recording finished"
+        notify_user "Recording incomplete" "No playable video was found. Check the recording folder." critical
+        return 1
     fi
 }
 
@@ -56,19 +75,23 @@ start_recording() {
         esac
     fi
 
-    local out="$REC_DIR/vitrum-$(date +%Y%m%d-%H%M%S).mp4"
-    printf "%s" "$out" > "$OUT_FILE_STATE"
-
-    if [[ "$mode" == "region" ]]; then
+    local out="$REC_DIR/vitrum-$(date +%Y%m%d-%H%M%S-%N).mp4"
+    local -a args=()
+    if [[ "$mode" == region ]]; then
         local geom
         geom="$(slurp 2>/dev/null)" || exit 0
         [[ -n "$geom" ]] || exit 0
-        wf-recorder -g "$geom" -f "$out" >/dev/null 2>&1 &
-    else
-        wf-recorder -f "$out" >/dev/null 2>&1 &
+        args=(-g "$geom")
     fi
-
+    printf "%s" "$out" > "$OUT_FILE_STATE"
+    env --default-signal=INT wf-recorder "${args[@]}" -f "$out" >/dev/null 2>&1 &
     echo $! > "$PID_FILE"
+    sleep 0.3
+    if ! is_recording; then
+        rm -f "$PID_FILE"
+        notify_user "Recording failed" "Could not start wf-recorder." critical
+        return 1
+    fi
     refresh_waybar
     notify_user "Recording Started" "Press Super+Alt+R to stop"
 }
@@ -89,8 +112,7 @@ case "${1:-toggle}" in
             start_recording "menu"
         fi
         ;;
-    full)        is_recording && stop_recording || start_recording "full" ;;
-    region)      is_recording && stop_recording || start_recording "region" ;;
+    full|region) if is_recording; then stop_recording; else start_recording "$1"; fi ;;
     stop)        stop_recording ;;
     status-json) status_json ;;
     *)           die "Usage: recorder.sh [toggle|full|region|stop|status-json]" ;;

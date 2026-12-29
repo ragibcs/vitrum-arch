@@ -113,11 +113,11 @@ detect_gpu() {
     if command -v lspci >/dev/null 2>&1; then
         lspci_out="$(lspci -nn 2>/dev/null | grep -iE 'vga|3d|display' || true)"
     fi
-    if grep -qi 'nvidia' <<< "$lspci_out"; then
+    if grep -qiE '\bnvidia\b' <<< "$lspci_out"; then
         echo "nvidia"
-    elif grep -qiE 'amd|ati|radeon' <<< "$lspci_out"; then
+    elif grep -qiE '\b(amd|ati|radeon)\b|advanced micro devices' <<< "$lspci_out"; then
         echo "amd"
-    elif grep -qi 'intel' <<< "$lspci_out"; then
+    elif grep -qiE '\bintel\b' <<< "$lspci_out"; then
         echo "intel"
     elif grep -qiE 'virtio|vmware|qxl|bochs|virtualbox' <<< "$lspci_out"; then
         echo "vm"

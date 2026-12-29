@@ -1,0 +1,6 @@
+-- Vitrum User Override — Custom Autostart Apps (Hyprland 0.57+ Lua)
+-- This file is NEVER overwritten by `vitrum update`.
+-- Example:
+-- hl.on("hyprland.start", function()
+--     hl.exec_cmd("fcitx5 -d")
+-- end)

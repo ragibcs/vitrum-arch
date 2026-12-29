@@ -1,0 +1,76 @@
+/* App launcher and window switcher only. Keep utility dialogs compact. */
+@import "~/.config/rofi/theme.rasi"
+
+window {
+    width: 690px;
+    padding: 20px;
+    border-radius: 26px;
+}
+mainbox {
+    children: [ "inputbar", "message", "listview", "mode-switcher" ];
+    spacing: 14px;
+}
+inputbar {
+    children: [ "textbox-search", "entry", "num-filtered-rows", "textbox-divider", "num-rows" ];
+    padding: 15px 18px;
+    spacing: 6px;
+    background-color: @glass-surface;
+    border-color: @glass-spec;
+    border-radius: 17px;
+}
+textbox-search {
+    str: "  ";
+    font: "JetBrainsMono Nerd Font 15";
+    text-color: @accent;
+    expand: false;
+    vertical-align: 0.5;
+    margin: 0 3px 0 0;
+}
+entry {
+    font: "Inter Medium 14";
+    placeholder: "Search…";
+    placeholder-color: @fg-muted;
+}
+num-filtered-rows, num-rows, textbox-divider {
+    font: "Inter SemiBold 11";
+    text-color: @fg-muted;
+    vertical-align: 0.5;
+    expand: false;
+}
+textbox-divider { str: "/"; }
+listview {
+    lines: 7;
+    spacing: 5px;
+    fixed-height: false;
+    scrollbar: true;
+}
+element {
+    padding: 9px 14px;
+    spacing: 16px;
+    border-radius: 15px;
+}
+element-icon { size: 36px; }
+element-text {
+    font: "Inter Medium 13";
+    highlight: bold;
+}
+mode-switcher {
+    padding: 5px;
+    spacing: 5px;
+    background-color: @glass-surface;
+    border-radius: 15px;
+}
+button {
+    font: "Inter SemiBold 11";
+    padding: 9px 12px;
+    background-color: transparent;
+    text-color: @fg-muted;
+    border: 1px solid;
+    border-color: transparent;
+    border-radius: 11px;
+}
+button selected {
+    background-color: @accent;
+    text-color: @accent-fg;
+    border-color: @accent;
+}

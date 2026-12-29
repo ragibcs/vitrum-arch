@@ -25,7 +25,7 @@ is_muted() {
 case "${1:-}" in
     vol-up)
         wpctl set-mute @DEFAULT_AUDIO_SINK@ 0
-        wpctl set-volume -l 1.2 @DEFAULT_AUDIO_SINK@ 5%+
+        wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+
         pct="$(get_volume_pct)"
         send_osd "󰕾  Volume" "${pct}%" "$pct"
         ;;

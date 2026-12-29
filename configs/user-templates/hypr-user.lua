@@ -1,0 +1,9 @@
+-- Vitrum User Override — Hyprland Settings (Hyprland 0.57+ Lua)
+-- This file is NEVER overwritten by `vitrum update`.
+-- Add personal input/layout/decoration tweaks below.
+-- Example:
+-- hl.config({
+--     input = {
+--         kb_layout = "us",
+--     },
+-- })

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Vitrum — Live Waybar Layout Switcher (Floating Pills / Slim Ribbon / Bottom Dock)
+# Vitrum — Live Waybar Layout Switcher (Floating Pills / Slim Ribbon / Bottom Bar)
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -14,30 +14,26 @@ apply_bar_style() {
 
     command -v jq >/dev/null 2>&1 || die "jq is required for live bar switching."
 
+    local geometry
     case "$style" in
-        floating)
-            jq '.position = "top" | .height = 38 | ."margin-top" = 8 | ."margin-bottom" = 0 | ."margin-left" = 12 | ."margin-right" = 12' "$cfg" > "${cfg}.tmp"
-            mv -f "${cfg}.tmp" "$cfg"
-            ;;
-        slim)
-            jq '.position = "top" | .height = 30 | ."margin-top" = 2 | ."margin-bottom" = 0 | ."margin-left" = 4 | ."margin-right" = 4' "$cfg" > "${cfg}.tmp"
-            mv -f "${cfg}.tmp" "$cfg"
-            ;;
-        bottom)
-            jq '.position = "bottom" | .height = 38 | ."margin-top" = 0 | ."margin-bottom" = 8 | ."margin-left" = 14 | ."margin-right" = 14' "$cfg" > "${cfg}.tmp"
-            mv -f "${cfg}.tmp" "$cfg"
-            ;;
-        *)
-            die "Unknown bar style: $style (use: floating | slim | bottom)"
-            ;;
+        floating) geometry='["top",40,8,0,12]' ;;
+        slim)     geometry='["top",30,2,0,4]' ;;
+        bottom)   geometry='["bottom",40,0,8,14]' ;;
+        *) die "Unknown bar style: $style (use: floating | slim | bottom)" ;;
     esac
+    jq --argjson g "$geometry" '
+        .position=$g[0] | .height=$g[1] | ."margin-top"=$g[2] |
+        ."margin-bottom"=$g[3] | ."margin-left"=$g[4] | ."margin-right"=$g[4]' "$cfg" > "${cfg}.tmp"
+    mv -f "${cfg}.tmp" "$cfg"
 
     set_state "bar_style" "$style"
 
     if [[ -n "${WAYLAND_DISPLAY:-}" ]] && pgrep -x waybar >/dev/null 2>&1; then
-        pkill -x waybar >/dev/null 2>&1 || true
-        sleep 0.15
-        spawn_detached waybar
+        pkill -USR2 -u "$UID" -x waybar || spawn_detached waybar
+        if [[ "$(get_state zen_mode off)" == on ]]; then
+            sleep 0.2
+            "$SCRIPT_DIR/zen-mode.sh" restore
+        fi
     fi
 
     [[ "$quiet" == "--quiet" ]] || notify_user "Status Bar Layout" "Switched to: ${style}"

@@ -1,16 +1,18 @@
 # Vitrum — Optional Rich UX Extras (Lightweight, Official Arch Repos)
 # File Management (GUI + Blazing-Fast TUI)
-thunar
 thunar-archive-plugin
 file-roller
 tumbler
+ffmpegthumbnailer
+poppler-glib
+libgsf
+libopenraw
 gvfs
 yazi
 
 # Shell, Prompt & Monitoring
 zsh
 starship
-btop
 fastfetch
 fzf
 fd

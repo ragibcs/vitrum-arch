@@ -16,42 +16,21 @@ apply_mode() {
         ultra-glass|ultra)
             mode="ultra-glass"
             if [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]]; then
-                hyprctl --batch "\
-                    keyword animations:enabled 1;\
-                    keyword decoration:blur:enabled 1;\
-                    keyword decoration:blur:passes 3;\
-                    keyword decoration:blur:size 8;\
-                    keyword decoration:shadow:enabled 1;\
-                    keyword general:gaps_in 6;\
-                    keyword general:gaps_out 12" >/dev/null 2>&1 || true
+                hyprctl eval 'hl.config({ animations = { enabled = true }, decoration = { blur = { enabled = true, passes = 3, size = 8 }, shadow = { enabled = true } }, general = { gaps_in = 6, gaps_out = 12 } })' >/dev/null 2>&1 || true
             fi
             set_state "perf_mode" "ultra-glass"
             [[ "$quiet" == "--quiet" ]] || notify_user "Visual Mode: Ultra Glass" "Maximum 3-pass refractive frosted blur & soft shadows"
             ;;
         glass)
             if [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]]; then
-                hyprctl --batch "\
-                    keyword animations:enabled 1;\
-                    keyword decoration:blur:enabled 1;\
-                    keyword decoration:blur:passes 2;\
-                    keyword decoration:blur:size 6;\
-                    keyword decoration:shadow:enabled 1;\
-                    keyword general:gaps_in 6;\
-                    keyword general:gaps_out 12" >/dev/null 2>&1 || true
+                hyprctl eval 'hl.config({ animations = { enabled = true }, decoration = { blur = { enabled = true, passes = 2, size = 6 }, shadow = { enabled = true } }, general = { gaps_in = 6, gaps_out = 12 } })' >/dev/null 2>&1 || true
             fi
             set_state "perf_mode" "glass"
             [[ "$quiet" == "--quiet" ]] || notify_user "Visual Mode: Liquid Glass" "Optimized 2-pass glass (~35% less GPU) + spring physics"
             ;;
         balanced)
             if [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]]; then
-                hyprctl --batch "\
-                    keyword animations:enabled 1;\
-                    keyword decoration:blur:enabled 1;\
-                    keyword decoration:blur:passes 1;\
-                    keyword decoration:blur:size 4;\
-                    keyword decoration:shadow:enabled 0;\
-                    keyword general:gaps_in 5;\
-                    keyword general:gaps_out 10" >/dev/null 2>&1 || true
+                hyprctl eval 'hl.config({ animations = { enabled = true }, decoration = { blur = { enabled = true, passes = 1, size = 4 }, shadow = { enabled = false } }, general = { gaps_in = 5, gaps_out = 10 } })' >/dev/null 2>&1 || true
             fi
             set_state "perf_mode" "balanced"
             [[ "$quiet" == "--quiet" ]] || notify_user "Visual Mode: Balanced" "1-pass ultra-fast blur, shadows off — low GPU/CPU load"
@@ -59,12 +38,7 @@ apply_mode() {
         eco|game)
             mode="eco"
             if [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]]; then
-                hyprctl --batch "\
-                    keyword animations:enabled 0;\
-                    keyword decoration:blur:enabled 0;\
-                    keyword decoration:shadow:enabled 0;\
-                    keyword general:gaps_in 2;\
-                    keyword general:gaps_out 4" >/dev/null 2>&1 || true
+                hyprctl eval 'hl.config({ animations = { enabled = false }, decoration = { blur = { enabled = false }, shadow = { enabled = false } }, general = { gaps_in = 2, gaps_out = 4 } })' >/dev/null 2>&1 || true
             fi
             set_state "perf_mode" "eco"
             [[ "$quiet" == "--quiet" ]] || notify_user "Visual Mode: Eco / Game" "Blur & animations off — max FPS & battery life"
@@ -73,6 +47,10 @@ apply_mode() {
             die "Unknown performance mode: $mode (use: ultra-glass | glass | balanced | eco)"
             ;;
     esac
+
+    if [[ "$(get_state zen_mode off)" == on ]]; then
+        "$SCRIPT_DIR/zen-mode.sh" restore
+    fi
 
     # Signal Waybar custom/perf module to refresh (zero polling!)
     pkill -RTMIN+8 waybar >/dev/null 2>&1 || true

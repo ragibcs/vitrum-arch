@@ -40,7 +40,7 @@ case "${1:-toggle}" in
         fi
         ;;
     restore)
-        [[ "$(get_state "nightlight" "off")" == "on" ]] && enable_nl --quiet
+        if [[ "$(get_state nightlight off)" == on ]]; then enable_nl --quiet; fi
         ;;
     status)
         get_state "nightlight" "off"; echo ""

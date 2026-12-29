@@ -1,27 +1,25 @@
 {
     "layer": "top",
     "position": "top",
-    "height": 38,
+    "height": 40,
     "margin-top": 8,
     "margin-left": 12,
     "margin-right": 12,
-    "spacing": 8,
+    "spacing": 3,
+    "fixed-center": true,
     "exclusive": true,
     "passthrough": false,
     "reload_style_on_change": true,
-
     "modules-left": [
         "custom/launcher",
         "hyprland/workspaces",
         "hyprland/submap",
         "hyprland/window"
     ],
-
     "modules-center": [
         "clock",
         "mpris"
     ],
-
     "modules-right": [
         "tray",
         "custom/recorder",
@@ -37,55 +35,49 @@
         "custom/control",
         "custom/power"
     ],
-
     "custom/launcher": {
         "format": "󰣇",
         "tooltip-format": "Apps (Super+Space) · Right-click: Keybinds (Super+/)",
-        "on-click": "rofi -show drun",
+        "on-click": "rofi -show drun -theme ~/.config/rofi/launcher.rasi",
         "on-click-right": "~/.local/share/vitrum/repo/scripts/helpers/keybinds.sh"
     },
-
     "hyprland/workspaces": {
         "format": "{icon}",
         "on-click": "activate",
-        "on-scroll-up": "hyprctl dispatch workspace e-1",
-        "on-scroll-down": "hyprctl dispatch workspace e+1",
+        "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
+        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'",
         "format-icons": {
-            "active": "󰮯",
-            "default": "·",
+            "active": "●",
+            "default": "○",
             "urgent": "!"
         },
         "persistent-workspaces": {
             "*": 5
         }
     },
-
     "hyprland/submap": {
         "format": "󰩨  {}",
         "max-length": 14,
         "tooltip": false
     },
-
     "hyprland/window": {
         "format": "{title}",
-        "max-length": 34,
+        "max-length": 22,
         "separate-outputs": true,
         "rewrite": {
             "": "Vitrum"
         }
     },
-
     "clock": {
-        "format": "󰥔  {:%H:%M  ·  %a %d %b}",
-        "format-alt": "󰃭  {:%Y-%m-%d  %H:%M}",
+        "format": "󰥔  {:%H:%M  ·  %a %d %b}",
+        "format-alt": "󰃭  {:%Y-%m-%d  %H:%M}",
         "tooltip-format": "<tt><small>{calendar}</small></tt>",
         "interval": 60
     },
-
     "mpris": {
         "format": "{player_icon} {title}",
         "format-paused": "{status_icon} <i>{title}</i>",
-        "max-length": 24,
+        "max-length": 16,
         "player-icons": {
             "default": "󰎆",
             "mpv": "󰐌",
@@ -99,12 +91,10 @@
         "on-scroll-up": "playerctl next",
         "on-scroll-down": "playerctl previous"
     },
-
     "tray": {
         "icon-size": 15,
         "spacing": 8
     },
-
     "custom/recorder": {
         "exec": "~/.local/share/vitrum/repo/scripts/helpers/recorder.sh status-json",
         "return-type": "json",
@@ -112,7 +102,6 @@
         "signal": 10,
         "on-click": "~/.local/share/vitrum/repo/scripts/helpers/recorder.sh stop"
     },
-
     "custom/caffeine": {
         "exec": "~/.local/share/vitrum/repo/scripts/helpers/caffeine.sh status-json",
         "return-type": "json",
@@ -120,7 +109,6 @@
         "signal": 9,
         "on-click": "~/.local/share/vitrum/repo/scripts/helpers/caffeine.sh toggle"
     },
-
     "custom/perf": {
         "exec": "~/.local/share/vitrum/repo/scripts/helpers/perf-mode.sh status-json",
         "return-type": "json",
@@ -128,55 +116,45 @@
         "signal": 8,
         "on-click": "~/.local/share/vitrum/repo/scripts/helpers/perf-mode.sh toggle"
     },
-
-    "cpu": {
-        "interval": 5,
-        "format": " {usage}%",
-        "on-click": "footclient --app-id=vitrum-float -e btop",
-        "tooltip": true
-    },
-
-    "memory": {
-        "interval": 8,
-        "format": " {used:0.1f}G",
-        "tooltip-format": "RAM: {used:0.2f} / {total:0.2f} GiB ({percentage}%)",
-        "on-click": "footclient --app-id=vitrum-float -e btop"
-    },
-
     "wireplumber": {
-        "format": "{icon} {volume}%",
-        "format-muted": "󰝟 Muted",
-        "format-icons": ["󰕿", "󰖀", "󰕾"],
+        "format": "{icon} {volume}%",
+        "format-muted": "󰝟 Muted",
+        "format-icons": [
+            "󰕿",
+            "󰖀",
+            "󰕾"
+        ],
         "on-click": "~/.local/share/vitrum/repo/scripts/helpers/osd.sh vol-mute",
         "on-click-right": "~/.local/share/vitrum/repo/scripts/helpers/audio-menu.sh",
         "on-click-middle": "pavucontrol",
         "on-scroll-up": "~/.local/share/vitrum/repo/scripts/helpers/osd.sh vol-up",
         "on-scroll-down": "~/.local/share/vitrum/repo/scripts/helpers/osd.sh vol-down",
         "tooltip-format": "Volume: {volume}%\nLeft: Mute · Right: Audio Output Switcher · Middle: Mixer",
-        "max-volume": 120
+        "max-volume": 100
     },
-
     "backlight": {
-        "format": "{icon} {percent}%",
-        "format-icons": ["󰃞", "󰃟", "󰃠"],
+        "format": "{icon} {percent}%",
+        "format-icons": [
+            "󰃞",
+            "󰃟",
+            "󰃠"
+        ],
         "on-scroll-up": "~/.local/share/vitrum/repo/scripts/helpers/osd.sh bright-up",
         "on-scroll-down": "~/.local/share/vitrum/repo/scripts/helpers/osd.sh bright-down",
         "tooltip": false
     },
-
     "network": {
         "interval": 15,
-        "format-wifi": "󰖩 {signalStrength}%",
-        "format-ethernet": "󰈀 Eth",
-        "format-disconnected": "󰖪 Off",
-        "tooltip-format": "{ifname}: {ipaddr}/{cidr}\nSSID: {essid}\nClick: Liquid Glass Wi-Fi Menu",
+        "format-wifi": "󰖩",
+        "format-ethernet": "󰈀 Eth",
+        "format-disconnected": "󰖪 Off",
+        "tooltip-format": "{ifname}: {ipaddr}/{cidr}\nSSID: {essid} · {signalStrength}%\nClick: Liquid Glass Wi-Fi Menu",
         "on-click": "~/.local/share/vitrum/repo/scripts/helpers/wifi-menu.sh",
         "on-click-right": "nm-connection-editor"
     },
-
     "bluetooth": {
         "format": "󰂯",
-        "format-connected": "󰂱 {num_connections}",
+        "format-connected": "󰂱 {num_connections}",
         "format-disabled": "󰂲",
         "format-off": "󰂲",
         "tooltip-format": "Bluetooth: {status}\nClick: Liquid Glass Bluetooth Menu",
@@ -184,29 +162,47 @@
         "tooltip-format-enumerate-connected": "• {device_alias}",
         "on-click": "~/.local/share/vitrum/repo/scripts/helpers/bluetooth-menu.sh"
     },
-
     "battery": {
         "interval": 30,
         "states": {
             "warning": 25,
             "critical": 12
         },
-        "format": "{icon} {capacity}%",
-        "format-charging": "󰂄 {capacity}%",
-        "format-plugged": "󰚥 {capacity}%",
-        "format-icons": ["󰂎", "󰁺", "󰁼", "󰁾", "󰂀", "󰂂", "󰁹"]
+        "format": "{icon} {capacity}%",
+        "format-charging": "󰂄 {capacity}%",
+        "format-plugged": "󰚥 {capacity}%",
+        "format-icons": [
+            "󰂎",
+            "󰁺",
+            "󰁼",
+            "󰁾",
+            "󰂀",
+            "󰂂",
+            "󰁹"
+        ]
     },
-
     "custom/control": {
         "format": "󰒓",
         "tooltip-format": "Control Center (Super+D) · Right-click: Theme Gallery (Super+Shift+T)",
         "on-click": "~/.local/share/vitrum/repo/scripts/helpers/control-center.sh",
         "on-click-right": "~/.local/share/vitrum/repo/scripts/vitrum theme menu"
     },
-
     "custom/power": {
         "format": "⏻",
         "tooltip-format": "Power Menu (Super+BackSpace)",
         "on-click": "~/.local/share/vitrum/repo/scripts/helpers/powermenu.sh"
+    },
+    "name": "panel",
+    "cpu": {
+        "interval": 10,
+        "format": "CPU  {usage}%",
+        "on-click": "footclient --no-wait --app-id=vitrum-float -e btop || foot -e btop",
+        "tooltip": true
+    },
+    "memory": {
+        "interval": 10,
+        "format": "RAM  {percentage}%",
+        "tooltip-format": "RAM: {used:0.2f} / {total:0.2f} GiB ({percentage}%)",
+        "on-click": "footclient --no-wait --app-id=vitrum-float -e btop || foot -e btop"
     }
 }

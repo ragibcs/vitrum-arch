@@ -1,37 +1,60 @@
-/* Vitrum — Liquid Glass Horizontal Power Menu */
 @import "~/.config/rofi/theme.rasi"
 
 window {
-    width: 660px;
-    padding: 20px;
+    width: 746px;
+    padding: 24px;
+    border-radius: 26px;
 }
 
 mainbox {
-    children: [ "message", "listview" ];
-    spacing: 16px;
+    children: [ "header", "listview" ];
+    spacing: 20px;
 }
 
+header {
+    expand: false;
+    orientation: horizontal;
+    children: [ "textbox-title", "message" ];
+    padding: 0 4px;
+}
+textbox-title {
+    str: "Power";
+    font: "Inter SemiBold 17";
+    text-color: @fg;
+    expand: false;
+}
+message {
+    expand: true;
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+}
 textbox {
-    horizontal-align: 0.5;
-    font: "Inter SemiBold 12";
+    horizontal-align: 1.0;
+    vertical-align: 0.5;
+    font: "Inter Medium 11";
+    text-color: @fg-muted;
 }
-
 listview {
     columns: 5;
     lines: 1;
     spacing: 12px;
     fixed-columns: true;
 }
-
 element {
     orientation: vertical;
-    padding: 22px 10px;
-    border-radius: 16px;
+    children: [ "element-icon", "element-text" ];
+    padding: 17px 4px 15px;
+    spacing: 11px;
+    border-radius: 17px;
     background-color: @glass-surface;
 }
-
+element-icon {
+    size: 44px;
+    horizontal-align: 0.5;
+}
 element-text {
     horizontal-align: 0.5;
     vertical-align: 0.5;
-    font: "JetBrainsMono Nerd Font 13";
+    font: "Inter SemiBold 11";
 }

@@ -20,7 +20,7 @@ bar_now="$(get_state "bar_style" "floating")"
 
 menu=$(cat <<EOF
 ✦  Start Using Vitrum OS (Close Welcome)
-󰏘  Choose Theme Gallery (12 Modern Themes · Current: ${theme_now})
+󰏘  Choose Theme Gallery (15 Modern Themes · Current: ${theme_now})
 󰕮  Choose Status Bar Layout (Floating / Slim / Bottom · Current: ${bar_now})
 󰌪  Choose Performance Tier (Ultra / Glass / Balanced / Eco · Current: ${perf_now})
 󰌌  View All Keyboard Shortcuts (Super+/)

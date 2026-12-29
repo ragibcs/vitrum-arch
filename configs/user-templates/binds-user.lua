@@ -1,0 +1,5 @@
+-- Vitrum User Override — Custom Keybindings (Hyprland 0.57+ Lua)
+-- This file is NEVER overwritten by `vitrum update`.
+-- Add `desc = "[My] ..."` so your custom binds appear in `Super + /`!
+-- Example:
+-- hl.bind("SUPER + SHIFT + D", hl.dsp.exec_cmd("discord"), { desc = "[My] Launch Discord" })

@@ -1,0 +1,6 @@
+-- Vitrum User Override — Monitors (Hyprland 0.57+ Lua)
+-- This file is NEVER overwritten by `vitrum update`.
+-- Run `hyprctl monitors all` to see your monitor names.
+-- Example:
+-- hl.monitor({ output = "DP-1",  mode = "2560x1440@144", position = "0x0",  scale = 1 })
+-- hl.monitor({ output = "eDP-1", mode = "1920x1080@60",  position = "auto", scale = 1 })

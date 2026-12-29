@@ -21,7 +21,7 @@ ${C_BOLD}Usage:${C_RESET}
 
 ${C_BOLD}Commands:${C_RESET}
   ${C_CYAN}update${C_RESET} [--with-pkgs]                Pull latest updates, sync core configs (preserves user overrides!)
-  ${C_CYAN}theme${C_RESET} [name|list|menu]              Visual Theme Gallery (12 modern Liquid Glass themes)
+  ${C_CYAN}theme${C_RESET} [name|list|menu]              Visual Theme Gallery (15 modern Liquid Glass themes)
   ${C_CYAN}wallpaper${C_RESET} [menu|next|set|dynamic]   Manage wallpapers & Matugen dynamic glass colors
   ${C_CYAN}perf${C_RESET} [ultra-glass|glass|balanced|eco|toggle]  Switch GPU/visual performance tier
   ${C_CYAN}bar${C_RESET} [floating|slim|bottom|toggle]   Switch Waybar layout live
@@ -56,18 +56,25 @@ deploy_managed_configs() {
         "$XDG_CONFIG_HOME/btop"
 
     # Managed core configs (updated cleanly on `vitrum update`)
-    cp -f "$repo_root/configs/hypr/hyprland.conf" "$XDG_CONFIG_HOME/hypr/hyprland.conf"
+    cp -f "$repo_root/configs/hypr/hyprland.lua" "$XDG_CONFIG_HOME/hypr/hyprland.lua"
     cp -f "$repo_root/configs/hypr/hypridle.conf" "$XDG_CONFIG_HOME/hypr/hypridle.conf"
-    cp -f "$repo_root/configs/hypr/core/"*.conf   "$XDG_CONFIG_HOME/hypr/core/"
+    cp -f "$repo_root/configs/hypr/core/"*.lua    "$XDG_CONFIG_HOME/hypr/core/"
+    # Clean up legacy Hyprlang .conf files from older Vitrum versions
+    rm -f "$XDG_CONFIG_HOME/hypr/hyprland.conf" "$XDG_CONFIG_HOME/hypr/theme.conf" "$XDG_CONFIG_HOME/hypr/gpu.conf" \
+          "$XDG_CONFIG_HOME/hypr/core/"*.conf
     cp -f "$repo_root/configs/waybar/config.jsonc" "$XDG_CONFIG_HOME/waybar/config.jsonc"
+    cp -f "$repo_root/configs/rofi/launcher.rasi" "$XDG_CONFIG_HOME/rofi/launcher.rasi"
     cp -f "$repo_root/configs/rofi/config.rasi"   "$XDG_CONFIG_HOME/rofi/config.rasi"
     cp -f "$repo_root/configs/rofi/wallpaper.rasi" "$XDG_CONFIG_HOME/rofi/wallpaper.rasi"
+    cp -R "$repo_root/configs/rofi/power-icons" "$XDG_CONFIG_HOME/rofi/"
     cp -f "$repo_root/configs/rofi/powermenu.rasi" "$XDG_CONFIG_HOME/rofi/powermenu.rasi"
     cp -f "$repo_root/configs/rofi/theme-picker.rasi" "$XDG_CONFIG_HOME/rofi/theme-picker.rasi"
     cp -f "$repo_root/configs/fastfetch/config.jsonc" "$XDG_CONFIG_HOME/fastfetch/config.jsonc"
     cp -f "$repo_root/configs/fastfetch/logo.txt"     "$XDG_CONFIG_HOME/fastfetch/logo.txt"
     cp -f "$repo_root/configs/fontconfig/fonts.conf"  "$XDG_CONFIG_HOME/fontconfig/fonts.conf"
     cp -f "$repo_root/configs/btop/btop.conf"     "$XDG_CONFIG_HOME/btop/btop.conf"
+
+    bash "$repo_root/scripts/helpers/thunar-terminal.sh"
 
     # User override templates — copy ONLY if missing so personal edits are NEVER lost!
     local tmpl base
@@ -80,7 +87,7 @@ deploy_managed_configs() {
     done
 
     # Ensure GPU config exists
-    if [[ ! -f "$XDG_CONFIG_HOME/hypr/gpu.conf" ]]; then
+    if [[ ! -f "$XDG_CONFIG_HOME/hypr/gpu.lua" ]]; then
         write_gpu_config
     fi
 
@@ -95,41 +102,45 @@ write_gpu_config() {
     mkdir -p "$XDG_CONFIG_HOME/hypr"
     case "$gpu" in
         nvidia)
-            cat > "$XDG_CONFIG_HOME/hypr/gpu.conf" <<'EOF'
-# Auto-detected GPU: NVIDIA (Wayland GBM / DRM tuned)
-env = LIBVA_DRIVER_NAME,nvidia
-env = __GLX_VENDOR_LIBRARY_NAME,nvidia
-env = GBM_BACKEND,nvidia-drm
-env = NVD_BACKEND,direct
-cursor {
-    no_hardware_cursors = true
-}
+            cat > "$XDG_CONFIG_HOME/hypr/gpu.lua" <<'EOF'
+-- Auto-detected GPU: NVIDIA (Wayland GBM / DRM tuned)
+hl.env("LIBVA_DRIVER_NAME", "nvidia")
+hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
+hl.env("GBM_BACKEND", "nvidia-drm")
+hl.env("NVD_BACKEND", "direct")
+hl.config({
+    cursor = {
+        no_hardware_cursors = 1,
+    },
+})
 EOF
             ;;
         vm)
-            cat > "$XDG_CONFIG_HOME/hypr/gpu.conf" <<'EOF'
-# Auto-detected GPU: Virtual Machine (Safe Software Cursors)
-env = WLR_NO_HARDWARE_CURSORS,1
-cursor {
-    no_hardware_cursors = true
-}
+            cat > "$XDG_CONFIG_HOME/hypr/gpu.lua" <<'EOF'
+-- Auto-detected GPU: Virtual Machine (Safe Software Cursors)
+hl.env("WLR_NO_HARDWARE_CURSORS", "1")
+hl.config({
+    cursor = {
+        no_hardware_cursors = 1,
+    },
+})
 EOF
             ;;
         amd)
-            cat > "$XDG_CONFIG_HOME/hypr/gpu.conf" <<'EOF'
-# Auto-detected GPU: AMD (Mesa / RADV native)
-env = LIBVA_DRIVER_NAME,radeonsi
+            cat > "$XDG_CONFIG_HOME/hypr/gpu.lua" <<'EOF'
+-- Auto-detected GPU: AMD (Mesa / RADV native)
+hl.env("LIBVA_DRIVER_NAME", "radeonsi")
 EOF
             ;;
         intel)
-            cat > "$XDG_CONFIG_HOME/hypr/gpu.conf" <<'EOF'
-# Auto-detected GPU: Intel (Mesa / iHD native)
-env = LIBVA_DRIVER_NAME,iHD
+            cat > "$XDG_CONFIG_HOME/hypr/gpu.lua" <<'EOF'
+-- Auto-detected GPU: Intel (Mesa / iHD native)
+hl.env("LIBVA_DRIVER_NAME", "iHD")
 EOF
             ;;
         *)
-            cat > "$XDG_CONFIG_HOME/hypr/gpu.conf" <<'EOF'
-# Auto-detected GPU: Generic Wayland
+            cat > "$XDG_CONFIG_HOME/hypr/gpu.lua" <<'EOF'
+-- Auto-detected GPU: Generic Wayland
 EOF
             ;;
     esac
@@ -146,6 +157,7 @@ cmd_theme() {
                 [[ -n "$t" ]] || continue
                 file="$(find_theme_file "$t")"
                 display="$(grep -m1 '^THEME_DISPLAY_NAME=' "$file" | cut -d'"' -f2)"
+                [[ "$t" == dynamic-glass ]] && display="Dynamic Glass"
                 desc="$(grep -m1 '^THEME_DESCRIPTION=' "$file" | cut -d'"' -f2)"
                 mark=" "
                 [[ "$t" == "$active" ]] && mark="*"
@@ -153,35 +165,40 @@ cmd_theme() {
             done < <(list_themes)
             ;;
         menu)
-            local active t file display wall wall_img mark choice selected
+            local active t file display wall wall_img mark choice
+            local -a themes
             active="$(get_state "theme" "liquid-glass")"
-
+            mapfile -t themes < <(list_themes)
             choice="$(
-                while IFS= read -r t; do
-                    [[ -n "$t" ]] || continue
+                for t in "${themes[@]}"; do
                     file="$(find_theme_file "$t")"
-                    display="$(grep -m1 '^THEME_DISPLAY_NAME=' "$file" | cut -d'"' -f2)"
-                    wall="$(grep -m1 '^THEME_WALLPAPER=' "$file" | cut -d'"' -f2)"
+                    if [[ "$t" == dynamic-glass ]]; then
+                        display="Dynamic Glass"
+                        wall="$(get_state dynamic_wallpaper "$(get_state wallpaper "")")"
+                    else
+                        display="$(grep -m1 '^THEME_DISPLAY_NAME=' "$file" | cut -d'"' -f2)"
+                        wall="$(grep -m1 '^THEME_WALLPAPER=' "$file" | cut -d'"' -f2)"
+                    fi
                     wall_img=""
                     if [[ -f "$VITRUM_WALLPAPER_DIR/${wall}.png" ]]; then
                         wall_img="$VITRUM_WALLPAPER_DIR/${wall}.png"
+                    elif [[ -f "$VITRUM_WALLPAPER_DIR/${wall}.jpg" ]]; then
+                        wall_img="$VITRUM_WALLPAPER_DIR/${wall}.jpg"
                     elif [[ -f "$wall" ]]; then
                         wall_img="$wall"
                     fi
                     mark=""
-                    [[ "$t" == "$active" ]] && mark="✦ "
+                    [[ "$t" == "$active" ]] && mark="✓  "
+                    printf '%s%s' "$mark" "${display:-$t}"
                     if [[ -n "$wall_img" ]]; then
-                        printf '%s%s [%s]\0icon\x1f%s\n' "$mark" "${display:-$t}" "$t" "$wall_img"
-                    else
-                        printf '%s%s [%s]\n' "$mark" "${display:-$t}" "$t"
+                        printf '\0icon\x1f%s' "$wall_img"
                     fi
-                done < <(list_themes) | rofi -dmenu -i -p "󰏘 Theme Gallery" \
-                    -mesg "Active: ${active} · Pick a Liquid Glass Theme" \
+                    printf '\n'
+                done | rofi -dmenu -i -no-custom -format i -show-icons -p "Themes" \
                     -theme "$XDG_CONFIG_HOME/rofi/theme-picker.rasi"
             )" || exit 0
-            [[ -n "$choice" ]] || exit 0
-            selected="$(printf "%s" "$choice" | sed -n 's/.*\[\([^]]*\)\].*/\1/p')"
-            [[ -n "$selected" ]] && apply_theme "$selected"
+            [[ "$choice" =~ ^[0-9]+$ ]] && ((choice < ${#themes[@]})) || exit 0
+            apply_theme "${themes[choice]}"
             ;;
         *)
             apply_theme "$sub"
@@ -206,11 +223,8 @@ cmd_update() {
     if [[ -d "$repo_root/.git" ]]; then
         if git -C "$repo_root" remote get-url origin >/dev/null 2>&1; then
             if [[ -n "$(git -C "$repo_root" status --porcelain)" ]]; then
-                log_warn "Local uncommitted changes detected in $repo_root — stashing safely before pull."
-                git -C "$repo_root" stash push -u -m "vitrum-auto-update-$(date +%Y%m%d-%H%M%S)"
-            fi
-            log_info "Fetching latest upstream updates..."
-            if git -C "$repo_root" pull --ff-only; then
+                log_warn "Local edits detected. Using the current files and skipping the upstream pull."
+            elif git -C "$repo_root" pull --ff-only; then
                 log_ok "Repository updated to $(git -C "$repo_root" rev-parse --short HEAD)"
             else
                 log_warn "Fast-forward pull failed; continuing with local repository files."
@@ -246,7 +260,7 @@ cmd_update() {
     # Refresh fontconfig cache if fontconfig is available
     command -v fc-cache >/dev/null 2>&1 && fc-cache -f >/dev/null 2>&1 || true
 
-    # Render any new/updated SVG wallpapers
+    # Download missing wallpaper files
     "$repo_root/scripts/helpers/render-wallpapers.sh" 0 || true
 
     # Re-apply active theme and performance tier
@@ -270,6 +284,10 @@ cmd_reload() {
     if command -v makoctl >/dev/null 2>&1 && pgrep -x mako >/dev/null 2>&1; then
         makoctl reload >/dev/null 2>&1 || true
     fi
+    if [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]]; then
+        sleep 0.2
+        "$SCRIPT_DIR/helpers/perf-mode.sh" restore
+    fi
     log_ok "Reloaded Hyprland, Waybar & Mako"
     notify_user "Vitrum Reloaded" "Compositor, Waybar & notifications refreshed"
 }
@@ -287,6 +305,44 @@ cmd_doctor() {
     printf "  GPU Profile : %s\n" "$(detect_gpu)"
     printf "  CPU Load    : %s\n" "$(cut -d' ' -f1-3 /proc/loadavg 2>/dev/null || echo "n/a")"
     printf "  Form Factor : %s\n" "$(is_laptop && echo "Laptop (Battery)" || echo "Desktop")"
+
+    log_step "Boot health (current boot)"
+    local failed_units
+    if failed_units="$(systemctl --failed --type=service --plain --no-legend --no-pager 2>/dev/null)"; then
+        if [[ -n "$failed_units" ]]; then
+            printf '%s\n' "$failed_units" | awk '{print "  Failed: " $1}'
+            if [[ "$failed_units" == *systemd-tpm2-setup-early.service* ]]; then
+                log_warn "TPM initialization failed this boot. After an initrd repair, reboot and check again."
+            fi
+        else
+            log_ok "No failed system services"
+        fi
+    else
+        log_warn "System service status unavailable"
+    fi
+
+    log_step "Audio"
+    local sink
+    if ! sink="$(pactl get-default-sink 2>/dev/null)"; then
+        log_warn "Check pipewire-pulse and wireplumber user services."
+    elif [[ "$sink" == auto_null ]]; then
+        log_warn "Dummy Output only. Check /proc/asound/cards and the kernel firmware log."
+        if compgen -G '/sys/bus/pci/drivers/sof-audio-*/????:??:??.?' >/dev/null &&
+           ! pacman -Q sof-firmware >/dev/null 2>&1; then
+            log_warn "Intel SOF firmware missing. Install sof-firmware and reboot."
+        fi
+    else
+        printf '  Output      : %s\n' "$sink"
+        wpctl get-volume @DEFAULT_AUDIO_SINK@ || true
+    fi
+
+    local mic
+    if mic="$(pactl get-default-source 2>/dev/null)" && [[ "$mic" != *.monitor ]]; then
+        printf '  Microphone  : %s\n' "$mic"
+        wpctl get-volume @DEFAULT_AUDIO_SOURCE@ || true
+    else
+        log_warn "No default microphone. Check Super+D → Microphone."
+    fi
 
     log_step "Core Binaries"
     local bins=(Hyprland waybar rofi foot mako hyprlock hypridle hyprsunset cliphist grim slurp satty matugen)
@@ -334,7 +390,8 @@ cmd_uninstall() {
 
     backup_existing_configs
     rm -f "$VITRUM_BIN_DIR/vitrum"
-    rm -rf "$XDG_CONFIG_HOME/hypr/core" "$XDG_CONFIG_HOME/hypr/theme.conf"
+    rm -rf "$XDG_CONFIG_HOME/hypr/core" "$XDG_CONFIG_HOME/hypr/theme.lua" "$XDG_CONFIG_HOME/hypr/gpu.lua" \
+           "$XDG_CONFIG_HOME/hypr/theme.conf" "$XDG_CONFIG_HOME/hypr/gpu.conf"
     log_ok "Removed Vitrum CLI and managed Hyprland core."
     log_info "Your backup is safe in: $(get_state "last_backup" "$VITRUM_BACKUP_DIR")"
     log_info "To restore previous configs: vitrum restore <backup-dir>"

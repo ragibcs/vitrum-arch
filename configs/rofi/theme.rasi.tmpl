@@ -1,7 +1,7 @@
 /* Vitrum — Liquid Glass Rofi Theme with Mode Switcher Tabs (Auto-rendered) */
 
 * {
-    glass-bg:       {{GLASS_BG}};
+    glass-bg:       {{MENU_BG}};
     glass-surface:  {{GLASS_SURFACE}};
     glass-hover:    {{GLASS_SURFACE_HOVER}};
     glass-border:   {{GLASS_BORDER}};
@@ -20,11 +20,11 @@
 }
 
 window {
-    width:            580px;
+    width:            600px;
     location:         center;
     anchor:           center;
     border-radius:    24px;
-    border:           1.5px solid;
+    border:           1px solid;
     border-color:     @glass-spec;
     background-color: @glass-bg;
     padding:          18px;
@@ -47,13 +47,13 @@ inputbar {
 
 prompt {
     text-color:       @accent;
-    font:             "JetBrainsMono Nerd Font Bold 13";
+    font:             "Inter SemiBold 12";
     vertical-align:   0.5;
 }
 
 entry {
-    placeholder:       "Search apps, commands, windows...";
-    placeholder-color: @fg-subtle;
+    placeholder:       "Search…";
+    placeholder-color: @fg-muted;
     vertical-align:    0.5;
 }
 
@@ -82,6 +82,8 @@ listview {
 }
 
 element {
+    border:           1px solid;
+    border-color:     transparent;
     spacing:          12px;
     padding:          10px 14px;
     border-radius:    14px;
@@ -90,7 +92,7 @@ element {
     cursor:           pointer;
 }
 
-element selected.normal {
+element selected.normal, element selected.active, element selected.urgent {
     background-color: @accent-soft;
     border:           1px solid;
     border-color:     @accent;
@@ -126,4 +128,12 @@ button selected {
     border:           1px solid;
     border-color:     @accent;
     text-color:       @fg;
+}
+
+scrollbar {
+    width: 5px;
+    handle-width: 5px;
+    handle-color: @accent;
+    background-color: @glass-surface;
+    border-radius: 3px;
 }

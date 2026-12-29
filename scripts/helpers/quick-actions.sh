@@ -9,11 +9,11 @@ source "$SCRIPT_DIR/../lib/common.sh"
 
 actions=$(cat <<'EOF'
 󰒓  Open Control Center (Super+D)
-󰏘  Switch Theme — 12 Liquid Glass Themes (Super+Shift+T)
-󰸉  Pick Wallpaper — 16 Artworks + Custom (Super+W)
-󰆟  Dynamic Matugen Colors from Wallpaper (Super+Alt+W)
+󰏘  Switch Theme (Super+Shift+T)
+󰸉  Pick Wallpaper — Gallery (Super+Shift+W)
+󰆟  Dynamic Matugen Colors from Wallpaper (Super+Ctrl+W)
 󰌪  Cycle Performance Tier — Ultra/Glass/Balanced/Eco (Super+Shift+P)
-󰕮  Cycle Bar Layout — Floating/Slim/Bottom (Super+Alt+B)
+󰕮  Cycle Bar Layout — Floating/Slim/Bottom (Super+Alt+Up)
 󰚀  Toggle Zen Focus Mode (Super+Z)
 󰅶  Toggle Caffeine / Keep Awake (Super+Alt+C)
 󰖔  Toggle Night Light 4200K (Super+Alt+N)
@@ -32,8 +32,8 @@ actions=$(cat <<'EOF'
 EOF
 )
 
-choice="$(printf "%s\n" "$actions" | rofi -dmenu -i -p "󰍉 Spotlight" \
-    -mesg "Pick an OS command OR type '= 256 * 144' for instant calculation" \
+choice="$(printf "%s\n" "$actions" | rofi -dmenu -i -no-show-icons -p "󰍉 Spotlight" \
+    -mesg "Type = 256 * 144 to calculate and copy the result" \
     -theme-str 'window { width: 620px; } listview { lines: 11; }')" || exit 0
 
 [[ -n "$choice" ]] || exit 0

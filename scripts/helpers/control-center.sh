@@ -11,12 +11,12 @@ theme_now="$(get_state "theme" "liquid-glass")"
 perf_now="$(get_state "perf_mode" "glass")"
 bar_now="$(get_state "bar_style" "floating")"
 nl_now="$(get_state "nightlight" "off")"
-caf_now="$(get_state "caffeine" "off")"
+caf_now="$("$SCRIPT_DIR/caffeine.sh" status)"
 zen_now="$(get_state "zen_mode" "off")"
 
 wifi_state="Disconnected"
 if command -v nmcli >/dev/null 2>&1; then
-    ssid="$(nmcli -t -f active,ssid dev wifi 2>/dev/null | awk -F: '$1=="yes"{print $2; exit}')"
+    ssid="$(nmcli -t -e no -f active,ssid dev wifi list --rescan no 2>/dev/null | awk -F: '$1=="yes"{sub(/^yes:/, ""); print; exit}' || true)"
     [[ -n "$ssid" ]] && wifi_state="$ssid"
 fi
 
@@ -30,29 +30,31 @@ if command -v makoctl >/dev/null 2>&1 && makoctl mode 2>/dev/null | grep -qx "dn
     dnd_state="On"
 fi
 
-ram_used="$(free -h | awk '/^Mem:/ {print $3 " / " $2}')"
+ram_used="$(LC_ALL=C free -h | awk '/^Mem:/ {print $3 " / " $2}')"
 
+theme_now="${theme_now//-/ }"
 menu=$(cat <<EOF
 󰖩  Wi-Fi  ·  ${wifi_state}
 󰂯  Bluetooth  ·  ${bt_state}
-󰕾  Audio Output Switcher (PipeWire)
-󰏘  Theme Gallery (12 Themes)  ·  ${theme_now}
-󰸉  Wallpaper Picker (16+ Artworks)
-󰆟  Dynamic Glass Colors from Wallpaper (Matugen)
-󰌪  Performance Tier  ·  ${perf_now}
-󰕮  Status Bar Layout  ·  ${bar_now}
-󰖔  Night Light (4200K)  ·  ${nl_now}
-󰅶  Caffeine / Keep Awake  ·  ${caf_now}
-󰚀  Zen Focus Mode  ·  ${zen_now}
+󰕾  Audio Output
+󰍬  Microphone
+󰏘  Theme Gallery  ·  ${theme_now^}
+󰸉  Wallpaper Picker
+󰆟  Dynamic Glass from wallpaper
+󰌪  Performance Tier  ·  ${perf_now^}
+󰕮  Status Bar Layout  ·  ${bar_now^}
+󰖔  Night Light (4200K)  ·  ${nl_now^}
+󰅶  Caffeine  ·  ${caf_now^}
+󰚀  Zen Focus Mode  ·  ${zen_now^}
 󰂛  Do Not Disturb  ·  ${dnd_state}
 󰑐  Update Vitrum OS
 󰋼  System Health & RAM Report
 EOF
 )
 
-choice="$(printf "%s\n" "$menu" | rofi -dmenu -i -p "󰒓 Control" \
-    -mesg "Vitrum OS Control Center  ·  RAM: ${ram_used}  ·  Zero Idle Bloat" \
-    -theme-str 'window { width: 560px; } listview { lines: 14; }')" || exit 0
+choice="$(printf "%s\n" "$menu" | rofi -dmenu -i -no-custom -no-show-icons -p "Control Center" \
+    -mesg "Memory   ${ram_used}" \
+    -theme-str 'window { width: 590px; } listview { lines: 10; scrollbar: true; }')" || exit 0
 
 [[ -n "$choice" ]] || exit 0
 
@@ -60,6 +62,7 @@ case "$choice" in
     *"Wi-Fi"*)              exec "$SCRIPT_DIR/wifi-menu.sh" ;;
     *"Bluetooth"*)          exec "$SCRIPT_DIR/bluetooth-menu.sh" ;;
     *"Audio Output"*)       exec "$SCRIPT_DIR/audio-menu.sh" ;;
+    *"Microphone"*)         exec "$SCRIPT_DIR/microphone.sh" ;;
     *"Theme Gallery"*)      exec "$SCRIPT_DIR/../vitrum" theme menu ;;
     *"Wallpaper Picker"*)   exec "$SCRIPT_DIR/wallpaper.sh" menu ;;
     *"Dynamic Glass"*)      exec "$SCRIPT_DIR/wallpaper.sh" dynamic ;;

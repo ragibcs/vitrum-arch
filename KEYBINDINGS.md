@@ -23,8 +23,8 @@ Press **`Super + /`** or **`Super + Ctrl + K`** (HyDE alias) anytime inside Hypr
 | Shortcut | Action |
 |---|---|
 | `Super + D` | **Liquid Glass Control Center** (Wi-Fi, BT, Audio, Themes, Bar, Perf) |
-| `Super + Shift + T` | **Visual Theme Gallery** (12 Modern Themes with 2K thumbnail cards) |
-| `Super + Shift + W` | **Visual Wallpaper Gallery** (16+ Optical Glass Artworks) *(HyDE `Super+Shift+W`)* |
+| `Super + Shift + T` | **Visual Theme Gallery** (15 Modern Themes with 2K thumbnail cards) |
+| `Super + Shift + W` | **Visual Wallpaper Gallery** (30+ Wallpapers) *(HyDE `Super+Shift+W`)* |
 | `Super + Alt + Left / Right` | Previous / Next Wallpaper (smooth transition) |
 | `Super + Ctrl + W` | **Dynamic Matugen Liquid Glass** from Current Wallpaper |
 | `Super + Alt + Up / Down` | **Cycle Status Bar Layouts** (`Floating` ↔ `Slim` ↔ `Bottom Dock`) |

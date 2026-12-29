@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ===========================================================================
 # Vitrum — One-Command Fresh Arch Linux Liquid Glass Installer
-# Ultra-lightweight (~100–135 MB idle RAM), 12 rich themes, HyDE-grade UX,
+# Ultra-lightweight (~100–135 MB idle RAM), 15 rich themes, HyDE-grade UX,
 # zero AUR bloat, safe self-updating architecture.
 # ===========================================================================
 set -euo pipefail
@@ -45,16 +45,17 @@ Usage: ./install.sh [options]
 
 Options:
   --theme <name>       Initial theme (default: liquid-glass)
-                       Available (12): liquid-glass, liquid-glass-light, obsidian-aurora,
+                       Available (15): liquid-glass, liquid-glass-light, obsidian-aurora,
                                        catppuccin-glass, tokyo-crystal, rose-velvet,
                                        nordic-frost, ember-obsidian, cyber-sakura,
-                                       emerald-jade, midnight-cobalt, solar-prism
+                                       emerald-jade, midnight-cobalt, solar-prism,
+                                       alpine-ember, cloud-grove, pacific-silk
   --perf <mode>        Initial performance tier: ultra-glass | glass | balanced | eco (default: glass)
-  --minimal            Core packages only (skip extras like thunar/yazi/btop/fastfetch)
+  --minimal            Core packages only (skip extras like yazi/fastfetch)
   --no-greeter         Skip installing greetd + tuigreet login manager
   --no-zram            Skip configuring zram-generator compressed swap
   --no-tune            Skip Arch kernel/ZRAM/BBR low-latency sysctl tuning
-  --4k                 Render bundled wallpapers in crisp 4K (3840x2160) instead of 2K
+  --4k                 Cache wallpaper downloads at 3840x2160 instead of 1920x1080
   --update             Run safe update instead of fresh install
   --dry-run            Preview every action without modifying the system
   -y, --yes            Non-interactive mode (accept defaults)
@@ -183,13 +184,15 @@ EOF
     # Ultra-light greetd + tuigreet login manager (~2 MB RAM)
     if [[ "$INSTALL_GREETER" -eq 1 ]] && command -v tuigreet >/dev/null 2>&1; then
         if ! systemctl is-enabled sddm.service gdm.service lightdm.service ly.service >/dev/null 2>&1; then
+            local hypr_cmd="Hyprland"
+            command -v start-hyprland >/dev/null 2>&1 && hypr_cmd="start-hyprland"
             sudo mkdir -p /etc/greetd
-            sudo tee /etc/greetd/config.toml >/dev/null <<'EOF'
+            sudo tee /etc/greetd/config.toml >/dev/null <<EOF
 [terminal]
 vt = 1
 
 [default_session]
-command = "tuigreet --time --remember --remember-session --asterisks --theme 'border=cyan;text=white;prompt=cyan;time=blue;action=magenta;button=cyan;container=black;input=white' --greeting '✦  Vitrum OS · Arch Linux  ✦' --cmd Hyprland"
+command = "tuigreet --time --remember --remember-session --asterisks --theme 'border=cyan;text=white;prompt=cyan;time=blue;action=magenta;button=cyan;container=black;input=white' --greeting '✦  Vitrum OS · Arch Linux  ✦' --cmd ${hypr_cmd}"
 user = "greeter"
 EOF
             sudo systemctl enable greetd.service >/dev/null 2>&1 || true
@@ -331,14 +334,14 @@ main() {
 
     log_step "Deploying Core Configs, Wallpapers & Theme"
     if [[ "$DRY_RUN" -eq 1 ]]; then
-        log_info "[dry-run] Would deploy managed configs, detect GPU, render 2K wallpapers, and apply theme '$SELECTED_THEME'"
+        log_info "[dry-run] Would deploy managed configs, detect GPU, download HD wallpapers, and apply theme '$SELECTED_THEME'"
     else
         export VITRUM_SOURCE_ROOT="$VITRUM_REPO_DIR"
         "$VITRUM_REPO_DIR/scripts/vitrum" deploy-core
         "$VITRUM_REPO_DIR/scripts/vitrum" gpu-detect
         "$VITRUM_REPO_DIR/scripts/helpers/render-wallpapers.sh" ${WALLPAPER_RES_FLAG:-0} || true
         apply_theme "$SELECTED_THEME" 1 1
-        set_state "wallpaper" "$VITRUM_WALLPAPER_DIR/${SELECTED_THEME}.png"
+        set_state "wallpaper" "$VITRUM_WALLPAPER_DIR/${THEME_WALLPAPER}.jpg"
         set_state "perf_mode" "$SELECTED_PERF"
         fc-cache -f >/dev/null 2>&1 || true
     fi
@@ -353,7 +356,7 @@ ${C_GREEN}${C_BOLD}Vitrum OS v${VITRUM_VERSION} (Liquid Glass) is ready!${C_RESE
   • Press ${C_CYAN}Super + /${C_RESET} or ${C_CYAN}Super + Ctrl + K${C_RESET} for the interactive keybindings cheatsheet.
   • Press ${C_CYAN}Super + D${C_RESET} for the Liquid Glass Control Center (Wi-Fi / BT / Audio / Themes).
   • Press ${C_CYAN}Super + K${C_RESET} for the Spotlight Command Palette & Calculator.
-  • Press ${C_CYAN}Super + Shift + T${C_RESET} to browse all 12 Liquid Glass themes visually.
+  • Press ${C_CYAN}Super + Shift + T${C_RESET} to browse all 15 Liquid Glass themes visually.
   • Press ${C_CYAN}Super + Shift + P${C_RESET} to cycle Ultra-Glass / Glass / Balanced / Eco performance.
   • Run ${C_CYAN}vitrum update${C_RESET} (or ${C_CYAN}Super + Shift + U${C_RESET}) anytime to update safely!
   • Put personal tweaks in ${C_CYAN}~/.config/vitrum/user/${C_RESET} — they survive all updates.

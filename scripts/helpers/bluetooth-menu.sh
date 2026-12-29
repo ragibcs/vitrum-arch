@@ -32,8 +32,8 @@ fi
 menu="${toggle_line}"$'\n'"󰑐  Scan 5s for New Devices"
 [[ -n "$devices" ]] && menu+=$'\n'"${devices%$'\n'}"
 
-choice="$(printf "%s\n" "$menu" | rofi -dmenu -i -p "󰂯 Bluetooth" \
-    -mesg "Click a device to toggle connect/disconnect (Zero-RAM menu)" \
+choice="$(printf "%s\n" "$menu" | rofi -dmenu -i -no-show-icons -p "󰂯 Bluetooth" \
+    -mesg "Select a device to connect or disconnect" \
     -theme-str 'window { width: 520px; } listview { lines: 10; }')" || exit 0
 
 [[ -n "$choice" ]] || exit 0

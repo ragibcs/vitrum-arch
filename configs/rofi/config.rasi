@@ -3,9 +3,9 @@ configuration {
     modi: "drun,run,window";
     show-icons: true;
     icon-theme: "Papirus-Dark";
-    display-drun: "󰀻";
-    display-run: "󰆍";
-    display-window: "󱂬";
+    display-drun: "Apps";
+    display-run: "Run";
+    display-window: "Windows";
     drun-display-format: "{name}";
     disable-history: false;
     sorting-method: "fzf";

@@ -15,15 +15,15 @@
 
 <p>
   <a href="https://archlinux.org/"><img src="https://img.shields.io/badge/Arch_Linux-1793D1?style=for-the-badge&logo=arch-linux&logoColor=white" alt="Arch Linux"/></a>
-  <a href="https://hypr.land/"><img src="https://img.shields.io/badge/Hyprland-0.53+-58E1FF?style=for-the-badge&logo=hyprland&logoColor=0b1120" alt="Hyprland"/></a>
+  <a href="https://hypr.land/"><img src="https://img.shields.io/badge/Hyprland-0.57+-58E1FF?style=for-the-badge&logo=hyprland&logoColor=0b1120" alt="Hyprland"/></a>
   <img src="https://img.shields.io/badge/Idle_RAM-~100--135_MB-34D399?style=for-the-badge" alt="Idle RAM"/>
-  <img src="https://img.shields.io/badge/Themes-12_Liquid_Glass-A78BFA?style=for-the-badge" alt="12 Themes"/>
-  <img src="https://img.shields.io/badge/Wallpapers-16_2K%2F4K-F472B6?style=for-the-badge" alt="16 Wallpapers"/>
+  <img src="https://img.shields.io/badge/Themes-15_Liquid_Glass-A78BFA?style=for-the-badge" alt="15 Themes"/>
+  <img src="https://img.shields.io/badge/Wallpapers-30_Local-F472B6?style=for-the-badge" alt="30 Wallpapers"/>
   <img src="https://img.shields.io/badge/AUR_Required-Zero-60A5FA?style=for-the-badge" alt="Zero AUR"/>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-FBBF24?style=for-the-badge" alt="MIT License"/></a>
 </p>
 
-[Quick 1-Command Install](#-one-command-fresh-arch-install) · [Why Vitrum?](#-why-vitrum-beats-heavy-dotfile-suites) · [12 Themes](#-12-modern-themes--16-optical-glass-wallpapers) · [Shortcuts](#-hyde-familiar--next-gen-shortcuts) · [Safe Updates](#-safe-one-command-updates) · [CLI Reference](#-vitrum-cli-reference)
+[Quick 1-Command Install](#-one-command-fresh-arch-install) · [Why Vitrum?](#-why-vitrum-beats-heavy-dotfile-suites) · [15 Themes](#-15-modern-themes--30-wallpapers) · [Shortcuts](#-hyde-familiar--next-gen-shortcuts) · [Safe Updates](#-safe-one-command-updates) · [CLI Reference](#-vitrum-cli-reference)
 
 </div>
 
@@ -37,7 +37,7 @@ Run this **single command** on a brand-new Arch Linux install as your **normal u
 bash <(curl -fsSL https://raw.githubusercontent.com/ragibcs/vitrum-arch/main/bootstrap.sh)
 ```
 
-> **Everything is handled automatically from a barebones Arch install:** installs `git`, `pciutils`, `hyprland`, all UI/font packages from official Arch repos (zero slow AUR compilation!), auto-detects your GPU (NVIDIA DRM/GBM/modeset, AMD Vulkan/VAAPI, Intel iHD, or VM safe cursors), enables PipeWire + NetworkManager + Bluetooth + `zstd` ZRAM + kernel low-latency/BBR tuning + SSD `fstrim` + Retina `fontconfig`, renders all 16 crisp 2K wallpapers, configures the ~2 MB `greetd + tuigreet` Vitrum OS login screen, and backs up any existing configs.
+> **Everything is handled automatically from a barebones Arch install:** installs `git`, `pciutils`, `hyprland`, all UI/font packages from official Arch repos (zero slow AUR compilation!), auto-detects your GPU (NVIDIA DRM/GBM/modeset, AMD Vulkan/VAAPI, Intel iHD, or VM safe cursors), enables PipeWire + NetworkManager + Bluetooth + `zstd` ZRAM + kernel low-latency/BBR tuning + SSD `fstrim` + Retina `fontconfig`, downloads 30 HD wallpapers, configures the ~2 MB `greetd + tuigreet` Vitrum OS login screen, and backs up any existing configs.
 
 ### One-Command Presets
 
@@ -76,9 +76,9 @@ Vitrum is inspired by [HyDE](https://github.com/HyDE-Project/HyDE), rebuilt from
 
 ---
 
-## 🎨 12 Modern Themes & 16 Optical Glass Wallpapers
+## 🎨 15 Modern Themes & 30 Wallpapers
 
-Press **`Super + Shift + T`** to open the **Visual Theme Gallery** (4×3 live wallpaper thumbnail grid). Switching a theme atomically updates **Hyprland borders/blur/groupbars, Waybar specular glass pills, Rofi launcher, Foot 16-color ANSI palette, Mako notifications, Hyprlock lock screen, Starship prompt, GTK dark/light mode, and Wallpaper** in **<0.4 seconds** — using pure Bash/AWK (zero Python runtime).
+Press **`Super + Shift + T`** to open the **Visual Theme Gallery** (4×3 live wallpaper thumbnail grid). Switching a theme atomically updates **Hyprland borders/blur/groupbars, Waybar specular glass pills, Rofi launcher, Foot 16-color ANSI palette, Mako notifications, Starship prompt, GTK dark/light mode, and Wallpaper** in **<0.4 seconds** — using pure Bash/AWK (zero Python runtime).
 
 | Theme ID | Display Name | Palette Vibe | Accent |
 | :--- | :--- | :--- | :--- |
@@ -94,8 +94,11 @@ Press **`Super + Shift + T`** to open the **Visual Theme Gallery** (4×3 live wa
 | `rose-velvet` | **Rose Velvet** | Warm Rosé Pine dusk glass with rose gold & muted iris | ![#ebbcba](https://img.shields.io/badge/-Rose_Gold-ebbcba?style=flat-square) ![#c4a7e7](https://img.shields.io/badge/-Iris-c4a7e7?style=flat-square) |
 | `nordic-frost` | **Nordic Frost** | Calm arctic polar frost blues & glacial minimalism | ![#88c0d0](https://img.shields.io/badge/-Frost-88c0d0?style=flat-square) ![#81a1c1](https://img.shields.io/badge/-Glacier-81a1c1?style=flat-square) |
 | `ember-obsidian` | **Ember Obsidian** | Smoked volcanic charcoal with molten amber & copper glow | ![#f59e0b](https://img.shields.io/badge/-Amber-f59e0b?style=flat-square) ![#fb923c](https://img.shields.io/badge/-Copper-fb923c?style=flat-square) |
+| `alpine-ember` | **Alpine Ember** | Colorado dusk in warm amber & rose glass | ![#ffb483](https://img.shields.io/badge/-Amber_Dusk-ffb483?style=flat-square) ![#ff858c](https://img.shields.io/badge/-Rose-ff858c?style=flat-square) |
+| `cloud-grove` | **Cloud Grove** | Mist and pine daylight theme with a pale sage desktop | ![#156559](https://img.shields.io/badge/-Pine-156559?style=flat-square) ![#396a86](https://img.shields.io/badge/-Mist_Blue-396a86?style=flat-square) |
+| `pacific-silk` | **Pacific Silk** | Blue silk water with luminous pearl & peach highlights | ![#93d6ff](https://img.shields.io/badge/-Silk_Blue-93d6ff?style=flat-square) ![#ffcbac](https://img.shields.io/badge/-Pearl-ffcbac?style=flat-square) |
 
-- **+4 Bonus Optical Showcase Wallpapers** (`vitrum-prism-halo`, `vitrum-sapphire-dunes`, `vitrum-titanium-mono`, `vitrum-aqua-caustics`) — all shipped as lightweight vector SVGs rendered to razor-sharp **2K or 4K PNGs** on install!
+- **30 Curated HD/4K Wallpapers** ([assets/wallpapers/collection.tsv](assets/wallpapers/collection.tsv)) — downloaded once on install and cached locally (1920×1080 by default, or 4K with `--4k`) for instant offline switching.
 - **Dynamic Matugen Liquid Glass (`Super + Ctrl + W`)**: Drop any wallpaper into `~/Pictures/Wallpapers`, pick it with `Super + Shift + W`, and press `Super + Ctrl + W` to synthesize a matching Liquid Glass theme automatically via Rust `matugen`.
 
 ---
@@ -116,9 +119,9 @@ Press **`Super + /`** or **`Super + Ctrl + K`** anytime for the **Interactive Ca
 | `Super + G` / `Super + Tab` | **Liquid Glass Tabbed Window Group** / Cycle Group Tabs |
 | `Super + R` | **Precision Resize Mode** *(live glowing Waybar `RESIZE` pill, `Esc` to exit)* |
 | `Super + Alt + 1..0` / `Super + Ctrl + Down` | **Silently Move Window to Workspace** / **Jump to First Empty Workspace** |
-| `Super + Shift + T` / `Super + Shift + W` | **Visual Theme Gallery (12)** / **Wallpaper Gallery (16+)** |
+| `Super + Shift + T` / `Super + Shift + W` | **Visual Theme Gallery (15)** / **Wallpaper Gallery (30+)** |
 | `Super + Alt + Left / Right` | Previous / Next Wallpaper *(smooth `awww` transition)* |
-| `Super + Alt + Up / Down` | Cycle **3 Status Bar Layouts** (`Floating Pills` ↔ `Slim Ribbon` ↔ `Bottom Dock`) |
+| `Super + Alt + Up / Down` | Cycle **3 Status Bar Layouts** (`Floating Pills` ↔ `Slim Ribbon` ↔ `Bottom Bar`) |
 | `Super + Shift + P` | Cycle **4 Performance Tiers** (`Ultra-Glass` → `Glass` → `Balanced` → `Eco/Game`) |
 | `Super + Z` / `Super + Alt + C` / `Super + Alt + N` | **Zen Focus Mode** / **Caffeine Keep-Awake** / **Night Light 4200K** |
 | `Super + Alt + R` / `Print` | **Screen Recorder Toggle (MP4)** / Region Screenshot + Annotate (`satty`) |
@@ -148,10 +151,10 @@ vitrum update --with-pkgs  # Also install any newly added official Arch packages
 ```
 
 Put all your personal customizations inside **`~/.config/vitrum/user/`**:
-- `monitors.conf` — monitor resolutions, positions & refresh rates
-- `hypr-user.conf` — custom Hyprland rules, sensitivity, keyboard layout
-- `binds-user.conf` — custom shortcuts *(add `# desc: [My] ...` to appear in `Super + /`!)*
-- `autostart-user.conf` — personal startup applications
+- `monitors.lua` — monitor resolutions, positions & refresh rates
+- `hypr-user.lua` — custom Hyprland rules, sensitivity, keyboard layout
+- `binds-user.lua` — custom shortcuts *(add `desc = "[My] ..."` to appear in `Super + /`!)*
+- `autostart-user.lua` — personal startup applications
 - `waybar-user.css` — custom Waybar CSS overrides
 
 ---
@@ -192,15 +195,15 @@ vitrum reload / vitrum uninstall                   # Hot-reload UI or clean unin
 ```bash
 ./install.sh --theme <name>   # Choose starting theme (default: liquid-glass)
 ./install.sh --perf <tier>    # ultra-glass | glass | balanced | eco (default: glass)
-./install.sh --4k             # Render all 16 wallpapers in 3840x2160 4K
-./install.sh --minimal        # Core packages only (skip extras like firefox/thunar/yazi/btop)
+./install.sh --4k             # Cache the wallpaper collection in 3840x2160 4K
+./install.sh --minimal        # Core packages only (skip extras like firefox/yazi/fastfetch)
 ./install.sh --no-greeter     # Keep TTY login (skip greetd + tuigreet)
 ./install.sh --no-zram        # Skip ZRAM swap setup
 ./install.sh --no-tune        # Skip kernel sysctl BBR/VM tuning
 ./install.sh --dry-run        # Preview every step without touching your system
 ./install.sh --yes            # Unattended non-interactive install
 
-# Run the built-in 82-check automated verification suite anytime:
+# Run the built-in 121-check automated verification suite anytime:
 ./tests/verify.sh
 ```
 
@@ -211,3 +214,65 @@ vitrum reload / vitrum uninstall                   # Hot-reload UI or clean unin
 ## 📄 License
 
 Released under the [MIT License](LICENSE) · Maintained by [@ragibcs](https://github.com/ragibcs).
+
+## Vitrum boot and login on Arch
+
+For an Arch PC with SDDM 6, a separate mounted `/boot`, Secure Boot disabled,
+and the stock single-image `linux.preset` targeting
+`/boot/EFI/Linux/arch-linux.efi`, preview the Twilight Lake greeter as
+your regular user. Close the preview before installing.
+
+```bash
+./setup-boot.sh --preview
+sudo ./setup-boot.sh
+```
+
+This uses rsvg-convert, ffmpeg, binutils and mkinitcpio. It replaces the Arch
+bitmap in the unified kernel image and selects Vitrum for SDDM on the next
+boot. Firmware, GRUB, kernel console messages and authentication remain
+unchanged. The login and lock screens share the Twilight Lake artwork across desktop themes.
+Press Super + L to lock. The lock screen uses a local image and keeps window
+contents and media titles private. Select the account name at login to switch
+users, or choose a session at the bottom left.
+
+Running the installer again refreshes the artwork. It preserves the initial
+backup and saves the previous Vitrum appearance under a separate
+`previous.*` directory in `/var/backups/vitrum-boot`.
+
+The installer stages a new image and compares its embedded command line
+and splash before replacing the active image. The original image, kernel
+and preset are saved in `/var/backups/vitrum-boot`. Before a kernel update,
+run `sudo ./setup-boot.sh --restore` to undo the change. After a kernel
+update, remove the Vitrum SDDM selection in `/etc/sddm.conf.d/99-vitrum.conf`,
+revert the splash path in `/etc/mkinitcpio.d/linux.preset` to
+`/usr/share/systemd/bootctl/splash-arch.bmp` and rebuild with
+`sudo mkinitcpio -p linux` to keep the current kernel.
+
+### Waybar and wallpaper gallery
+
+The top bar shows CPU and RAM usage every ten seconds. Click either reading to open btop.
+
+The [wallpaper collection](assets/wallpapers/collection.tsv) lists the Wallhaven source page for each image. Artwork belongs to the respective creators. The installer downloads JPEG or PNG originals and caches 1920×1080 JPEGs locally. Run `scripts/helpers/render-wallpapers.sh` to retry missing downloads. Use Super + Shift + W to browse offline.
+
+### Acer Aspire A315-58 boot recovery
+
+This laptop uses the Arch Linux unified kernel image on a separate EFI partition.
+The original udev initramfs deferred TPM setup until after the initrd phase.
+The machine-specific `repair-boot.sh` switches the stock hooks to systemd
+and sd-vconsole, preserving the kernel, command line and Vitrum splash.
+The change takes effect on the next boot. Run `vitrum doctor` after restarting.
+For details, use `journalctl -b -u systemd-tpm2-setup-early.service`.
+
+The previous bootable image is at `/boot/EFI/Vitrum/previous.efi`.
+If needed, from the GRUB command line on this laptop run
+
+```grub
+search --file --set=root /EFI/Vitrum/previous.efi
+chainloader /EFI/Vitrum/previous.efi
+boot
+```
+
+Before any subsequent kernel or mkinitcpio configuration changes,
+`sudo ./repair-boot.sh --restore` restores the previous image and hook
+configuration from `/var/backups/vitrum-initrd`. Do not restore a stale image
+after a kernel update. Rebuild with the current kernel instead.

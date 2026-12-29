@@ -1,93 +1,95 @@
-# Vitrum — Liquid Glass Lock Screen (Auto-rendered by Theme Engine)
-
+# Vitrum Twilight Lake
 general {
     hide_cursor = true
     ignore_empty_input = true
-    immediate_render = false
-    grace = 1
+    immediate_render = true
 }
 
 background {
     monitor =
-    path = screenshot
-    color = {{LOCK_BG}}
-    blur_passes = 3
-    blur_size = 8
-    noise = 0.014
-    contrast = 0.96
-    brightness = 0.84
-    vibrancy = 0.26
+    path = {{LOCK_ART}}
+    color = rgba(07132eff)
+    blur_passes = 0
+    brightness = 0.9
 }
 
-# Frosted Liquid Glass Hero Card
-shape {
-    monitor =
-    size = 440, 224
-    color = {{LOCK_CARD}}
-    rounding = 30
-    border_size = 2
-    border_color = {{LOCK_BORDER}}
-    position = 0, 126
-    halign = center
-    valign = center
-}
-
-# Time (Native Hyprlock $TIME — 0 shell forks, 0% idle CPU!)
 label {
     monitor =
-    text = <b>$TIME</b>
-    color = {{LOCK_TEXT}}
-    font_size = 78
-    font_family = Inter Bold
-    position = 0, 154
-    halign = center
-    valign = center
-}
-
-# Date (updates once per minute)
-label {
-    monitor =
-    text = cmd[update:60000] date +'%A, %d %B'
-    color = {{LOCK_MUTED}}
+    text = cmd[update:60000] date +'%A, %B %-d'
+    font_family = Inter Medium
     font_size = 18
-    font_family = Inter Medium
-    position = 0, 68
+    color = rgba(f9f7ffff)
+    position = 0, -9%
     halign = center
-    valign = center
+    valign = top
 }
 
-# User + Active Media / Battery Pill
 label {
     monitor =
-    text = cmd[update:15000] sh -c 'b=$(cat /sys/class/power_supply/BAT*/capacity 2>/dev/null | head -n1); m=$(playerctl metadata --format "󰎆 {{title}}" 2>/dev/null | cut -c1-32); out="$USER · Vitrum"; [ -n "$b" ] && out="$out · 󰁹 ${b}%"; [ -n "$m" ] && out="$out · $m"; echo "$out"'
-    color = {{LOCK_MUTED}}
-    font_size = 12.5
-    font_family = Inter Medium
-    position = 0, -28
+    text = $TIME
+    font_family = Inter SemiBold
+    font_size = 102
+    color = rgba(f9f7ffff)
+    position = 0, -12%
     halign = center
-    valign = center
+    valign = top
 }
 
-# Liquid Glass Password Input Pill
+label {
+    monitor =
+    text = 󰌾
+    font_family = JetBrainsMono Nerd Font
+    font_size = 29
+    color = rgba(ffceb9ff)
+    position = 0, 215
+    halign = center
+    valign = bottom
+}
+
+label {
+    monitor =
+    text = $USER
+    font_family = Inter SemiBold
+    font_size = 16
+    color = rgba(f9f7ffff)
+    position = 0, 176
+    halign = center
+    valign = bottom
+    shadow_passes = 2
+    shadow_size = 4
+}
+
 input-field {
     monitor =
-    size = 330, 52
+    size = 338, 50
     outline_thickness = 2
-    dots_size = 0.25
-    dots_spacing = 0.28
-    dots_center = true
-    outer_color = {{LOCK_BORDER}}
-    inner_color = {{LOCK_CARD}}
-    font_color = {{LOCK_TEXT}}
-    fade_on_empty = false
-    fade_timeout = 1000
-    placeholder_text = <span foreground="##94a3b8">Unlock Session...</span>
-    hide_input = false
     rounding = 26
-    check_color = {{LOCK_ACCENT}}
-    fail_color = {{LOCK_FAIL}}
-    fail_text = <i>Authentication failed ($ATTEMPTS)</i>
-    position = 0, -90
+    dots_size = 0.21
+    dots_spacing = 0.32
+    dots_center = true
+    outer_color = rgba(b6c7ffff) rgba(ffceb9ff) 25deg
+    inner_color = rgba(101d3eef)
+    font_color = rgba(f9f7ffff)
+    font_family = Inter
+    fade_on_empty = false
+    placeholder_text = Enter password
+    check_color = rgba(b4d8ffff)
+    check_text = Unlocking…
+    fail_color = rgba(ff958dff)
+    fail_text = Try again ($ATTEMPTS)
+    capslock_color = rgba(ffba72ff)
+    position = 0, 110
     halign = center
-    valign = center
+    valign = bottom
+}
+
+label {
+    monitor =
+    text = cmd[update:60000] awk 'NR==1 {print "Battery  " $1 "%"}' /sys/class/power_supply/BAT*/capacity 2>/dev/null
+    font_family = Inter Medium
+    font_size = 11
+    color = rgba(e5eaffff)
+    position = -34, 30
+    halign = right
+    valign = bottom
 }

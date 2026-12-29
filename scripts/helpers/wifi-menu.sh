@@ -31,8 +31,8 @@ fi
 menu="${toggle_line}"$'\n'"󰑐  Rescan Networks"
 [[ -n "$networks" ]] && menu+=$'\n'"$networks"
 
-choice="$(printf "%s\n" "$menu" | rofi -dmenu -i -p "󰖩 Wi-Fi" \
-    -mesg "Select a network to connect (Zero-RAM nmcli menu)" \
+choice="$(printf "%s\n" "$menu" | rofi -dmenu -i -no-show-icons -p "󰖩 Wi-Fi" \
+    -mesg "Select a network to connect" \
     -theme-str 'window { width: 520px; } listview { lines: 10; }')" || exit 0
 
 [[ -n "$choice" ]] || exit 0
