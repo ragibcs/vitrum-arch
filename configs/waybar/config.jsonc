@@ -13,6 +13,7 @@
     "modules-left": [
         "custom/launcher",
         "hyprland/workspaces",
+        "hyprland/submap",
         "hyprland/window"
     ],
 
@@ -23,6 +24,7 @@
 
     "modules-right": [
         "tray",
+        "custom/recorder",
         "custom/caffeine",
         "custom/perf",
         "cpu",
@@ -56,6 +58,12 @@
         "persistent-workspaces": {
             "*": 5
         }
+    },
+
+    "hyprland/submap": {
+        "format": "󰩨  {}",
+        "max-length": 14,
+        "tooltip": false
     },
 
     "hyprland/window": {
@@ -95,6 +103,14 @@
     "tray": {
         "icon-size": 15,
         "spacing": 8
+    },
+
+    "custom/recorder": {
+        "exec": "~/.local/share/vitrum/repo/scripts/helpers/recorder.sh status-json",
+        "return-type": "json",
+        "interval": "once",
+        "signal": 10,
+        "on-click": "~/.local/share/vitrum/repo/scripts/helpers/recorder.sh stop"
     },
 
     "custom/caffeine": {

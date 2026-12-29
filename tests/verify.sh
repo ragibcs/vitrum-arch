@@ -170,6 +170,53 @@ else
     fail "Missing fontconfig or fastfetch logo deployment"
 fi
 
+rec_json="$("$REPO_ROOT/scripts/helpers/recorder.sh" status-json)"
+if python3 -c "import json, sys; d=json.loads(sys.argv[1]); assert d['class']=='idle' and d['text']==''" "$rec_json" 2>/dev/null; then
+    ok "Screen recorder idle Waybar JSON verified"
+else
+    fail "Screen recorder JSON check failed"
+fi
+
+echo "==> 7. Checking for duplicate/conflicting keybindings in keybinds.conf..."
+if python3 - "$REPO_ROOT/configs/hypr/core/keybinds.conf" <<'PY'
+import sys, re
+path = sys.argv[1]
+submap = "global"
+seen = {}
+dups = []
+with open(path) as f:
+    for lineno, raw in enumerate(f, 1):
+        line = raw.split("#", 1)[0].strip()
+        if not line:
+            continue
+        m_sub = re.match(r'^submap\s*=\s*(\S+)', line)
+        if m_sub:
+            submap = "global" if m_sub.group(1) == "reset" else m_sub.group(1)
+            continue
+        m_bind = re.match(r'^bind[a-z]*\s*=\s*(.*)', line)
+        if not m_bind:
+            continue
+        parts = [p.strip() for p in m_bind.group(1).split(",")]
+        if len(parts) < 2:
+            continue
+        mods = " ".join(sorted(parts[0].upper().split()))
+        key = parts[1].lower()
+        k = (submap, mods, key)
+        if k in seen:
+            dups.append((lineno, seen[k], k))
+        else:
+            seen[k] = lineno
+if dups:
+    for cur, prev, k in dups:
+        print(f"Duplicate keybind {k} at line {cur} (first at line {prev})", file=sys.stderr)
+    sys.exit(1)
+PY
+then
+    ok "Zero keybinding conflicts across all submaps"
+else
+    fail "Duplicate/conflicting keybindings detected"
+fi
+
 echo ""
 printf "Verification Summary: %d passed, %d failed\n" "$PASS" "$FAIL"
 [[ "$FAIL" -eq 0 ]]

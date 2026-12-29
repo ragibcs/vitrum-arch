@@ -1,15 +1,15 @@
-# Vitrum — Frosted Liquid Glass Notifications (~3 MB RAM)
+# Vitrum OS — Frosted Liquid Glass Notifications (~3 MB RAM)
 # Auto-rendered by Vitrum Theme Engine
 
 font=Inter 10.5
-width=340
-height=120
+width=350
+height=130
 margin=14,16,0,0
-padding=14,16
-border-size=2
-border-radius=16
+padding=14,18
+border-size=1.5
+border-radius=18
 icons=1
-max-icon-size=40
+max-icon-size=42
 markup=1
 actions=1
 history=1
@@ -17,6 +17,7 @@ default-timeout=4500
 ignore-timeout=0
 layer=overlay
 anchor=top-right
+format=<b>%s</b>\n<span alpha="82%">%b</span>
 
 background-color={{MAKO_BG}}
 text-color={{MAKO_FG}}
@@ -30,16 +31,16 @@ default-timeout=2500
 border-color={{MAKO_CRIT_BORDER}}
 default-timeout=0
 
-# Compact Glass OSD Progress Bar (Volume / Brightness)
+# Compact Bottom-Center Glass OSD Pill (Volume / Brightness / Mic)
 [app-name="vitrum-osd"]
 anchor=bottom-center
-margin=0,0,72,0
-width=280
-padding=12,16
-border-radius=18
-default-timeout=1400
+margin=0,0,76,0
+width=290
+padding=12,18
+border-radius=20
+default-timeout=1350
 group-by=app-name
-format=<b>%s</b>\n%b
+format=<b>%s</b>  <span alpha="85%">%b</span>
 
 # Do Not Disturb Mode
 [mode=dnd]

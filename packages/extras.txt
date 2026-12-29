@@ -26,7 +26,8 @@ qt6ct
 kvantum
 kvantum-qt5
 
-# Media / Image Preview
+# Media, Recording & Image Preview
 imv
 mpv
+wf-recorder
 pavucontrol

@@ -84,8 +84,19 @@ tooltip label {
 #workspaces button.active {
     background: linear-gradient(135deg, {{ACCENT_PRIMARY}}, {{ACCENT_SECONDARY}});
     color: {{ACCENT_TEXT}};
-    padding: 2px 15px;
+    padding: 2px 16px;
     font-weight: 700;
+    box-shadow: 0 2px 10px {{ACCENT_SOFT}};
+}
+
+#submap {
+    background: {{ACCENT_PRIMARY}};
+    color: {{ACCENT_TEXT}};
+    border-radius: 12px;
+    padding: 2px 10px;
+    margin: 2px 4px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
 }
 
 #workspaces button.urgent {
@@ -124,6 +135,7 @@ tooltip label {
 
 /* Right System Modules */
 #tray,
+#custom-recorder,
 #custom-caffeine,
 #custom-perf,
 #cpu,
@@ -141,6 +153,13 @@ tooltip label {
     color: {{TEXT_PRIMARY}};
     background: transparent;
     transition: background 150ms ease, color 150ms ease;
+}
+
+#custom-recorder.recording {
+    color: {{ACCENT_TEXT}};
+    background: {{STATUS_CRIT}};
+    font-weight: 700;
+    padding: 2px 10px;
 }
 
 #custom-caffeine.active {

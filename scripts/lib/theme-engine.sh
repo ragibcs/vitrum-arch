@@ -148,6 +148,27 @@ decoration {
         popups = true
     }
 }
+
+# Liquid Glass Tabbed Window Groups (Super + G)
+group {
+    col.border_active = ${HYPR_ACTIVE_BORDER}
+    col.border_inactive = ${HYPR_INACTIVE_BORDER}
+
+    groupbar {
+        enabled = true
+        font_family = Inter SemiBold
+        font_size = 11
+        height = 24
+        gradients = true
+        rounding = 10
+        indicator_height = 0
+        gaps_in = 4
+        gaps_out = 4
+        text_color = 0xff${FOOT_FG}
+        col.active = 0xcc${FOOT_CURSOR_BG}
+        col.inactive = 0x88${FOOT_BG}
+    }
+}
 EOF
 
     # 2. Render Waybar, Rofi, Foot, Mako, Hyprlock, Starship templates

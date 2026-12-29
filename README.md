@@ -1,6 +1,6 @@
 # Vitrum OS — Premium Ultra-Light Liquid Glass Desktop for Arch Linux
 
-**Vitrum OS (v2.0)** turns a fresh Arch Linux installation into a **flagship, macOS/visionOS-inspired Liquid Glass operating system** with **ultra-low CPU & RAM consumption (~100–135 MB idle)**, kernel-level responsiveness tuning, **12 curated themes**, **16 bespoke 2K/4K optical glass wallpapers**, a **Control Center**, **Spotlight Command Palette + Calculator**, and safe self-updating dotfiles.
+**Vitrum OS (v2.1)** turns a fresh Arch Linux installation into a **flagship, macOS/visionOS-inspired Liquid Glass operating system** with **ultra-low CPU & RAM consumption (~100–135 MB idle)**, **HyDE-familiar + next-gen advanced shortcuts**, kernel-level responsiveness tuning, **12 curated themes**, **16 bespoke 2K/4K optical glass wallpapers**, a **Control Center**, **Spotlight Command Palette + Calculator**, and safe self-updating dotfiles.
 
 ---
 
@@ -80,20 +80,21 @@ See [KEYBINDINGS.md](KEYBINDINGS.md) for the complete reference.
 
 | Shortcut | Action |
 |---|---|
-| `Super + Space` / `Super + A` | Liquid Glass App Launcher (Apps / Run / Windows tabs) |
+| `Super + A` / `Super + Space` | Liquid Glass App Launcher (HyDE `Super+A` + Apps/Run/Windows tabs) |
 | `Super + K` | **Spotlight Command Palette & Instant Math Calculator** (`= 144 * 24`) |
 | `Super + D` | **Liquid Glass Control Center** (Wi-Fi, Bluetooth, Audio, Themes, Bar, Perf) |
-| `Super + Shift + T` | **Visual Theme Gallery** (12 modern themes with thumbnail cards) |
-| `Super + W` / `Super + Alt + W` | Wallpaper Grid (16+ artworks) / Dynamic Matugen Glass Colors |
-| `Super + Z` | **Zen Focus Mode** (hides bar, zero gaps, DND — instant toggle) |
-| `Super + Shift + P` | Cycle 4 Performance Tiers (**Ultra-Glass → Glass → Balanced → Eco/Game**) |
-| `Super + Alt + B` | Cycle 3 Bar Layouts (**Floating Pills → Slim Ribbon → Bottom Dock**) |
-| `Super + Alt + C` / `Super + Alt + N` | Toggle **Caffeine** (Keep Awake) / Toggle **Night Light** (4200K) |
-| `Super + Alt + A` | Zero-RAM **PipeWire Audio Output Switcher** |
-| `Super + Return` / `Super + T` | Ultra-fast Foot terminal (<15ms spawn) |
-| `Super + L` / `Super + BackSpace` | Liquid Glass Lock Screen / Horizontal Power Menu |
-| `Print` / `Super + Shift + S` | Region Screenshot + Annotate (`grim` + `slurp` + `satty`) |
-| `Super + Shift + U` | Update Vitrum OS |
+| `` Super + ` `` *(Grave)* | **Drop-Down Quake Glass Terminal** |
+| `Super + V` | **Clipboard History** (`cliphist`, HyDE `Super+V`) |
+| `Super + W` / `Super + G` | Toggle Floating (HyDE) / **Liquid Glass Tabbed Window Group** |
+| `Super + R` | **Precision Resize Mode** (live glowing Waybar `RESIZE` pill) |
+| `Super + Alt + 1..0` / `Super + Ctrl + Down` | **Silently Send Window to Workspace** / **Jump to First Empty Workspace** |
+| `Super + Shift + T` / `Super + Shift + W` | **Visual Theme Gallery** (12 Themes) / **Wallpaper Gallery** (16+ Artworks) |
+| `Super + Alt + Left/Right` / `Super + Ctrl + W` | Prev/Next Wallpaper / Dynamic Matugen Glass Colors |
+| `Super + Alt + Up/Down` | Cycle 3 Bar Layouts (**Floating Pills ↔ Slim Ribbon ↔ Bottom Dock**) |
+| `Super + Shift + P` / `Super + Z` | Cycle 4 Perf Tiers (**Ultra/Glass/Balanced/Eco**) / **Zen Focus Mode** |
+| `Super + Alt + R` / `Print` | **Screen Recorder Toggle (MP4)** / Region Screenshot + Annotate |
+| `Super + /` or `Super + Ctrl + K` | **Interactive Category Keybinds Cheatsheet** (press Enter to run!) |
+| `Super + Shift + U` | Safe Self-Update (`vitrum update`) |
 
 ---
 

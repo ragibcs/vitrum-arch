@@ -123,6 +123,22 @@ next_wallpaper() {
     set_wallpaper "${walls[$idx]}"
 }
 
+prev_wallpaper() {
+    mapfile -t walls < <(list_all_wallpapers)
+    [[ "${#walls[@]}" -gt 0 ]] || die "No wallpapers found in $VITRUM_WALLPAPER_DIR or $VITRUM_USER_WALLPAPER_DIR"
+    local current
+    current="$(get_state "wallpaper" "")"
+    local n="${#walls[@]}"
+    local idx=$((n - 1)) i
+    for i in "${!walls[@]}"; do
+        if [[ "${walls[$i]}" == "$current" ]]; then
+            idx=$(( (i - 1 + n) % n ))
+            break
+        fi
+    done
+    set_wallpaper "${walls[$idx]}"
+}
+
 menu_wallpaper() {
     mapfile -t walls < <(list_all_wallpapers)
     [[ "${#walls[@]}" -gt 0 ]] || die "No wallpapers found."
@@ -273,8 +289,9 @@ case "${1:-menu}" in
     set)     shift; set_wallpaper "$@" ;;
     restore) restore_wallpaper ;;
     next)    next_wallpaper ;;
+    prev)    prev_wallpaper ;;
     menu)    menu_wallpaper ;;
     dynamic) shift; dynamic_theme_from_wallpaper "$@" ;;
     list)    list_all_wallpapers ;;
-    *)       die "Usage: wallpaper.sh [set <path>|restore|next|menu|dynamic [path]|list]" ;;
+    *)       die "Usage: wallpaper.sh [set <path>|restore|next|prev|menu|dynamic [path]|list]" ;;
 esac

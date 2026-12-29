@@ -29,6 +29,7 @@ ${C_BOLD}Commands:${C_RESET}
   ${C_CYAN}spotlight${C_RESET}                           Open Spotlight Command Palette & Calculator (Super+K)
   ${C_CYAN}wifi${C_RESET} / ${C_CYAN}bluetooth${C_RESET} / ${C_CYAN}audio${C_RESET}            Zero-RAM Wi-Fi, Bluetooth & PipeWire Audio pickers
   ${C_CYAN}nightlight${C_RESET} / ${C_CYAN}caffeine${C_RESET} / ${C_CYAN}zen${C_RESET}        Toggle Eye-Care 4200K, Keep-Awake, or Zen Focus Mode
+  ${C_CYAN}record${C_RESET} / ${C_CYAN}layout${C_RESET} / ${C_CYAN}quake${C_RESET}            Screen recorder, Dwindle/Master layout, Quake terminal
   ${C_CYAN}welcome${C_RESET}                             Open First-Boot Welcome & Quick Setup Card
   ${C_CYAN}keybinds${C_RESET}                            Open searchable keybindings cheatsheet
   ${C_CYAN}reload${C_RESET}                              Hot-reload Hyprland, Waybar & Mako
@@ -352,6 +353,9 @@ main() {
         nightlight) exec "$repo_root/scripts/helpers/nightlight.sh" "$@" ;;
         caffeine)   exec "$repo_root/scripts/helpers/caffeine.sh" "$@" ;;
         zen)        exec "$repo_root/scripts/helpers/zen-mode.sh" "$@" ;;
+        record)     exec "$repo_root/scripts/helpers/recorder.sh" "$@" ;;
+        layout)     exec "$repo_root/scripts/helpers/layout-toggle.sh" ;;
+        quake)      exec "$repo_root/scripts/helpers/quake-term.sh" ;;
         welcome)    exec "$repo_root/scripts/helpers/welcome.sh" "$@" ;;
         keybinds)   exec "$repo_root/scripts/helpers/keybinds.sh" ;;
         reload)     cmd_reload ;;

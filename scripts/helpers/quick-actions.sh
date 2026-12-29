@@ -22,8 +22,11 @@ actions=$(cat <<'EOF'
 󰕾  Audio Output Device Switcher
 󰄀  Screenshot Region & Annotate (Print)
 󰈋  Screen Color Picker (Super+Shift+C)
-󰅌  Clipboard History (Super+C)
-󰌌  All Keybindings Cheatsheet (Super+/)
+󰑊  Screen Recorder Toggle MP4 (Super+Alt+R)
+󰆍  Drop-Down Quake Glass Terminal (Super+\`)
+󰙀  Toggle Tiling Layout — Dwindle / Master (Super+Alt+L)
+󰅌  Clipboard History (Super+V)
+󰌌  Interactive Keybindings Cheatsheet (Super+/ or Super+Ctrl+K)
 󰑐  Update Vitrum OS (Super+Shift+U)
 󰋼  System Health & Live RAM Report (vitrum doctor)
 EOF
@@ -63,6 +66,9 @@ case "$choice" in
     *"Audio Output"*)       exec "$SCRIPT_DIR/audio-menu.sh" ;;
     *"Screenshot"*)         exec "$SCRIPT_DIR/screenshot.sh" region ;;
     *"Color Picker"*)       exec "$SCRIPT_DIR/colorpicker.sh" ;;
+    *"Screen Recorder"*)    exec "$SCRIPT_DIR/recorder.sh" toggle ;;
+    *"Quake Glass"*)        exec "$SCRIPT_DIR/quake-term.sh" ;;
+    *"Tiling Layout"*)      exec "$SCRIPT_DIR/layout-toggle.sh" ;;
     *"Clipboard"*)          exec "$SCRIPT_DIR/clipboard.sh" ;;
     *"Keybindings"*)        exec "$SCRIPT_DIR/keybinds.sh" ;;
     *"Update Vitrum"*)      exec footclient --app-id=vitrum-float -e sh -c 'vitrum update; read -n 1 -p "Press any key to close..."' ;;
