@@ -58,7 +58,11 @@ case "${1:-}" in
         send_osd "󰃠  Brightness" "${pct}%" "$pct"
         ;;
     bright-down)
-        brightnessctl set 5%- >/dev/null 2>&1 || exit 0
+        max_b="$(brightnessctl max 2>/dev/null || echo 100)"
+        [[ "$max_b" =~ ^[0-9]+$ && "$max_b" -gt 0 ]] || max_b=100
+        min_b=$(( (max_b * 5 + 99) / 100 ))
+        (( min_b < 1 )) && min_b=1
+        brightnessctl --min-value="$min_b" set 5%- >/dev/null 2>&1 || exit 0
         pct="$(brightnessctl -m | cut -d, -f4 | tr -d '%')"
         send_osd "󰃞  Brightness" "${pct}%" "$pct"
         ;;

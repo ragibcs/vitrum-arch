@@ -60,7 +60,8 @@ apply_gtk_theme() {
     local gtk_theme="${GTK_THEME_NAME:-adw-gtk3-dark}"
     local icon_theme="${ICON_THEME_NAME:-Papirus-Dark}"
 
-    mkdir -p "$XDG_CONFIG_HOME/gtk-3.0" "$XDG_CONFIG_HOME/gtk-4.0"
+    mkdir -p "$XDG_CONFIG_HOME/gtk-3.0" "$XDG_CONFIG_HOME/gtk-4.0" \
+             "$XDG_CONFIG_HOME/qt5ct" "$XDG_CONFIG_HOME/qt6ct"
 
     local prefer_dark=1
     [[ "$color_scheme" == "prefer-light" ]] && prefer_dark=0
@@ -69,7 +70,7 @@ apply_gtk_theme() {
 [Settings]
 gtk-theme-name=$gtk_theme
 gtk-icon-theme-name=$icon_theme
-gtk-font-name=Inter 10
+gtk-font-name=Inter Medium 11
 gtk-application-prefer-dark-theme=$prefer_dark
 gtk-cursor-theme-size=24
 EOF
@@ -78,15 +79,29 @@ EOF
 [Settings]
 gtk-theme-name=$gtk_theme
 gtk-icon-theme-name=$icon_theme
-gtk-font-name=Inter 10
+gtk-font-name=Inter Medium 11
 gtk-application-prefer-dark-theme=$prefer_dark
 EOF
+
+    local qt_cfg
+    for qt_cfg in "$XDG_CONFIG_HOME/qt5ct/qt5ct.conf" "$XDG_CONFIG_HOME/qt6ct/qt6ct.conf"; do
+        cat > "$qt_cfg" <<EOF
+[Appearance]
+icon_theme=$icon_theme
+standard_dialogs=default
+style=Fusion
+
+[Fonts]
+fixed="JetBrainsMono Nerd Font,11,-1,5,500,0,0,0,0,0,Medium"
+general="Inter,11,-1,5,500,0,0,0,0,0,Medium"
+EOF
+    done
 
     if command -v gsettings >/dev/null 2>&1 && [[ -n "${DBUS_SESSION_BUS_ADDRESS:-}" ]]; then
         gsettings set org.gnome.desktop.interface color-scheme "$color_scheme" >/dev/null 2>&1 || true
         gsettings set org.gnome.desktop.interface gtk-theme "$gtk_theme" >/dev/null 2>&1 || true
         gsettings set org.gnome.desktop.interface icon-theme "$icon_theme" >/dev/null 2>&1 || true
-        gsettings set org.gnome.desktop.interface font-name "Inter 10" >/dev/null 2>&1 || true
+        gsettings set org.gnome.desktop.interface font-name "Inter Medium 11" >/dev/null 2>&1 || true
     fi
 }
 

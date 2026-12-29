@@ -588,6 +588,34 @@ else
     fail "App launcher integration"
 fi
 
+echo "==> 15. Checking laptop brightness floor and crisp font defaults..."
+bright_bin="$SANDBOX/bright-bin"
+mkdir "$bright_bin"
+cat > "$bright_bin/brightnessctl" <<'MOCK'
+#!/usr/bin/env bash
+if [[ "$1" == max ]]; then
+    echo 19200
+elif [[ "$1" == -m ]]; then
+    echo "intel_backlight,backlight,960,5%,19200"
+else
+    printf '%s\n' "$*" > "$HOME/bright-args"
+fi
+MOCK
+chmod +x "$bright_bin/brightnessctl"
+if PATH="$bright_bin:$PATH" "$REPO_ROOT/scripts/helpers/osd.sh" bright-down &&
+    grep -Fxq -- '--min-value=960 set 5%-' "$HOME/bright-args"; then
+    ok "Brightness down enforces a 5% minimum floor (prevents black screen)"
+else
+    fail "Brightness floor check failed"
+fi
+if grep -Fq 'gtk-font-name=Inter Medium 11' "$XDG_CONFIG_HOME/gtk-3.0/settings.ini" &&
+    grep -Fq 'gtk-font-name=Inter Medium 11' "$XDG_CONFIG_HOME/gtk-4.0/settings.ini" &&
+    grep -Fq 'font=JetBrainsMono Nerd Font:weight=medium:size=11.5' "$XDG_CONFIG_HOME/foot/foot.ini"; then
+    ok "Crisp Medium laptop fonts configured for GTK and Foot"
+else
+    fail "Laptop font configuration check failed"
+fi
+
 echo ""
 printf "Verification Summary: %d passed, %d failed\n" "$PASS" "$FAIL"
 [[ "$FAIL" -eq 0 ]]
