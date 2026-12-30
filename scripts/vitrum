@@ -333,6 +333,14 @@ cmd_doctor() {
         log_warn "System service status unavailable"
     fi
 
+    if command -v earlyoom >/dev/null 2>&1; then
+        if systemctl is-active --quiet earlyoom.service 2>/dev/null; then
+            log_ok "Low-memory guard active (earlyoom)"
+        else
+            log_warn "Low-memory guard inactive: earlyoom.service"
+        fi
+    fi
+
     if pgrep -x Hyprland >/dev/null 2>&1; then
         if systemctl --user is-active --quiet waybar.service 2>/dev/null; then
             log_ok "Waybar session service active"

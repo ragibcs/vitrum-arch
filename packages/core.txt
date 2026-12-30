@@ -16,6 +16,7 @@ pciutils
 # Ultra-Light UI Stack (Liquid Glass — ~100-135 MB Total Idle RAM)
 waybar
 btop
+earlyoom
 thunar
 rofi
 foot

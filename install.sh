@@ -150,12 +150,20 @@ install_packages() {
 configure_services() {
     log_step "Enabling Essential System Services"
     if [[ "$DRY_RUN" -eq 1 ]]; then
-        log_info "[dry-run] Would enable NetworkManager, bluetooth, PipeWire user services, zram, greetd"
+        log_info "[dry-run] Would enable NetworkManager, bluetooth, PipeWire user services, zram, earlyoom, greetd"
         return 0
     fi
 
     sudo systemctl enable --now NetworkManager.service >/dev/null 2>&1 || true
     sudo systemctl enable --now bluetooth.service >/dev/null 2>&1 || true
+
+    # Kill a runaway application before exhausted RAM and zram stall the desktop.
+    if command -v earlyoom >/dev/null 2>&1; then
+        sudo install -Dm644 "$INSTALL_SCRIPT_DIR/configs/systemd/earlyoom.service.d/10-vitrum.conf" \
+            /etc/systemd/system/earlyoom.service.d/10-vitrum.conf
+        sudo systemctl daemon-reload
+        sudo systemctl enable --now earlyoom.service
+    fi
 
     # Ensure user belongs to video & input groups (enables rootless brightnessctl on laptops)
     sudo usermod -aG video,input "$USER" >/dev/null 2>&1 || true
