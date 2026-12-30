@@ -2,7 +2,7 @@
 # ===========================================================================
 # Vitrum OS — Zero-Visual-Loss Laptop Battery & Power Optimizer
 # Installs and configures TLP (0 MB resident RAM, event-driven), Intel thermald,
-# hdparm HDD spindown, PCIe Runtime PM, ASPM, Intel i915 FBC/PSR & kernel knobs.
+# PCIe Runtime PM, conservative SATA link power management & kernel knobs.
 # Visual effects (Liquid Glass blur, animations, scaling) remain 100% untouched.
 # ===========================================================================
 set -euo pipefail
@@ -118,20 +118,20 @@ PCIE_ASPM_ON_BAT=powersupersave
 RUNTIME_PM_ON_AC=auto
 RUNTIME_PM_ON_BAT=auto
 
-# SATA Link PM + spin down idle mechanical HDD after 60s on battery (~1-1.5W saved)
+# Keep mounted HDDs responsive and avoid frequent spin-up/head parking cycles.
 SATA_LINKPWR_ON_AC=med_power_with_dipm
-SATA_LINKPWR_ON_BAT=min_power
+SATA_LINKPWR_ON_BAT=med_power_with_dipm
 DISK_APM_LEVEL_ON_AC="254 254"
-DISK_APM_LEVEL_ON_BAT="128 128"
+DISK_APM_LEVEL_ON_BAT="254 254"
 DISK_SPINDOWN_TIMEOUT_ON_AC="0 0"
-DISK_SPINDOWN_TIMEOUT_ON_BAT="12 12"
+DISK_SPINDOWN_TIMEOUT_ON_BAT="0 0"
 
 # Network, Audio & USB power saving (keeps USB audio devices awake)
 WIFI_PWR_ON_AC=off
 WIFI_PWR_ON_BAT=on
 WOL_DISABLE=Y
 SOUND_POWER_SAVE_ON_AC=0
-SOUND_POWER_SAVE_ON_BAT=1
+SOUND_POWER_SAVE_ON_BAT=0
 SOUND_POWER_SAVE_CONTROLLER=Y
 USB_AUTOSUSPEND=1
 USB_EXCLUDE_AUDIO=1
@@ -150,14 +150,8 @@ vm.laptop_mode = 5
 EOF
     sysctl --system >/dev/null 2>&1 || true
 
-    # Intel i915 Framebuffer Compression (FBC) & Panel Self Refresh (PSR) — zero visual loss
-    if [[ "$(detect_gpu)" == "intel" ]]; then
-        cat > "$I915_CONF" <<'EOF'
-# Vitrum OS — Intel Display Power Saving (FBC + PSR, zero visual quality loss)
-options i915 enable_fbc=1 enable_psr=1
-EOF
-        log_ok "Configured Intel i915 FBC + PSR ($I915_CONF — active after next reboot)"
-    fi
+    # Older profiles forced panel self refresh; let the kernel choose safe defaults.
+    rm -f "$I915_CONF"
 
     log_step "Enabling TLP & Thermal Services"
     systemctl enable --now tlp.service
