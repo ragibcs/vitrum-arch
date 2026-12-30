@@ -616,6 +616,12 @@ else
     fail "Laptop font configuration check failed"
 fi
 
+if "$REPO_ROOT/scripts/helpers/power-tune.sh" status >/dev/null 2>&1; then
+    ok "power-tune.sh status battery telemetry check passed"
+else
+    fail "power-tune.sh status failed"
+fi
+
 echo ""
 printf "Verification Summary: %d passed, %d failed\n" "$PASS" "$FAIL"
 [[ "$FAIL" -eq 0 ]]

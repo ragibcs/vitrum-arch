@@ -33,7 +33,8 @@ ${C_BOLD}Commands:${C_RESET}
   ${C_CYAN}welcome${C_RESET}                             Open First-Boot Welcome & Quick Setup Card
   ${C_CYAN}keybinds${C_RESET}                            Open searchable keybindings cheatsheet
   ${C_CYAN}reload${C_RESET}                              Hot-reload Hyprland, Waybar & Mako
-  ${C_CYAN}doctor${C_RESET}                              Show system health, GPU, CPU & live RAM footprint
+  ${C_CYAN}doctor${C_RESET}                              Show system health, GPU, CPU, battery & RAM footprint
+  ${C_CYAN}power-tune${C_RESET} [status|apply|--restore] Zero-visual-loss laptop battery optimizer (TLP + thermald)
   ${C_CYAN}backup${C_RESET} / ${C_CYAN}restore${C_RESET} [dir]              Snapshot or restore ~/.config desktop files
   ${C_CYAN}clip-clear${C_RESET}                          Wipe cliphist clipboard history
   ${C_CYAN}uninstall${C_RESET}                           Cleanly remove Vitrum configs (offers backup restore)
@@ -306,6 +307,11 @@ cmd_doctor() {
     printf "  CPU Load    : %s\n" "$(cut -d' ' -f1-3 /proc/loadavg 2>/dev/null || echo "n/a")"
     printf "  Form Factor : %s\n" "$(is_laptop && echo "Laptop (Battery)" || echo "Desktop")"
 
+    if is_laptop && [[ -x "$repo_root/scripts/helpers/power-tune.sh" ]]; then
+        log_step "Battery & Power Draw"
+        "$repo_root/scripts/helpers/power-tune.sh" status
+    fi
+
     log_step "Boot health (current boot)"
     local failed_units
     if failed_units="$(systemctl --failed --type=service --plain --no-legend --no-pager 2>/dev/null)"; then
@@ -427,6 +433,7 @@ main() {
         keybinds)   exec "$repo_root/scripts/helpers/keybinds.sh" ;;
         reload)     cmd_reload ;;
         doctor)     cmd_doctor ;;
+        power-tune) exec "$repo_root/scripts/helpers/power-tune.sh" "$@" ;;
         backup)     backup_existing_configs ;;
         restore)    cmd_restore "$@" ;;
         clip-clear) cliphist wipe && notify_user "Clipboard Cleared" "History wiped" ;;

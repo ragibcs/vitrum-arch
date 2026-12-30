@@ -196,7 +196,8 @@ vitrum control / vitrum spotlight / vitrum welcome # Control Center, Spotlight, 
 vitrum wifi / vitrum bluetooth / vitrum audio      # Zero-RAM Wi-Fi, BT & PipeWire pickers
 vitrum nightlight / vitrum caffeine / vitrum zen   # Eye-Care 4200K, Keep-Awake, Zen Focus
 vitrum record / vitrum layout / vitrum quake       # MP4 Recorder, Dwindle/Master, Quake Term
-vitrum doctor                                      # Live RAM footprint, CPU & GPU diagnostics
+vitrum doctor                                      # Live RAM, CPU, GPU & battery diagnostics
+vitrum power-tune [status|apply|--restore]         # Optional zero-visual-loss laptop battery optimizer
 vitrum backup / vitrum restore [backup-dir]        # Config snapshots & 1-command rollback
 vitrum reload / vitrum uninstall                   # Hot-reload UI or clean uninstall
 ```
@@ -209,7 +210,8 @@ vitrum reload / vitrum uninstall                   # Hot-reload UI or clean unin
 - **GPU Auto-Configuration**: Automatically installs & configures **NVIDIA** (`nvidia-utils`, `egl-wayland`, `libva-nvidia-driver`, `/etc/modprobe.d/nvidia-vitrum.conf` with `modeset=1 fbdev=1`, GBM env vars), **AMD** (`mesa`, `vulkan-radeon`, `libva-mesa-driver`), **Intel** (`mesa`, `vulkan-intel`, `intel-media-driver`), or **VM** software-safe cursors.
 - **Arch Kernel Low-Latency + ZRAM + BBR**: Configures `zstd` compressed ZRAM swap (up to 4 GB) paired with Arch Wiki optimal VM sysctl parameters (`vm.swappiness=180`, `vm.page-cluster=0`, `fs.inotify.max_user_watches=524288`), TCP **BBR** congestion control, and weekly SSD `fstrim.timer`.
 - **Retina Font Rendering**: Deploys `~/.config/fontconfig/fonts.conf` with slight hinting, RGB subpixel antialiasing, LCD filtering, and Inter + JetBrainsMono Nerd Font defaults.
-- **Laptop & Audio Ready**: Adds your user to `video` & `input` groups for rootless `brightnessctl`, enables PipeWire + WirePlumber user services, NetworkManager, Bluetooth, XDG user directories, and `hypridle` dim → lock → DPMS → suspend power saving.
+- **Laptop & Audio Ready**: Adds your user to `video` & `input` groups for rootless `brightnessctl` (with a 5% minimum brightness floor), enables PipeWire + WirePlumber user services, NetworkManager, Bluetooth, XDG user directories, and `hypridle` dim → lock → DPMS → suspend power saving.
+- **Optional Zero-Visual-Loss Laptop Battery Optimizer (`vitrum power-tune`)**: On laptops, check live battery health, wattage draw, and estimated 100%→0% runtime anytime with `vitrum power-tune status`. Run `sudo vitrum power-tune apply` (or let `install.sh` configure it automatically unless `--no-tune` is set) to enable event-driven **TLP** (0 MB resident RAM), **Intel `thermald`**, **`hdparm`** idle HDD spindown, PCIe Runtime PM / ASPM (`powersupersave`), low-wakeup sysctls, and **Intel `i915` FBC + PSR** — cutting idle battery wattage significantly without reducing Liquid Glass blur or animations. Roll back anytime with `sudo vitrum power-tune --restore`.
 - **Zero-Bloat Login Manager**: Configures `greetd + tuigreet` (~2 MB RAM) with Vitrum OS styling unless another display manager (`sddm`/`gdm`/`lightdm`/`ly`) is already enabled.
 
 </details>
@@ -228,7 +230,7 @@ vitrum reload / vitrum uninstall                   # Hot-reload UI or clean unin
 ./install.sh --dry-run        # Preview every step without touching your system
 ./install.sh --yes            # Unattended non-interactive install
 
-# Run the built-in 121-check automated verification suite anytime:
+# Run the built-in 125-check automated verification suite anytime:
 ./tests/verify.sh
 ```
 

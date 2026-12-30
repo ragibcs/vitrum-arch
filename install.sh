@@ -130,6 +130,13 @@ install_packages() {
         pkgs+=" zram-generator"
     fi
 
+    if [[ "$ENABLE_TUNE" -eq 1 ]] && is_laptop; then
+        pkgs+=" tlp hdparm"
+        if grep -qi 'GenuineIntel' /proc/cpuinfo 2>/dev/null; then
+            pkgs+=" thermald"
+        fi
+    fi
+
     if [[ "$DRY_RUN" -eq 1 ]]; then
         log_info "[dry-run] Would run: sudo pacman -Syu --needed --noconfirm $pkgs"
         return 0
@@ -228,6 +235,10 @@ EOF
         sudo sysctl --system >/dev/null 2>&1 || true
         sudo systemctl enable fstrim.timer >/dev/null 2>&1 || true
         log_ok "Applied kernel low-latency VM/BBR tuning & enabled weekly SSD fstrim"
+
+        if is_laptop && [[ -x "$INSTALL_SCRIPT_DIR/scripts/helpers/power-tune.sh" ]]; then
+            sudo "$INSTALL_SCRIPT_DIR/scripts/helpers/power-tune.sh" apply || log_warn "Laptop power tuning skipped."
+        fi
     fi
 }
 
