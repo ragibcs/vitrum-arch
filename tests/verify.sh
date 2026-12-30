@@ -122,6 +122,12 @@ if grep -q -- "-- user-custom-sentinel" "$XDG_CONFIG_HOME/vitrum/user/hypr-user.
 else
     fail "User override was overwritten!"
 fi
+if [[ -L "$XDG_CONFIG_HOME/systemd/user/graphical-session.target.wants/waybar.service" ]] &&
+    ! grep -q 'exec waybar' "$XDG_CONFIG_HOME/hypr/core/autostart.lua"; then
+    ok "Waybar starts from the supervised graphical-session service only"
+else
+    fail "Waybar session service integration"
+fi
 
 # Render every theme and check zero unresolved {{PLACEHOLDER}} tokens remain
 for theme_dir in "$REPO_ROOT/themes"/*; do

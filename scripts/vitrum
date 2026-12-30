@@ -64,6 +64,12 @@ deploy_managed_configs() {
     rm -f "$XDG_CONFIG_HOME/hypr/hyprland.conf" "$XDG_CONFIG_HOME/hypr/theme.conf" "$XDG_CONFIG_HOME/hypr/gpu.conf" \
           "$XDG_CONFIG_HOME/hypr/core/"*.conf
     cp -f "$repo_root/configs/waybar/config.jsonc" "$XDG_CONFIG_HOME/waybar/config.jsonc"
+    # The packaged Waybar unit starts with graphical-session.target and restarts on failure.
+    if [[ -f /usr/lib/systemd/user/waybar.service ]]; then
+        mkdir -p "$XDG_CONFIG_HOME/systemd/user/graphical-session.target.wants"
+        ln -sfn /usr/lib/systemd/user/waybar.service \
+            "$XDG_CONFIG_HOME/systemd/user/graphical-session.target.wants/waybar.service"
+    fi
     cp -f "$repo_root/configs/rofi/launcher.rasi" "$XDG_CONFIG_HOME/rofi/launcher.rasi"
     cp -f "$repo_root/configs/rofi/config.rasi"   "$XDG_CONFIG_HOME/rofi/config.rasi"
     cp -f "$repo_root/configs/rofi/wallpaper.rasi" "$XDG_CONFIG_HOME/rofi/wallpaper.rasi"
@@ -325,6 +331,14 @@ cmd_doctor() {
         fi
     else
         log_warn "System service status unavailable"
+    fi
+
+    if pgrep -x Hyprland >/dev/null 2>&1; then
+        if systemctl --user is-active --quiet waybar.service 2>/dev/null; then
+            log_ok "Waybar session service active"
+        else
+            log_warn "Waybar session service inactive. Run: systemctl --user enable --now waybar.service"
+        fi
     fi
 
     log_step "Audio"

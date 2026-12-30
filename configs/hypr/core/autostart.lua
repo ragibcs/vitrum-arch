@@ -15,9 +15,9 @@ hl.on("hyprland.start", function()
     -- Wallpaper daemon (awww / swww / hyprpaper unified restore)
     hl.exec_cmd(scripts .. "/helpers/wallpaper.sh restore")
 
-    -- Liquid Glass Status Bar & Ultra-Light C Notifications (~16 MB + ~3 MB)
-    -- Clear stale indicators before Waybar reads them.
-    hl.exec_cmd("sh -c 'mkdir -p ~/.local/state/vitrum && printf \"off\\n\" > ~/.local/state/vitrum/zen_mode && printf \"off\\n\" > ~/.local/state/vitrum/caffeine && rm -f ~/.cache/vitrum/recorder.pid'; exec waybar")
+    -- Waybar is managed by its user service under graphical-session.target.
+    -- Clear stale indicators from the previous login with a single command.
+    hl.exec_cmd(scripts .. "/helpers/reset-session-state.sh")
     hl.exec_cmd("mako")
 
     -- Battery & OLED-friendly Idle Manager (~4 MB)
