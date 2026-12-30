@@ -36,7 +36,7 @@ trap 'rm -rf "$work"' EXIT
 cp -a /etc/plymouth/plymouthd.conf "$work/plymouthd.conf"
 sed '/^HOOKS=/s/kms keyboard/kms plymouth keyboard/' "$cfg" > "$work/mkinitcpio.conf"
 install -d -m 755 "$theme"
-install -m 644 assets/boot/twilight.png "$theme/twilight.png"
+install -m 644 assets/boot/logo.png "$theme/logo.png"
 install -m 644 assets/boot/plymouth/{vitrum.plymouth,vitrum.script} "$theme/"
 plymouth-set-default-theme vitrum
 mkinitcpio -c "$work/mkinitcpio.conf" -k /boot/vmlinuz-linux \

@@ -1,16 +1,7 @@
-Window.SetBackgroundTopColor(0.03, 0.07, 0.18);
-Window.SetBackgroundBottomColor(0.02, 0.04, 0.12);
+Window.SetBackgroundTopColor(0, 0, 0);
+Window.SetBackgroundBottomColor(0, 0, 0);
 
-background = Image("twilight.png");
-background_sprite = Sprite(background.Scale(Window.GetWidth(), Window.GetHeight()));
-background_sprite.SetZ(-10);
-
-title = Image.Text("VITRUM", 0.98, 0.97, 1.0, 1.0, "Inter SemiBold 48");
-title_sprite = Sprite(title);
-title_sprite.SetPosition((Window.GetWidth() - title.GetWidth()) / 2,
-                         Window.GetHeight() * 0.37, 10);
-
-credit = Image.Text("Powered by ragibcs", 0.79, 0.84, 0.93, 1.0, "Inter Medium 16");
-credit_sprite = Sprite(credit);
-credit_sprite.SetPosition((Window.GetWidth() - credit.GetWidth()) / 2,
-                          Window.GetHeight() * 0.90, 10);
+logo = Image("logo.png");
+logo_sprite = Sprite(logo);
+logo_sprite.SetPosition((Window.GetWidth() - logo.GetWidth()) / 2,
+                        (Window.GetHeight() - logo.GetHeight()) / 2, 10);

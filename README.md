@@ -275,8 +275,9 @@ revert the splash path in `/etc/mkinitcpio.d/linux.preset` to
 `sudo mkinitcpio -p linux` to keep the current kernel.
 
 On the Acer Aspire A315-58 with GRUB and a working Vitrum UKI, run
-`sudo ./brand-boot.sh` to add a Vitrum graphical GRUB menu, shorten its
-timeout to two seconds, and rebuild the UKI with quiet boot arguments.
+`sudo ./brand-boot.sh` to add a Vitrum graphical recovery menu, hide the
+menu during normal boot with a one-second timeout, and rebuild the UKI
+with quiet boot arguments.
 The script verifies the staged UKI and GRUB configuration before replacing
 the active files. It stores the previous UKI, GRUB configuration and kernel
 command line in `/var/backups/vitrum-grub-brand`. Run

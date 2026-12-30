@@ -57,13 +57,13 @@ if expected != actual:
 PY
 
 install -d -m 755 "$theme_dir" /etc/default/grub.d
-install -m 644 assets/boot/twilight.png "$theme_dir/twilight.png"
+install -m 644 assets/boot/logo.png "$theme_dir/logo.png"
 install -m 644 assets/boot/grub-theme.txt "$theme_dir/theme.txt"
 cat > "$dropin" <<EOF
 GRUB_DISTRIBUTOR="Vitrum"
 GRUB_THEME="$theme_dir/theme.txt"
-GRUB_TIMEOUT_STYLE=menu
-GRUB_TIMEOUT=2
+GRUB_TIMEOUT_STYLE=hidden
+GRUB_TIMEOUT=1
 EOF
 grub-mkconfig -o "$work/grub.cfg"
 grub-script-check "$work/grub.cfg"

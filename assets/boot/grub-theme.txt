@@ -1,22 +1,19 @@
 title-text: ""
-desktop-image: "twilight.png"
-desktop-color: "#07132e"
+desktop-color: "#000000"
 message-color: "#f9f7ff"
 terminal-font: "Unifont Regular 16"
 
-+ label {
-    left = 10%
-    top = 14%
-    width = 80%
-    align = "center"
-    text = "VITRUM"
-    color = "#f9f7ff"
-    font = "Unifont Regular 16"
++ image {
+    left = 50%-360
+    top = 8%
+    width = 720
+    height = 360
+    file = "logo.png"
 }
 
 + boot_menu {
     left = 24%
-    top = 42%
+    top = 50%
     width = 52%
     height = 36%
     item_height = 38
@@ -27,14 +24,4 @@ terminal-font: "Unifont Regular 16"
     item_font = "Unifont Regular 16"
     selected_item_font = "Unifont Regular 16"
     scrollbar = false
-}
-
-+ label {
-    left = 10%
-    top = 92%
-    width = 80%
-    align = "center"
-    text = "Powered by ragibcs"
-    color = "#c9d5ed"
-    font = "Unifont Regular 16"
 }
