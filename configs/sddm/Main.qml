@@ -230,6 +230,14 @@ Rectangle {
             }
         }
     }
+    Caption {
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: 8
+        text: "Powered by ragibcs"
+        font.pixelSize: 12
+        color: "#c9d5ed"
+    }
     Timer {
         interval: 5000
         running: root.powerAction !== ""

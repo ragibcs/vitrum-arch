@@ -1,0 +1,40 @@
+title-text: ""
+desktop-image: "twilight.png"
+desktop-color: "#07132e"
+message-color: "#f9f7ff"
+terminal-font: "Unifont Regular 16"
+
++ label {
+    left = 10%
+    top = 14%
+    width = 80%
+    align = "center"
+    text = "VITRUM"
+    color = "#f9f7ff"
+    font = "Unifont Regular 16"
+}
+
++ boot_menu {
+    left = 24%
+    top = 42%
+    width = 52%
+    height = 36%
+    item_height = 38
+    item_spacing = 8
+    item_padding = 10
+    item_color = "#e5eaff"
+    selected_item_color = "#ffceb9"
+    item_font = "Unifont Regular 16"
+    selected_item_font = "Unifont Regular 16"
+    scrollbar = false
+}
+
++ label {
+    left = 10%
+    top = 92%
+    width = 80%
+    align = "center"
+    text = "Powered by ragibcs"
+    color = "#c9d5ed"
+    font = "Unifont Regular 16"
+}

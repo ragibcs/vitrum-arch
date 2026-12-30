@@ -256,8 +256,7 @@ sudo ./setup-boot.sh
 
 This uses rsvg-convert, ffmpeg, binutils and mkinitcpio. It replaces the Arch
 bitmap in the unified kernel image and selects Vitrum for SDDM on the next
-boot. Firmware, GRUB, kernel console messages and authentication remain
-unchanged. The login and lock screens share the Twilight Lake artwork across desktop themes.
+boot. The login and lock screens share the Twilight Lake artwork across desktop themes.
 Press Super + L to lock. The lock screen uses a local image and keeps window
 contents and media titles private. Select the account name at login to switch
 users, or choose a session at the bottom left.
@@ -274,6 +273,17 @@ update, remove the Vitrum SDDM selection in `/etc/sddm.conf.d/99-vitrum.conf`,
 revert the splash path in `/etc/mkinitcpio.d/linux.preset` to
 `/usr/share/systemd/bootctl/splash-arch.bmp` and rebuild with
 `sudo mkinitcpio -p linux` to keep the current kernel.
+
+On the Acer Aspire A315-58 with GRUB and a working Vitrum UKI, run
+`sudo ./brand-boot.sh` to add a Vitrum graphical GRUB menu, shorten its
+timeout to two seconds, and rebuild the UKI with quiet boot arguments.
+The script verifies the staged UKI and GRUB configuration before replacing
+the active files. It stores the previous UKI, GRUB configuration and kernel
+command line in `/var/backups/vitrum-grub-brand`. Run
+`sudo ./brand-boot.sh --restore` before a kernel update if you need to
+restore that boot path. The Acer firmware logo appears before GRUB starts
+and cannot be replaced by this OS theme. Critical boot errors may still
+show text so the machine remains diagnosable.
 
 ### Waybar and wallpaper gallery
 
