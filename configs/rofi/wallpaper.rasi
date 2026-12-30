@@ -23,6 +23,12 @@ element {
     spacing: 8px;
 }
 
+element selected.normal, element selected.active {
+    background-color: @accent-soft;
+    border: 2px solid;
+    border-color: @accent;
+}
+
 element-icon {
     size: 134px;
     horizontal-align: 0.5;
