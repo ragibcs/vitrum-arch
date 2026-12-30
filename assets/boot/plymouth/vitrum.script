@@ -5,3 +5,16 @@ logo = Image("logo.png");
 logo_sprite = Sprite(logo);
 logo_sprite.SetPosition((Window.GetWidth() - logo.GetWidth()) / 2,
                         (Window.GetHeight() - logo.GetHeight()) / 2, 10);
+
+# Keep the first frame identical to the UKI splash, then breathe very gently.
+frame = 0;
+fun refresh_callback ()
+{
+    frame += 1;
+    if (frame > 50)
+    {
+        phase = (frame - 50) * 0.045;
+        logo_sprite.SetOpacity(0.96 + 0.04 * Math.Cos(phase));
+    }
+}
+Plymouth.SetRefreshFunction(refresh_callback);

@@ -4,16 +4,16 @@ message-color: "#f9f7ff"
 terminal-font: "Unifont Regular 16"
 
 + image {
-    left = 50%-360
+    left = 50%-480
     top = 8%
-    width = 720
-    height = 360
+    width = 960
+    height = 480
     file = "logo.png"
 }
 
 + boot_menu {
     left = 24%
-    top = 50%
+    top = 55%
     width = 52%
     height = 36%
     item_height = 38
