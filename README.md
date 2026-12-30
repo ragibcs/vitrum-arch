@@ -285,6 +285,19 @@ restore that boot path. The Acer firmware logo appears before GRUB starts
 and cannot be replaced by this OS theme. Critical boot errors may still
 show text so the machine remains diagnosable.
 
+For a graphical boot transition through the kernel startup, install Plymouth
+and the Vitrum theme:
+
+```bash
+sudo pacman -S --needed plymouth
+sudo ./setup-plymouth.sh
+```
+
+The script stages and verifies a new UKI with the Plymouth hook before
+installing it. It saves the previous UKI and hook configuration in
+`/var/backups/vitrum-plymouth`. Run `sudo ./setup-plymouth.sh --restore`
+before a kernel update if this splash setup needs to be undone.
+
 ### Waybar and wallpaper gallery
 
 The top bar shows CPU and RAM usage every ten seconds. Click either reading to open btop.
