@@ -31,5 +31,5 @@ element-icon {
 
 element-text {
     horizontal-align: 0.5;
-    font: "Inter Medium 10";
+    font: "Inter Medium 12";
 }
