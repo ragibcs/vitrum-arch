@@ -32,7 +32,7 @@ message {
 textbox {
     horizontal-align: 1.0;
     vertical-align: 0.5;
-    font: "Inter Medium 11";
+    font: "Inter Medium 12";
     text-color: @fg-muted;
 }
 listview {
@@ -56,5 +56,5 @@ element-icon {
 element-text {
     horizontal-align: 0.5;
     vertical-align: 0.5;
-    font: "Inter SemiBold 11";
+    font: "Inter SemiBold 12";
 }

@@ -2,7 +2,7 @@
 @import "~/.config/rofi/theme.rasi"
 
 window {
-    width: 690px;
+    width: 720px;
     padding: 20px;
     border-radius: 26px;
 }
@@ -27,12 +27,12 @@ textbox-search {
     margin: 0 3px 0 0;
 }
 entry {
-    font: "Inter Medium 14";
+    font: "Inter Medium 15";
     placeholder: "Search…";
     placeholder-color: @fg-muted;
 }
 num-filtered-rows, num-rows, textbox-divider {
-    font: "Inter SemiBold 11";
+    font: "Inter SemiBold 12";
     text-color: @fg-muted;
     vertical-align: 0.5;
     expand: false;
@@ -51,7 +51,7 @@ element {
 }
 element-icon { size: 36px; }
 element-text {
-    font: "Inter Medium 13";
+    font: "Inter Medium 15";
     highlight: bold;
 }
 mode-switcher {
@@ -61,7 +61,7 @@ mode-switcher {
     border-radius: 15px;
 }
 button {
-    font: "Inter SemiBold 11";
+    font: "Inter SemiBold 12";
     padding: 9px 12px;
     background-color: transparent;
     text-color: @fg-muted;
