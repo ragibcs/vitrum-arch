@@ -10,11 +10,16 @@ logo_sprite.SetPosition((Window.GetWidth() - logo.GetWidth()) / 2,
 frame = 0;
 fun refresh_callback ()
 {
+    if (frame > 350) return;
     frame += 1;
-    if (frame > 50)
+    if (frame > 50 && frame < 350)
     {
-        phase = (frame - 50) * 0.045;
-        logo_sprite.SetOpacity(0.96 + 0.04 * Math.Cos(phase));
+        phase = (frame - 50) * (4 * Math.Pi / 300);
+        logo_sprite.SetOpacity(0.97 + 0.03 * Math.Cos(phase));
+    }
+    if (frame >= 350)
+    {
+        logo_sprite.SetOpacity(1);
     }
 }
 Plymouth.SetRefreshFunction(refresh_callback);

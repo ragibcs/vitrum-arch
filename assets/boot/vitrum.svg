@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 720 360">
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="1" y2=".8">
-      <stop stop-color="#86bbff"/>
-      <stop offset=".48" stop-color="#beb9ff"/>
-      <stop offset="1" stop-color="#ffc4af"/>
+      <stop stop-color="#97dcff"/>
+      <stop offset=".48" stop-color="#c3b6ff"/>
+      <stop offset="1" stop-color="#ffd9bd"/>
     </linearGradient>
     <radialGradient id="halo">
       <stop stop-color="#1b2952"/>
@@ -18,6 +18,6 @@
     <path fill="#f3e7ff" d="M-85-52H-49L0 35-15 70Z" opacity=".46"/>
     <path fill="#96a7ef" d="M0 35 15 70H-15Z"/>
   </g>
-  <text x="369" y="261" text-anchor="middle" font-family="Inter" font-weight="600" font-size="36" letter-spacing="18" fill="#eeeaff">VITRUM</text>
-  <text x="360" y="307" text-anchor="middle" font-family="Inter" font-weight="500" font-size="18" letter-spacing="2" fill="#c9d5ed">Powered by ragibcs</text>
+  <text x="366" y="261" text-anchor="middle" font-family="Inter" font-weight="600" font-size="38" letter-spacing="12" fill="#f4f1ff">VITRUM</text>
+  <text x="360" y="302" text-anchor="middle" font-family="Inter" font-weight="500" font-size="16" letter-spacing="1.4" fill="#bac8e1">Powered by ragibcs</text>
 </svg>
